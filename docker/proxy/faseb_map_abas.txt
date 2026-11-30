@@ -3183,3 +3183,5 @@ func_zonas.php
 func_zonassetorvalor.php
 func_zonastaxa.php
 func_zonasvalor.php
+func_fis_vinculoreceitaprocedencia.php
+func_codigo.php
