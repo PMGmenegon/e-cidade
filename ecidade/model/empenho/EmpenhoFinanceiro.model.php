@@ -1215,7 +1215,7 @@ class EmpenhoFinanceiro
         $sql = $dao->sql_query_empenho(null, null, "1", null, implode(' and ', $where));
         $rs = db_query($sql);
 
-        if (pg_num_rows($rs) > 0) {
+        if (($rs ? pg_num_rows($rs) : null) > 0) {
             return true;
         }
 
