@@ -67,10 +67,10 @@ class cl_db_tipoacesso {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db05_idtipo = ($this->db05_idtipo == ""?@$GLOBALS["HTTP_POST_VARS"]["db05_idtipo"]:$this->db05_idtipo);
+       $this->db05_idtipo = ($this->db05_idtipo === 0 || $this->db05_idtipo === 0.0 || $this->db05_idtipo == ""?@$GLOBALS["HTTP_POST_VARS"]["db05_idtipo"]:$this->db05_idtipo);
        $this->db05_descr = ($this->db05_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["db05_descr"]:$this->db05_descr);
      }else{
-       $this->db05_idtipo = ($this->db05_idtipo == ""?@$GLOBALS["HTTP_POST_VARS"]["db05_idtipo"]:$this->db05_idtipo);
+       $this->db05_idtipo = ($this->db05_idtipo === 0 || $this->db05_idtipo === 0.0 || $this->db05_idtipo == ""?@$GLOBALS["HTTP_POST_VARS"]["db05_idtipo"]:$this->db05_idtipo);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_db_tipoacesso {
        return false;
      }
        $this->db05_idtipo = $db05_idtipo;
-     if(($this->db05_idtipo == null) || ($this->db05_idtipo == "") ){
+     if(($this->db05_idtipo == null) || ($this->db05_idtipo === 0 || $this->db05_idtipo === 0.0 || $this->db05_idtipo == "") ){
        $this->erro_sql = " Campo db05_idtipo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -69,11 +69,11 @@ class cl_tipo_tempo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr04_id = ($this->tr04_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr04_id"]:$this->tr04_id);
+       $this->tr04_id = ($this->tr04_id === 0 || $this->tr04_id === 0.0 || $this->tr04_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr04_id"]:$this->tr04_id);
        $this->tr04_sigla = ($this->tr04_sigla == ""?@$GLOBALS["HTTP_POST_VARS"]["tr04_sigla"]:$this->tr04_sigla);
        $this->tr04_descr = ($this->tr04_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["tr04_descr"]:$this->tr04_descr);
      }else{
-       $this->tr04_id = ($this->tr04_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr04_id"]:$this->tr04_id);
+       $this->tr04_id = ($this->tr04_id === 0 || $this->tr04_id === 0.0 || $this->tr04_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr04_id"]:$this->tr04_id);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_tipo_tempo {
          $this->tr04_id = $tr04_id;
        }
      }
-     if(($this->tr04_id == null) || ($this->tr04_id == "") ){
+     if(($this->tr04_id == null) || ($this->tr04_id === 0 || $this->tr04_id === 0.0 || $this->tr04_id == "") ){
        $this->erro_sql = " Campo tr04_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

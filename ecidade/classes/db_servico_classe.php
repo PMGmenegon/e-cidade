@@ -67,7 +67,7 @@ class cl_servico {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->u09_codigo = ($this->u09_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["u09_codigo"]:$this->u09_codigo);
+       $this->u09_codigo = ($this->u09_codigo === 0 || $this->u09_codigo === 0.0 || $this->u09_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["u09_codigo"]:$this->u09_codigo);
        $this->u09_descr = ($this->u09_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["u09_descr"]:$this->u09_descr);
      }else{
      }

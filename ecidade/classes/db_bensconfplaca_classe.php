@@ -67,10 +67,10 @@ class cl_bensconfplaca {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->t40_codigo = ($this->t40_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["t40_codigo"]:$this->t40_codigo);
+       $this->t40_codigo = ($this->t40_codigo === 0 || $this->t40_codigo === 0.0 || $this->t40_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["t40_codigo"]:$this->t40_codigo);
        $this->t40_descr = ($this->t40_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["t40_descr"]:$this->t40_descr);
      }else{
-       $this->t40_codigo = ($this->t40_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["t40_codigo"]:$this->t40_codigo);
+       $this->t40_codigo = ($this->t40_codigo === 0 || $this->t40_codigo === 0.0 || $this->t40_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["t40_codigo"]:$this->t40_codigo);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_bensconfplaca {
          $this->t40_codigo = $t40_codigo;
        }
      }
-     if(($this->t40_codigo == null) || ($this->t40_codigo == "") ){
+     if(($this->t40_codigo == null) || ($this->t40_codigo === 0 || $this->t40_codigo === 0.0 || $this->t40_codigo == "") ){
        $this->erro_sql = " Campo t40_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

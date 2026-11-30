@@ -101,27 +101,27 @@ class cl_estestado {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->anousu = ($this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
-       $this->vlradi = ($this->vlradi == ""?@$GLOBALS["HTTP_POST_VARS"]["vlradi"]:$this->vlradi);
-       $this->vlradiperc = ($this->vlradiperc == ""?@$GLOBALS["HTTP_POST_VARS"]["vlradiperc"]:$this->vlradiperc);
-       $this->popul = ($this->popul == ""?@$GLOBALS["HTTP_POST_VARS"]["popul"]:$this->popul);
-       $this->populperc = ($this->populperc == ""?@$GLOBALS["HTTP_POST_VARS"]["populperc"]:$this->populperc);
-       $this->areaest = ($this->areaest == ""?@$GLOBALS["HTTP_POST_VARS"]["areaest"]:$this->areaest);
-       $this->areaestperc = ($this->areaestperc == ""?@$GLOBALS["HTTP_POST_VARS"]["areaestperc"]:$this->areaestperc);
-       $this->proprie = ($this->proprie == ""?@$GLOBALS["HTTP_POST_VARS"]["proprie"]:$this->proprie);
-       $this->proprieperc = ($this->proprieperc == ""?@$GLOBALS["HTTP_POST_VARS"]["proprieperc"]:$this->proprieperc);
-       $this->mortinf = ($this->mortinf == ""?@$GLOBALS["HTTP_POST_VARS"]["mortinf"]:$this->mortinf);
-       $this->mortinfperc = ($this->mortinfperc == ""?@$GLOBALS["HTTP_POST_VARS"]["mortinfperc"]:$this->mortinfperc);
-       $this->evasao = ($this->evasao == ""?@$GLOBALS["HTTP_POST_VARS"]["evasao"]:$this->evasao);
-       $this->evasaoperc = ($this->evasaoperc == ""?@$GLOBALS["HTTP_POST_VARS"]["evasaoperc"]:$this->evasaoperc);
-       $this->projpar = ($this->projpar == ""?@$GLOBALS["HTTP_POST_VARS"]["projpar"]:$this->projpar);
-       $this->projparperc = ($this->projparperc == ""?@$GLOBALS["HTTP_POST_VARS"]["projparperc"]:$this->projparperc);
-       $this->propri = ($this->propri == ""?@$GLOBALS["HTTP_POST_VARS"]["propri"]:$this->propri);
-       $this->propriperc = ($this->propriperc == ""?@$GLOBALS["HTTP_POST_VARS"]["propriperc"]:$this->propriperc);
-       $this->prodpri = ($this->prodpri == ""?@$GLOBALS["HTTP_POST_VARS"]["prodpri"]:$this->prodpri);
-       $this->prodpriperc = ($this->prodpriperc == ""?@$GLOBALS["HTTP_POST_VARS"]["prodpriperc"]:$this->prodpriperc);
+       $this->anousu = ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
+       $this->vlradi = ($this->vlradi === 0 || $this->vlradi === 0.0 || $this->vlradi == ""?@$GLOBALS["HTTP_POST_VARS"]["vlradi"]:$this->vlradi);
+       $this->vlradiperc = ($this->vlradiperc === 0 || $this->vlradiperc === 0.0 || $this->vlradiperc == ""?@$GLOBALS["HTTP_POST_VARS"]["vlradiperc"]:$this->vlradiperc);
+       $this->popul = ($this->popul === 0 || $this->popul === 0.0 || $this->popul == ""?@$GLOBALS["HTTP_POST_VARS"]["popul"]:$this->popul);
+       $this->populperc = ($this->populperc === 0 || $this->populperc === 0.0 || $this->populperc == ""?@$GLOBALS["HTTP_POST_VARS"]["populperc"]:$this->populperc);
+       $this->areaest = ($this->areaest === 0 || $this->areaest === 0.0 || $this->areaest == ""?@$GLOBALS["HTTP_POST_VARS"]["areaest"]:$this->areaest);
+       $this->areaestperc = ($this->areaestperc === 0 || $this->areaestperc === 0.0 || $this->areaestperc == ""?@$GLOBALS["HTTP_POST_VARS"]["areaestperc"]:$this->areaestperc);
+       $this->proprie = ($this->proprie === 0 || $this->proprie === 0.0 || $this->proprie == ""?@$GLOBALS["HTTP_POST_VARS"]["proprie"]:$this->proprie);
+       $this->proprieperc = ($this->proprieperc === 0 || $this->proprieperc === 0.0 || $this->proprieperc == ""?@$GLOBALS["HTTP_POST_VARS"]["proprieperc"]:$this->proprieperc);
+       $this->mortinf = ($this->mortinf === 0 || $this->mortinf === 0.0 || $this->mortinf == ""?@$GLOBALS["HTTP_POST_VARS"]["mortinf"]:$this->mortinf);
+       $this->mortinfperc = ($this->mortinfperc === 0 || $this->mortinfperc === 0.0 || $this->mortinfperc == ""?@$GLOBALS["HTTP_POST_VARS"]["mortinfperc"]:$this->mortinfperc);
+       $this->evasao = ($this->evasao === 0 || $this->evasao === 0.0 || $this->evasao == ""?@$GLOBALS["HTTP_POST_VARS"]["evasao"]:$this->evasao);
+       $this->evasaoperc = ($this->evasaoperc === 0 || $this->evasaoperc === 0.0 || $this->evasaoperc == ""?@$GLOBALS["HTTP_POST_VARS"]["evasaoperc"]:$this->evasaoperc);
+       $this->projpar = ($this->projpar === 0 || $this->projpar === 0.0 || $this->projpar == ""?@$GLOBALS["HTTP_POST_VARS"]["projpar"]:$this->projpar);
+       $this->projparperc = ($this->projparperc === 0 || $this->projparperc === 0.0 || $this->projparperc == ""?@$GLOBALS["HTTP_POST_VARS"]["projparperc"]:$this->projparperc);
+       $this->propri = ($this->propri === 0 || $this->propri === 0.0 || $this->propri == ""?@$GLOBALS["HTTP_POST_VARS"]["propri"]:$this->propri);
+       $this->propriperc = ($this->propriperc === 0 || $this->propriperc === 0.0 || $this->propriperc == ""?@$GLOBALS["HTTP_POST_VARS"]["propriperc"]:$this->propriperc);
+       $this->prodpri = ($this->prodpri === 0 || $this->prodpri === 0.0 || $this->prodpri == ""?@$GLOBALS["HTTP_POST_VARS"]["prodpri"]:$this->prodpri);
+       $this->prodpriperc = ($this->prodpriperc === 0 || $this->prodpriperc === 0.0 || $this->prodpriperc == ""?@$GLOBALS["HTTP_POST_VARS"]["prodpriperc"]:$this->prodpriperc);
      }else{
-       $this->anousu = ($this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
+       $this->anousu = ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
      }
    }
    // funcao para inclusao
@@ -290,7 +290,7 @@ class cl_estestado {
        return false;
      }
        $this->anousu = $anousu; 
-     if(($this->anousu == null) || ($this->anousu == "") ){ 
+     if(($this->anousu == null) || ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == "") ){ 
        $this->erro_sql = " Campo anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

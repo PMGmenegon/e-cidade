@@ -68,7 +68,7 @@ class cl_fis_fiscalprocrecvinculo {
    public function incluir ( $py45_procprinc,$py45_procsec){
        $this->py45_procprinc = $py45_procprinc;
        $this->py45_procsec   = $py45_procsec;
-     if(($this->py45_procprinc == null) || ($this->py45_procprinc == "") ){
+     if(($this->py45_procprinc == null) || ($this->py45_procprinc === 0 || $this->py45_procprinc === 0.0 || $this->py45_procprinc == "") ){
        $this->erro_sql = " Campo py45_procprinc nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -76,7 +76,7 @@ class cl_fis_fiscalprocrecvinculo {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->py45_procsec == null) || ($this->py45_procsec == "") ){
+     if(($this->py45_procsec == null) || ($this->py45_procsec === 0 || $this->py45_procsec === 0.0 || $this->py45_procsec == "") ){
        $this->erro_sql = " Campo py45_procsec nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

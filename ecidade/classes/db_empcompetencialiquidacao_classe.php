@@ -48,8 +48,8 @@ class cl_empcompetencialiquidacao
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao == false) {
-            $this->e164_sequencial = ($this->e164_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["e164_sequencial"] : $this->e164_sequencial);
-            $this->e164_codord = ($this->e164_codord == "" ? @$GLOBALS["HTTP_POST_VARS"]["e164_codord"] : $this->e164_codord);
+            $this->e164_sequencial = ($this->e164_sequencial === 0 || $this->e164_sequencial === 0.0 || $this->e164_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["e164_sequencial"] : $this->e164_sequencial);
+            $this->e164_codord = ($this->e164_codord === 0 || $this->e164_codord === 0.0 || $this->e164_codord == "" ? @$GLOBALS["HTTP_POST_VARS"]["e164_codord"] : $this->e164_codord);
             if ($this->e164_data == "") {
                 $this->e164_data_dia = ($this->e164_data_dia == "" ? @$GLOBALS["HTTP_POST_VARS"]["e164_data_dia"] : $this->e164_data_dia);
                 $this->e164_data_mes = ($this->e164_data_mes == "" ? @$GLOBALS["HTTP_POST_VARS"]["e164_data_mes"] : $this->e164_data_mes);

@@ -69,11 +69,11 @@ class cl_db_versaocpdcliente {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db35_sequen = ($this->db35_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["db35_sequen"]:$this->db35_sequen);
-       $this->db35_codcpd = ($this->db35_codcpd == ""?@$GLOBALS["HTTP_POST_VARS"]["db35_codcpd"]:$this->db35_codcpd);
-       $this->db35_codcli = ($this->db35_codcli == ""?@$GLOBALS["HTTP_POST_VARS"]["db35_codcli"]:$this->db35_codcli);
+       $this->db35_sequen = ($this->db35_sequen === 0 || $this->db35_sequen === 0.0 || $this->db35_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["db35_sequen"]:$this->db35_sequen);
+       $this->db35_codcpd = ($this->db35_codcpd === 0 || $this->db35_codcpd === 0.0 || $this->db35_codcpd == ""?@$GLOBALS["HTTP_POST_VARS"]["db35_codcpd"]:$this->db35_codcpd);
+       $this->db35_codcli = ($this->db35_codcli === 0 || $this->db35_codcli === 0.0 || $this->db35_codcli == ""?@$GLOBALS["HTTP_POST_VARS"]["db35_codcli"]:$this->db35_codcli);
      }else{
-       $this->db35_sequen = ($this->db35_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["db35_sequen"]:$this->db35_sequen);
+       $this->db35_sequen = ($this->db35_sequen === 0 || $this->db35_sequen === 0.0 || $this->db35_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["db35_sequen"]:$this->db35_sequen);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_db_versaocpdcliente {
          $this->db35_sequen = $db35_sequen; 
        }
      }
-     if(($this->db35_sequen == null) || ($this->db35_sequen == "") ){ 
+     if(($this->db35_sequen == null) || ($this->db35_sequen === 0 || $this->db35_sequen === 0.0 || $this->db35_sequen == "") ){ 
        $this->erro_sql = " Campo db35_sequen nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

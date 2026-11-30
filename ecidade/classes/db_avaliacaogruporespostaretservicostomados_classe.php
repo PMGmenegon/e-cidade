@@ -51,14 +51,14 @@ class cl_avaliacaogruporespostaretservicostomados
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->efd04_sequencial = ($this->efd04_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_sequencial"]:$this->efd04_sequencial);
-       $this->efd04_avaliacaogruporesposta = ($this->efd04_avaliacaogruporesposta == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_avaliacaogruporesposta"]:$this->efd04_avaliacaogruporesposta);
-       $this->efd04_cgmcontribuinte = ($this->efd04_cgmcontribuinte == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_cgmcontribuinte"]:$this->efd04_cgmcontribuinte);
-       $this->efd04_cgmprestador = ($this->efd04_cgmprestador == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_cgmprestador"]:$this->efd04_cgmprestador);
-       $this->efd04_ano = ($this->efd04_ano == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_ano"]:$this->efd04_ano);
-       $this->efd04_mes = ($this->efd04_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_mes"]:$this->efd04_mes);
+       $this->efd04_sequencial = ($this->efd04_sequencial === 0 || $this->efd04_sequencial === 0.0 || $this->efd04_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_sequencial"]:$this->efd04_sequencial);
+       $this->efd04_avaliacaogruporesposta = ($this->efd04_avaliacaogruporesposta === 0 || $this->efd04_avaliacaogruporesposta === 0.0 || $this->efd04_avaliacaogruporesposta == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_avaliacaogruporesposta"]:$this->efd04_avaliacaogruporesposta);
+       $this->efd04_cgmcontribuinte = ($this->efd04_cgmcontribuinte === 0 || $this->efd04_cgmcontribuinte === 0.0 || $this->efd04_cgmcontribuinte == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_cgmcontribuinte"]:$this->efd04_cgmcontribuinte);
+       $this->efd04_cgmprestador = ($this->efd04_cgmprestador === 0 || $this->efd04_cgmprestador === 0.0 || $this->efd04_cgmprestador == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_cgmprestador"]:$this->efd04_cgmprestador);
+       $this->efd04_ano = ($this->efd04_ano === 0 || $this->efd04_ano === 0.0 || $this->efd04_ano == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_ano"]:$this->efd04_ano);
+       $this->efd04_mes = ($this->efd04_mes === 0 || $this->efd04_mes === 0.0 || $this->efd04_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_mes"]:$this->efd04_mes);
      }else{
-       $this->efd04_sequencial = ($this->efd04_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_sequencial"]:$this->efd04_sequencial);
+       $this->efd04_sequencial = ($this->efd04_sequencial === 0 || $this->efd04_sequencial === 0.0 || $this->efd04_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["efd04_sequencial"]:$this->efd04_sequencial);
      }
    }
 
@@ -111,7 +111,7 @@ class cl_avaliacaogruporespostaretservicostomados
        return false;
      }
        $this->efd04_sequencial = $efd04_sequencial; 
-     if(($this->efd04_sequencial == null) || ($this->efd04_sequencial == "") ){ 
+     if(($this->efd04_sequencial == null) || ($this->efd04_sequencial === 0 || $this->efd04_sequencial === 0.0 || $this->efd04_sequencial == "") ){ 
        $this->erro_sql = " Campo efd04_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

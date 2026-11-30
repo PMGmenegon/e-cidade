@@ -74,7 +74,7 @@ class cl_motorist {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->u03_habili = ($this->u03_habili == ""?@$GLOBALS["HTTP_POST_VARS"]["u03_habili"]:$this->u03_habili);
+       $this->u03_habili = ($this->u03_habili === 0 || $this->u03_habili === 0.0 || $this->u03_habili == ""?@$GLOBALS["HTTP_POST_VARS"]["u03_habili"]:$this->u03_habili);
        $this->u03_categ = ($this->u03_categ == ""?@$GLOBALS["HTTP_POST_VARS"]["u03_categ"]:$this->u03_categ);
        if($this->u03_vencim == ""){
          $this->u03_vencim_dia = ($this->u03_vencim_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["u03_vencim_dia"]:$this->u03_vencim_dia);
@@ -84,7 +84,7 @@ class cl_motorist {
             $this->u03_vencim = $this->u03_vencim_ano."-".$this->u03_vencim_mes."-".$this->u03_vencim_dia;
          }
        }
-       $this->u03_numcgm = ($this->u03_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["u03_numcgm"]:$this->u03_numcgm);
+       $this->u03_numcgm = ($this->u03_numcgm === 0 || $this->u03_numcgm === 0.0 || $this->u03_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["u03_numcgm"]:$this->u03_numcgm);
      }else{
      }
    }

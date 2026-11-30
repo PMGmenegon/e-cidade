@@ -72,8 +72,8 @@ class cl_matestoqueitemlancconf {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->m96_codlanc = ($this->m96_codlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["m96_codlanc"]:$this->m96_codlanc);
-       $this->m96_id_usuario = ($this->m96_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["m96_id_usuario"]:$this->m96_id_usuario);
+       $this->m96_codlanc = ($this->m96_codlanc === 0 || $this->m96_codlanc === 0.0 || $this->m96_codlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["m96_codlanc"]:$this->m96_codlanc);
+       $this->m96_id_usuario = ($this->m96_id_usuario === 0 || $this->m96_id_usuario === 0.0 || $this->m96_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["m96_id_usuario"]:$this->m96_id_usuario);
        if($this->m96_data == ""){
          $this->m96_data_dia = ($this->m96_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["m96_data_dia"]:$this->m96_data_dia);
          $this->m96_data_mes = ($this->m96_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["m96_data_mes"]:$this->m96_data_mes);
@@ -83,7 +83,7 @@ class cl_matestoqueitemlancconf {
          }
        }
      }else{
-       $this->m96_codlanc = ($this->m96_codlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["m96_codlanc"]:$this->m96_codlanc);
+       $this->m96_codlanc = ($this->m96_codlanc === 0 || $this->m96_codlanc === 0.0 || $this->m96_codlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["m96_codlanc"]:$this->m96_codlanc);
      }
    }
    // funcao para inclusao
@@ -108,7 +108,7 @@ class cl_matestoqueitemlancconf {
        return false;
      }
        $this->m96_codlanc = $m96_codlanc;
-     if(($this->m96_codlanc == null) || ($this->m96_codlanc == "") ){
+     if(($this->m96_codlanc == null) || ($this->m96_codlanc === 0 || $this->m96_codlanc === 0.0 || $this->m96_codlanc == "") ){
        $this->erro_sql = " Campo m96_codlanc nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

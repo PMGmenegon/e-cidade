@@ -45,12 +45,12 @@ class cl_tiporeferenciacalculo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->la61_sequencial = ($this->la61_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["la61_sequencial"]:$this->la61_sequencial);
-       $this->la61_tiporeferencialnumerico = ($this->la61_tiporeferencialnumerico == ""?@$GLOBALS["HTTP_POST_VARS"]["la61_tiporeferencialnumerico"]:$this->la61_tiporeferencialnumerico);
-       $this->la61_atributobase = ($this->la61_atributobase == ""?@$GLOBALS["HTTP_POST_VARS"]["la61_atributobase"]:$this->la61_atributobase);
-       $this->la61_tipocalculo = ($this->la61_tipocalculo == ""?@$GLOBALS["HTTP_POST_VARS"]["la61_tipocalculo"]:$this->la61_tipocalculo);
+       $this->la61_sequencial = ($this->la61_sequencial === 0 || $this->la61_sequencial === 0.0 || $this->la61_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["la61_sequencial"]:$this->la61_sequencial);
+       $this->la61_tiporeferencialnumerico = ($this->la61_tiporeferencialnumerico === 0 || $this->la61_tiporeferencialnumerico === 0.0 || $this->la61_tiporeferencialnumerico == ""?@$GLOBALS["HTTP_POST_VARS"]["la61_tiporeferencialnumerico"]:$this->la61_tiporeferencialnumerico);
+       $this->la61_atributobase = ($this->la61_atributobase === 0 || $this->la61_atributobase === 0.0 || $this->la61_atributobase == ""?@$GLOBALS["HTTP_POST_VARS"]["la61_atributobase"]:$this->la61_atributobase);
+       $this->la61_tipocalculo = ($this->la61_tipocalculo === 0 || $this->la61_tipocalculo === 0.0 || $this->la61_tipocalculo == ""?@$GLOBALS["HTTP_POST_VARS"]["la61_tipocalculo"]:$this->la61_tipocalculo);
      }else{
-       $this->la61_sequencial = ($this->la61_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["la61_sequencial"]:$this->la61_sequencial);
+       $this->la61_sequencial = ($this->la61_sequencial === 0 || $this->la61_sequencial === 0.0 || $this->la61_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["la61_sequencial"]:$this->la61_sequencial);
      }
    }
    // funcao para inclusao
@@ -107,7 +107,7 @@ class cl_tiporeferenciacalculo {
          $this->la61_sequencial = $la61_sequencial;
        }
      }
-     if(($this->la61_sequencial == null) || ($this->la61_sequencial == "") ){
+     if(($this->la61_sequencial == null) || ($this->la61_sequencial === 0 || $this->la61_sequencial === 0.0 || $this->la61_sequencial == "") ){
        $this->erro_sql = " Campo la61_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

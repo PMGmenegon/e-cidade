@@ -73,11 +73,11 @@ class cl_fis_procfiscalvarfix
     public function atualizacampos($exclusao = false)
     {
         if (!$exclusao) {
-            $this->y113_sequencial = ($this->y113_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y113_sequencial"]:$this->y113_sequencial);
-            $this->y113_procfiscal = ($this->y113_procfiscal == ""?@$GLOBALS["HTTP_POST_VARS"]["y113_procfiscal"]:$this->y113_procfiscal);
-            $this->y113_varfix = ($this->y113_varfix == ""?@$GLOBALS["HTTP_POST_VARS"]["y113_varfix"]:$this->y113_varfix);
+            $this->y113_sequencial = ($this->y113_sequencial === 0 || $this->y113_sequencial === 0.0 || $this->y113_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y113_sequencial"]:$this->y113_sequencial);
+            $this->y113_procfiscal = ($this->y113_procfiscal === 0 || $this->y113_procfiscal === 0.0 || $this->y113_procfiscal == ""?@$GLOBALS["HTTP_POST_VARS"]["y113_procfiscal"]:$this->y113_procfiscal);
+            $this->y113_varfix = ($this->y113_varfix === 0 || $this->y113_varfix === 0.0 || $this->y113_varfix == ""?@$GLOBALS["HTTP_POST_VARS"]["y113_varfix"]:$this->y113_varfix);
         } else {
-            $this->y113_sequencial = ($this->y113_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y113_sequencial"]:$this->y113_sequencial);
+            $this->y113_sequencial = ($this->y113_sequencial === 0 || $this->y113_sequencial === 0.0 || $this->y113_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y113_sequencial"]:$this->y113_sequencial);
         }
     }
     // funcao para inclusao

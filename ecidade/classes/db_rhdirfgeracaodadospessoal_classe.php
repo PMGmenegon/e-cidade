@@ -75,14 +75,14 @@ class cl_rhdirfgeracaodadospessoal {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh96_sequencial = ($this->rh96_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_sequencial"]:$this->rh96_sequencial);
-       $this->rh96_rhdirfgeracao = ($this->rh96_rhdirfgeracao == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_rhdirfgeracao"]:$this->rh96_rhdirfgeracao);
-       $this->rh96_numcgm = ($this->rh96_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_numcgm"]:$this->rh96_numcgm);
-       $this->rh96_regist = ($this->rh96_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_regist"]:$this->rh96_regist);
+       $this->rh96_sequencial = ($this->rh96_sequencial === 0 || $this->rh96_sequencial === 0.0 || $this->rh96_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_sequencial"]:$this->rh96_sequencial);
+       $this->rh96_rhdirfgeracao = ($this->rh96_rhdirfgeracao === 0 || $this->rh96_rhdirfgeracao === 0.0 || $this->rh96_rhdirfgeracao == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_rhdirfgeracao"]:$this->rh96_rhdirfgeracao);
+       $this->rh96_numcgm = ($this->rh96_numcgm === 0 || $this->rh96_numcgm === 0.0 || $this->rh96_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_numcgm"]:$this->rh96_numcgm);
+       $this->rh96_regist = ($this->rh96_regist === 0 || $this->rh96_regist === 0.0 || $this->rh96_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_regist"]:$this->rh96_regist);
        $this->rh96_cpfcnpj = ($this->rh96_cpfcnpj == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_cpfcnpj"]:$this->rh96_cpfcnpj);
-       $this->rh96_tipo = ($this->rh96_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_tipo"]:$this->rh96_tipo);
+       $this->rh96_tipo = ($this->rh96_tipo === 0 || $this->rh96_tipo === 0.0 || $this->rh96_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_tipo"]:$this->rh96_tipo);
      }else{
-       $this->rh96_sequencial = ($this->rh96_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_sequencial"]:$this->rh96_sequencial);
+       $this->rh96_sequencial = ($this->rh96_sequencial === 0 || $this->rh96_sequencial === 0.0 || $this->rh96_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh96_sequencial"]:$this->rh96_sequencial);
      }
    }
    // funcao para inclusao
@@ -157,7 +157,7 @@ class cl_rhdirfgeracaodadospessoal {
          $this->rh96_sequencial = $rh96_sequencial;
        }
      }
-     if(($this->rh96_sequencial == null) || ($this->rh96_sequencial == "") ){
+     if(($this->rh96_sequencial == null) || ($this->rh96_sequencial === 0 || $this->rh96_sequencial === 0.0 || $this->rh96_sequencial == "") ){
        $this->erro_sql = " Campo rh96_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

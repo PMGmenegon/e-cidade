@@ -88,11 +88,11 @@ class cl_fis_lancamentotaxadiversos
     public function atualizacampos($exclusao = false)
     {
         if (!$exclusao) {
-            $this->y120_sequencial = ($this->y120_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_sequencial"]:$this->y120_sequencial);
-            $this->y120_cgm = ($this->y120_cgm == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_cgm"]:$this->y120_cgm);
-            $this->y120_taxadiversos = ($this->y120_taxadiversos == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_taxadiversos"]:$this->y120_taxadiversos);
-            $this->y120_unidade = ($this->y120_unidade == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_unidade"]:$this->y120_unidade);
-            $this->y120_periodo = ($this->y120_periodo == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_periodo"]:$this->y120_periodo);
+            $this->y120_sequencial = ($this->y120_sequencial === 0 || $this->y120_sequencial === 0.0 || $this->y120_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_sequencial"]:$this->y120_sequencial);
+            $this->y120_cgm = ($this->y120_cgm === 0 || $this->y120_cgm === 0.0 || $this->y120_cgm == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_cgm"]:$this->y120_cgm);
+            $this->y120_taxadiversos = ($this->y120_taxadiversos === 0 || $this->y120_taxadiversos === 0.0 || $this->y120_taxadiversos == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_taxadiversos"]:$this->y120_taxadiversos);
+            $this->y120_unidade = ($this->y120_unidade === 0 || $this->y120_unidade === 0.0 || $this->y120_unidade == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_unidade"]:$this->y120_unidade);
+            $this->y120_periodo = ($this->y120_periodo === 0 || $this->y120_periodo === 0.0 || $this->y120_periodo == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_periodo"]:$this->y120_periodo);
             if ($this->y120_datainicio == "") {
                 $this->y120_datainicio_dia = ($this->y120_datainicio_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_datainicio_dia"]:$this->y120_datainicio_dia);
                 $this->y120_datainicio_mes = ($this->y120_datainicio_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_datainicio_mes"]:$this->y120_datainicio_mes);
@@ -111,7 +111,7 @@ class cl_fis_lancamentotaxadiversos
             }
             $this->y120_issbase = ($this->y120_issbase == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_issbase"]:$this->y120_issbase);
         } else {
-            $this->y120_sequencial = ($this->y120_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_sequencial"]:$this->y120_sequencial);
+            $this->y120_sequencial = ($this->y120_sequencial === 0 || $this->y120_sequencial === 0.0 || $this->y120_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y120_sequencial"]:$this->y120_sequencial);
         }
     }
   // funcao para Inclusão

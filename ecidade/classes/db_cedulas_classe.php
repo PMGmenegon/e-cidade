@@ -87,18 +87,18 @@ class cl_cedulas {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r05_anousu = ($this->r05_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_anousu"]:$this->r05_anousu);
-       $this->r05_mesusu = ($this->r05_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_mesusu"]:$this->r05_mesusu);
-       $this->r05_cedu0 = ($this->r05_cedu0 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu0"]:$this->r05_cedu0);
-       $this->r05_cedu1 = ($this->r05_cedu1 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu1"]:$this->r05_cedu1);
-       $this->r05_cedu2 = ($this->r05_cedu2 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu2"]:$this->r05_cedu2);
-       $this->r05_cedu3 = ($this->r05_cedu3 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu3"]:$this->r05_cedu3);
-       $this->r05_cedu4 = ($this->r05_cedu4 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu4"]:$this->r05_cedu4);
-       $this->r05_cedu5 = ($this->r05_cedu5 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu5"]:$this->r05_cedu5);
-       $this->r05_cedu6 = ($this->r05_cedu6 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu6"]:$this->r05_cedu6);
-       $this->r05_cedu7 = ($this->r05_cedu7 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu7"]:$this->r05_cedu7);
-       $this->r05_cedu8 = ($this->r05_cedu8 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu8"]:$this->r05_cedu8);
-       $this->r05_cedu9 = ($this->r05_cedu9 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu9"]:$this->r05_cedu9);
+       $this->r05_anousu = ($this->r05_anousu === 0 || $this->r05_anousu === 0.0 || $this->r05_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_anousu"]:$this->r05_anousu);
+       $this->r05_mesusu = ($this->r05_mesusu === 0 || $this->r05_mesusu === 0.0 || $this->r05_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_mesusu"]:$this->r05_mesusu);
+       $this->r05_cedu0 = ($this->r05_cedu0 === 0 || $this->r05_cedu0 === 0.0 || $this->r05_cedu0 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu0"]:$this->r05_cedu0);
+       $this->r05_cedu1 = ($this->r05_cedu1 === 0 || $this->r05_cedu1 === 0.0 || $this->r05_cedu1 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu1"]:$this->r05_cedu1);
+       $this->r05_cedu2 = ($this->r05_cedu2 === 0 || $this->r05_cedu2 === 0.0 || $this->r05_cedu2 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu2"]:$this->r05_cedu2);
+       $this->r05_cedu3 = ($this->r05_cedu3 === 0 || $this->r05_cedu3 === 0.0 || $this->r05_cedu3 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu3"]:$this->r05_cedu3);
+       $this->r05_cedu4 = ($this->r05_cedu4 === 0 || $this->r05_cedu4 === 0.0 || $this->r05_cedu4 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu4"]:$this->r05_cedu4);
+       $this->r05_cedu5 = ($this->r05_cedu5 === 0 || $this->r05_cedu5 === 0.0 || $this->r05_cedu5 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu5"]:$this->r05_cedu5);
+       $this->r05_cedu6 = ($this->r05_cedu6 === 0 || $this->r05_cedu6 === 0.0 || $this->r05_cedu6 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu6"]:$this->r05_cedu6);
+       $this->r05_cedu7 = ($this->r05_cedu7 === 0 || $this->r05_cedu7 === 0.0 || $this->r05_cedu7 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu7"]:$this->r05_cedu7);
+       $this->r05_cedu8 = ($this->r05_cedu8 === 0 || $this->r05_cedu8 === 0.0 || $this->r05_cedu8 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu8"]:$this->r05_cedu8);
+       $this->r05_cedu9 = ($this->r05_cedu9 === 0 || $this->r05_cedu9 === 0.0 || $this->r05_cedu9 == ""?@$GLOBALS["HTTP_POST_VARS"]["r05_cedu9"]:$this->r05_cedu9);
      }else{
      }
    }

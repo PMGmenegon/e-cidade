@@ -69,12 +69,12 @@ class cl_db_logsacessakey {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->codsequen = ($this->codsequen == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequen"]:$this->codsequen);
-       $this->codcam = ($this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
-       $this->conteudocam = ($this->conteudocam == ""?@$GLOBALS["HTTP_POST_VARS"]["conteudocam"]:$this->conteudocam);
+       $this->codsequen = ($this->codsequen === 0 || $this->codsequen === 0.0 || $this->codsequen == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequen"]:$this->codsequen);
+       $this->codcam = ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
+       $this->conteudocam = ($this->conteudocam === 0 || $this->conteudocam === 0.0 || $this->conteudocam == ""?@$GLOBALS["HTTP_POST_VARS"]["conteudocam"]:$this->conteudocam);
      }else{
-       $this->codsequen = ($this->codsequen == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequen"]:$this->codsequen);
-       $this->codcam = ($this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
+       $this->codsequen = ($this->codsequen === 0 || $this->codsequen === 0.0 || $this->codsequen == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequen"]:$this->codsequen);
+       $this->codcam = ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
      }
    }
    // funcao para inclusao
@@ -91,7 +91,7 @@ class cl_db_logsacessakey {
      }
        $this->codsequen = $codsequen; 
        $this->codcam = $codcam; 
-     if(($this->codsequen == null) || ($this->codsequen == "") ){ 
+     if(($this->codsequen == null) || ($this->codsequen === 0 || $this->codsequen === 0.0 || $this->codsequen == "") ){ 
        $this->erro_sql = " Campo codsequen nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -99,7 +99,7 @@ class cl_db_logsacessakey {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->codcam == null) || ($this->codcam == "") ){ 
+     if(($this->codcam == null) || ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == "") ){ 
        $this->erro_sql = " Campo codcam nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

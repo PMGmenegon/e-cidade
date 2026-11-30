@@ -67,11 +67,11 @@ class cl_pcorcamsol {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->pc27_codorc = ($this->pc27_codorc == ""?@$GLOBALS["HTTP_POST_VARS"]["pc27_codorc"]:$this->pc27_codorc);
-       $this->pc27_solic = ($this->pc27_solic == ""?@$GLOBALS["HTTP_POST_VARS"]["pc27_solic"]:$this->pc27_solic);
+       $this->pc27_codorc = ($this->pc27_codorc === 0 || $this->pc27_codorc === 0.0 || $this->pc27_codorc == ""?@$GLOBALS["HTTP_POST_VARS"]["pc27_codorc"]:$this->pc27_codorc);
+       $this->pc27_solic = ($this->pc27_solic === 0 || $this->pc27_solic === 0.0 || $this->pc27_solic == ""?@$GLOBALS["HTTP_POST_VARS"]["pc27_solic"]:$this->pc27_solic);
      }else{
-       $this->pc27_codorc = ($this->pc27_codorc == ""?@$GLOBALS["HTTP_POST_VARS"]["pc27_codorc"]:$this->pc27_codorc);
-       $this->pc27_solic = ($this->pc27_solic == ""?@$GLOBALS["HTTP_POST_VARS"]["pc27_solic"]:$this->pc27_solic);
+       $this->pc27_codorc = ($this->pc27_codorc === 0 || $this->pc27_codorc === 0.0 || $this->pc27_codorc == ""?@$GLOBALS["HTTP_POST_VARS"]["pc27_codorc"]:$this->pc27_codorc);
+       $this->pc27_solic = ($this->pc27_solic === 0 || $this->pc27_solic === 0.0 || $this->pc27_solic == ""?@$GLOBALS["HTTP_POST_VARS"]["pc27_solic"]:$this->pc27_solic);
      }
    }
    // funcao para inclusao
@@ -79,7 +79,7 @@ class cl_pcorcamsol {
       $this->atualizacampos();
        $this->pc27_codorc = $pc27_codorc; 
        $this->pc27_solic = $pc27_solic; 
-     if(($this->pc27_codorc == null) || ($this->pc27_codorc == "") ){ 
+     if(($this->pc27_codorc == null) || ($this->pc27_codorc === 0 || $this->pc27_codorc === 0.0 || $this->pc27_codorc == "") ){ 
        $this->erro_sql = " Campo pc27_codorc nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -87,7 +87,7 @@ class cl_pcorcamsol {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->pc27_solic == null) || ($this->pc27_solic == "") ){ 
+     if(($this->pc27_solic == null) || ($this->pc27_solic === 0 || $this->pc27_solic === 0.0 || $this->pc27_solic == "") ){ 
        $this->erro_sql = " Campo pc27_solic nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

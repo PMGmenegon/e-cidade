@@ -39,7 +39,7 @@ class cl_gerfsad13 {
                  r95_instit = int4 = Instituição do Cálculo
                  ";
    //funcao construtor da classe
-   function cl_gerfsad13() {
+   function __construct() {
      //classes dos rotulos dos campos
      $this->rotulo = new rotulo("gerfsad13");
      $this->pagina_retorno =  basename($GLOBALS["HTTP_SERVER_VARS"]["PHP_SELF"]);
@@ -56,17 +56,17 @@ class cl_gerfsad13 {
    // funcao para atualizar campos
    function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r95_anousu = ($this->r95_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_anousu"]:$this->r95_anousu);
-       $this->r95_mesusu = ($this->r95_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_mesusu"]:$this->r95_mesusu);
-       $this->r95_regist = ($this->r95_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_regist"]:$this->r95_regist);
+       $this->r95_anousu = ($this->r95_anousu === 0 || $this->r95_anousu === 0.0 || $this->r95_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_anousu"]:$this->r95_anousu);
+       $this->r95_mesusu = ($this->r95_mesusu === 0 || $this->r95_mesusu === 0.0 || $this->r95_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_mesusu"]:$this->r95_mesusu);
+       $this->r95_regist = ($this->r95_regist === 0 || $this->r95_regist === 0.0 || $this->r95_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_regist"]:$this->r95_regist);
        $this->r95_rubric = ($this->r95_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_rubric"]:$this->r95_rubric);
-       $this->r95_valor = ($this->r95_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_valor"]:$this->r95_valor);
-       $this->r95_pd = ($this->r95_pd == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_pd"]:$this->r95_pd);
-       $this->r95_quant = ($this->r95_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_quant"]:$this->r95_quant);
+       $this->r95_valor = ($this->r95_valor === 0 || $this->r95_valor === 0.0 || $this->r95_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_valor"]:$this->r95_valor);
+       $this->r95_pd = ($this->r95_pd === 0 || $this->r95_pd === 0.0 || $this->r95_pd == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_pd"]:$this->r95_pd);
+       $this->r95_quant = ($this->r95_quant === 0 || $this->r95_quant === 0.0 || $this->r95_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_quant"]:$this->r95_quant);
        $this->r95_lotac = ($this->r95_lotac == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_lotac"]:$this->r95_lotac);
-       $this->r95_semest = ($this->r95_semest == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_semest"]:$this->r95_semest);
+       $this->r95_semest = ($this->r95_semest === 0 || $this->r95_semest === 0.0 || $this->r95_semest == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_semest"]:$this->r95_semest);
        $this->r95_tpp = ($this->r95_tpp == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_tpp"]:$this->r95_tpp);
-       $this->r95_instit = ($this->r95_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_instit"]:$this->r95_instit);
+       $this->r95_instit = ($this->r95_instit === 0 || $this->r95_instit === 0.0 || $this->r95_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r95_instit"]:$this->r95_instit);
      }else{
      }
    }

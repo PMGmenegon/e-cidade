@@ -70,7 +70,7 @@ class cl_matestoqueval {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->m72_codmatestoqueitem = ($this->m72_codmatestoqueitem == ""?@$GLOBALS["HTTP_POST_VARS"]["m72_codmatestoqueitem"]:$this->m72_codmatestoqueitem);
+       $this->m72_codmatestoqueitem = ($this->m72_codmatestoqueitem === 0 || $this->m72_codmatestoqueitem === 0.0 || $this->m72_codmatestoqueitem == ""?@$GLOBALS["HTTP_POST_VARS"]["m72_codmatestoqueitem"]:$this->m72_codmatestoqueitem);
        if($this->m72_validade == ""){
          $this->m72_validade_dia = ($this->m72_validade_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["m72_validade_dia"]:$this->m72_validade_dia);
          $this->m72_validade_mes = ($this->m72_validade_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["m72_validade_mes"]:$this->m72_validade_mes);
@@ -80,7 +80,7 @@ class cl_matestoqueval {
          }
        }
      }else{
-       $this->m72_codmatestoqueitem = ($this->m72_codmatestoqueitem == ""?@$GLOBALS["HTTP_POST_VARS"]["m72_codmatestoqueitem"]:$this->m72_codmatestoqueitem);
+       $this->m72_codmatestoqueitem = ($this->m72_codmatestoqueitem === 0 || $this->m72_codmatestoqueitem === 0.0 || $this->m72_codmatestoqueitem == ""?@$GLOBALS["HTTP_POST_VARS"]["m72_codmatestoqueitem"]:$this->m72_codmatestoqueitem);
      }
    }
    // funcao para inclusao
@@ -96,7 +96,7 @@ class cl_matestoqueval {
        return false;
      }
        $this->m72_codmatestoqueitem = $m72_codmatestoqueitem;
-     if(($this->m72_codmatestoqueitem == null) || ($this->m72_codmatestoqueitem == "") ){
+     if(($this->m72_codmatestoqueitem == null) || ($this->m72_codmatestoqueitem === 0 || $this->m72_codmatestoqueitem === 0.0 || $this->m72_codmatestoqueitem == "") ){
        $this->erro_sql = " Campo m72_codmatestoqueitem nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

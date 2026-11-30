@@ -108,8 +108,8 @@ class cl_licitem {
        $this->l02_descr6 = ($this->l02_descr6 == ""?@$GLOBALS["HTTP_POST_VARS"]["l02_descr6"]:$this->l02_descr6);
        $this->l02_unent = ($this->l02_unent == ""?@$GLOBALS["HTTP_POST_VARS"]["l02_unent"]:$this->l02_unent);
        $this->l02_unsai = ($this->l02_unsai == ""?@$GLOBALS["HTTP_POST_VARS"]["l02_unsai"]:$this->l02_unsai);
-       $this->l02_quant = ($this->l02_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["l02_quant"]:$this->l02_quant);
-       $this->l02_valor = ($this->l02_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["l02_valor"]:$this->l02_valor);
+       $this->l02_quant = ($this->l02_quant === 0 || $this->l02_quant === 0.0 || $this->l02_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["l02_quant"]:$this->l02_quant);
+       $this->l02_valor = ($this->l02_valor === 0 || $this->l02_valor === 0.0 || $this->l02_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["l02_valor"]:$this->l02_valor);
        $this->l02_compl01 = ($this->l02_compl01 == ""?@$GLOBALS["HTTP_POST_VARS"]["l02_compl01"]:$this->l02_compl01);
        $this->l02_compl02 = ($this->l02_compl02 == ""?@$GLOBALS["HTTP_POST_VARS"]["l02_compl02"]:$this->l02_compl02);
        $this->l02_compl03 = ($this->l02_compl03 == ""?@$GLOBALS["HTTP_POST_VARS"]["l02_compl03"]:$this->l02_compl03);

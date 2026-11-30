@@ -85,7 +85,7 @@ class cl_fis_tipoandam_datafim{
        return false;
      }
 
-     if($this->fi31_tipoandam == "" ){
+     if($this->fi31_tipoandam === 0 || $this->fi31_tipoandam === 0.0 || $this->fi31_tipoandam == "" ){
        $this->erro_sql    = "Tipo de andamento para a data fim não informado.";
        $this->erro_campo  = "fi31_data";
        $this->erro_banco  = "";
@@ -154,7 +154,7 @@ class cl_fis_tipoandam_datafim{
        return false;
      }
 
-     if($this->fi31_tipoandam == "" ){
+     if($this->fi31_tipoandam === 0 || $this->fi31_tipoandam === 0.0 || $this->fi31_tipoandam == "" ){
        $this->erro_sql    = "Tipo de andamento para a data fim não informado.";
        $this->erro_campo  = "fi31_data";
        $this->erro_banco  = "";

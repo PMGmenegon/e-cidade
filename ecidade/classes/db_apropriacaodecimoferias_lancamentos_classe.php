@@ -53,15 +53,15 @@ class cl_apropriacaodecimoferias_lancamentos
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao == false) {
-            $this->id = ($this->id == "" ? @$GLOBALS["_POST"]["id"] : $this->id);
-            $this->c146_apropriacaodecimoferias_id = ($this->c146_apropriacaodecimoferias_id == "" ? @$GLOBALS["_POST"]["c146_apropriacaodecimoferias_id"] : $this->c146_apropriacaodecimoferias_id);
-            $this->c146_regimeprevidencia = ($this->c146_regimeprevidencia == "" ? @$GLOBALS["_POST"]["c146_regimeprevidencia"] : $this->c146_regimeprevidencia);
-            $this->c146_conlancam = ($this->c146_conlancam == "" ? @$GLOBALS["_POST"]["c146_conlancam"] : $this->c146_conlancam);
+            $this->id = ($this->id === 0 || $this->id === 0.0 || $this->id == "" ? @$GLOBALS["_POST"]["id"] : $this->id);
+            $this->c146_apropriacaodecimoferias_id = ($this->c146_apropriacaodecimoferias_id === 0 || $this->c146_apropriacaodecimoferias_id === 0.0 || $this->c146_apropriacaodecimoferias_id == "" ? @$GLOBALS["_POST"]["c146_apropriacaodecimoferias_id"] : $this->c146_apropriacaodecimoferias_id);
+            $this->c146_regimeprevidencia = ($this->c146_regimeprevidencia === 0 || $this->c146_regimeprevidencia === 0.0 || $this->c146_regimeprevidencia == "" ? @$GLOBALS["_POST"]["c146_regimeprevidencia"] : $this->c146_regimeprevidencia);
+            $this->c146_conlancam = ($this->c146_conlancam === 0 || $this->c146_conlancam === 0.0 || $this->c146_conlancam == "" ? @$GLOBALS["_POST"]["c146_conlancam"] : $this->c146_conlancam);
             $this->c146_estornar = ($this->c146_estornar == "f" && isset($GLOBALS["_POST"]["c146_estornar"])) ? $GLOBALS["_POST"]["c146_estornar"] : $this->c146_estornar;
             $this->created_at = ($this->created_at == "" ? @$GLOBALS["_POST"]["created_at"] : $this->created_at);
             $this->updated_at = ($this->updated_at == "" ? @$GLOBALS["_POST"]["updated_at"] : $this->updated_at);
         } else {
-            $this->id = ($this->id == "" ? @$GLOBALS["HTTP_POST_VARS"]["id"] : $this->id);
+            $this->id = ($this->id === 0 || $this->id === 0.0 || $this->id == "" ? @$GLOBALS["HTTP_POST_VARS"]["id"] : $this->id);
         }
     }
 
@@ -140,7 +140,7 @@ class cl_apropriacaodecimoferias_lancamentos
                 $this->id = $id;
             }
         }
-        if (($this->id == null) || ($this->id == "")) {
+        if (($this->id == null) || ($this->id === 0 || $this->id === 0.0 || $this->id == "")) {
             $this->erro_sql = " Campo id não declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";

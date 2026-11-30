@@ -67,10 +67,10 @@ class cl_fis_autosanitariolanc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->nl08_codauto = ($this->nl08_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl08_codauto"]:$this->nl08_codauto);
-       $this->nl08_codsani = ($this->nl08_codsani == ""?@$GLOBALS["HTTP_POST_VARS"]["nl08_codsani"]:$this->nl08_codsani);
+       $this->nl08_codauto = ($this->nl08_codauto === 0 || $this->nl08_codauto === 0.0 || $this->nl08_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl08_codauto"]:$this->nl08_codauto);
+       $this->nl08_codsani = ($this->nl08_codsani === 0 || $this->nl08_codsani === 0.0 || $this->nl08_codsani == ""?@$GLOBALS["HTTP_POST_VARS"]["nl08_codsani"]:$this->nl08_codsani);
      }else{
-       $this->nl08_codauto = ($this->nl08_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl08_codauto"]:$this->nl08_codauto);
+       $this->nl08_codauto = ($this->nl08_codauto === 0 || $this->nl08_codauto === 0.0 || $this->nl08_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl08_codauto"]:$this->nl08_codauto);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_fis_autosanitariolanc {
        return false;
      }
        $this->nl08_codauto = $nl08_codauto;
-     if(($this->nl08_codauto == null) || ($this->nl08_codauto == "") ){
+     if(($this->nl08_codauto == null) || ($this->nl08_codauto === 0 || $this->nl08_codauto === 0.0 || $this->nl08_codauto == "") ){
        $this->erro_sql = " Campo nl08_codauto nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

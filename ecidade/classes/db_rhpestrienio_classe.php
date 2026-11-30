@@ -70,7 +70,7 @@ class cl_rhpestrienio {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh09_regist = ($this->rh09_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh09_regist"]:$this->rh09_regist);
+       $this->rh09_regist = ($this->rh09_regist === 0 || $this->rh09_regist === 0.0 || $this->rh09_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh09_regist"]:$this->rh09_regist);
        if($this->rh09_data == ""){
          $this->rh09_data_dia = ($this->rh09_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["rh09_data_dia"]:$this->rh09_data_dia);
          $this->rh09_data_mes = ($this->rh09_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh09_data_mes"]:$this->rh09_data_mes);
@@ -80,7 +80,7 @@ class cl_rhpestrienio {
          }
        }
      }else{
-       $this->rh09_regist = ($this->rh09_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh09_regist"]:$this->rh09_regist);
+       $this->rh09_regist = ($this->rh09_regist === 0 || $this->rh09_regist === 0.0 || $this->rh09_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh09_regist"]:$this->rh09_regist);
      }
    }
    // funcao para inclusao
@@ -96,7 +96,7 @@ class cl_rhpestrienio {
        return false;
      }
        $this->rh09_regist = $rh09_regist;
-     if(($this->rh09_regist == null) || ($this->rh09_regist == "") ){
+     if(($this->rh09_regist == null) || ($this->rh09_regist === 0 || $this->rh09_regist === 0.0 || $this->rh09_regist == "") ){
        $this->erro_sql = " Campo rh09_regist nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

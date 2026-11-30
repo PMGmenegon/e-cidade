@@ -73,15 +73,15 @@ class cl_reposic {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r64_anousu = ($this->r64_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_anousu"]:$this->r64_anousu);
-       $this->r64_mesusu = ($this->r64_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_mesusu"]:$this->r64_mesusu);
-       $this->r64_regist = ($this->r64_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_regist"]:$this->r64_regist);
+       $this->r64_anousu = ($this->r64_anousu === 0 || $this->r64_anousu === 0.0 || $this->r64_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_anousu"]:$this->r64_anousu);
+       $this->r64_mesusu = ($this->r64_mesusu === 0 || $this->r64_mesusu === 0.0 || $this->r64_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_mesusu"]:$this->r64_mesusu);
+       $this->r64_regist = ($this->r64_regist === 0 || $this->r64_regist === 0.0 || $this->r64_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_regist"]:$this->r64_regist);
        $this->r64_subpes = ($this->r64_subpes == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_subpes"]:$this->r64_subpes);
-       $this->r64_percen = ($this->r64_percen == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_percen"]:$this->r64_percen);
+       $this->r64_percen = ($this->r64_percen === 0 || $this->r64_percen === 0.0 || $this->r64_percen == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_percen"]:$this->r64_percen);
      }else{
-       $this->r64_anousu = ($this->r64_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_anousu"]:$this->r64_anousu);
-       $this->r64_mesusu = ($this->r64_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_mesusu"]:$this->r64_mesusu);
-       $this->r64_regist = ($this->r64_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_regist"]:$this->r64_regist);
+       $this->r64_anousu = ($this->r64_anousu === 0 || $this->r64_anousu === 0.0 || $this->r64_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_anousu"]:$this->r64_anousu);
+       $this->r64_mesusu = ($this->r64_mesusu === 0 || $this->r64_mesusu === 0.0 || $this->r64_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_mesusu"]:$this->r64_mesusu);
+       $this->r64_regist = ($this->r64_regist === 0 || $this->r64_regist === 0.0 || $this->r64_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_regist"]:$this->r64_regist);
        $this->r64_subpes = ($this->r64_subpes == ""?@$GLOBALS["HTTP_POST_VARS"]["r64_subpes"]:$this->r64_subpes);
      }
    }
@@ -104,7 +104,7 @@ class cl_reposic {
        $this->r64_mesusu = $r64_mesusu;
        $this->r64_regist = $r64_regist;
        $this->r64_subpes = $r64_subpes;
-     if(($this->r64_anousu == null) || ($this->r64_anousu == "") ){
+     if(($this->r64_anousu == null) || ($this->r64_anousu === 0 || $this->r64_anousu === 0.0 || $this->r64_anousu == "") ){
        $this->erro_sql = " Campo r64_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -112,7 +112,7 @@ class cl_reposic {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r64_mesusu == null) || ($this->r64_mesusu == "") ){
+     if(($this->r64_mesusu == null) || ($this->r64_mesusu === 0 || $this->r64_mesusu === 0.0 || $this->r64_mesusu == "") ){
        $this->erro_sql = " Campo r64_mesusu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -120,7 +120,7 @@ class cl_reposic {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r64_regist == null) || ($this->r64_regist == "") ){
+     if(($this->r64_regist == null) || ($this->r64_regist === 0 || $this->r64_regist === 0.0 || $this->r64_regist == "") ){
        $this->erro_sql = " Campo r64_regist nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

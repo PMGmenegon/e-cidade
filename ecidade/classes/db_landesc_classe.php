@@ -88,13 +88,13 @@ class cl_landesc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r28_anousu = ($this->r28_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_anousu"]:$this->r28_anousu);
-       $this->r28_mesusu = ($this->r28_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_mesusu"]:$this->r28_mesusu);
-       $this->r28_regist = ($this->r28_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_regist"]:$this->r28_regist);
+       $this->r28_anousu = ($this->r28_anousu === 0 || $this->r28_anousu === 0.0 || $this->r28_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_anousu"]:$this->r28_anousu);
+       $this->r28_mesusu = ($this->r28_mesusu === 0 || $this->r28_mesusu === 0.0 || $this->r28_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_mesusu"]:$this->r28_mesusu);
+       $this->r28_regist = ($this->r28_regist === 0 || $this->r28_regist === 0.0 || $this->r28_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_regist"]:$this->r28_regist);
        $this->r28_codigo = ($this->r28_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_codigo"]:$this->r28_codigo);
-       $this->r28_quant = ($this->r28_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_quant"]:$this->r28_quant);
-       $this->r28_valor = ($this->r28_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_valor"]:$this->r28_valor);
-       $this->r28_seq = ($this->r28_seq == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_seq"]:$this->r28_seq);
+       $this->r28_quant = ($this->r28_quant === 0 || $this->r28_quant === 0.0 || $this->r28_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_quant"]:$this->r28_quant);
+       $this->r28_valor = ($this->r28_valor === 0 || $this->r28_valor === 0.0 || $this->r28_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_valor"]:$this->r28_valor);
+       $this->r28_seq = ($this->r28_seq === 0 || $this->r28_seq === 0.0 || $this->r28_seq == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_seq"]:$this->r28_seq);
        $this->r28_lotac = ($this->r28_lotac == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_lotac"]:$this->r28_lotac);
        $this->r28_ordcom = ($this->r28_ordcom == ""?@$GLOBALS["HTTP_POST_VARS"]["r28_ordcom"]:$this->r28_ordcom);
        if($this->r28_dtemis == ""){

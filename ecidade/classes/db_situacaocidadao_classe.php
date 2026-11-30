@@ -67,10 +67,10 @@ class cl_situacaocidadao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->ov16_sequencial = ($this->ov16_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ov16_sequencial"]:$this->ov16_sequencial);
+       $this->ov16_sequencial = ($this->ov16_sequencial === 0 || $this->ov16_sequencial === 0.0 || $this->ov16_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ov16_sequencial"]:$this->ov16_sequencial);
        $this->ov16_descricao = ($this->ov16_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["ov16_descricao"]:$this->ov16_descricao);
      }else{
-       $this->ov16_sequencial = ($this->ov16_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ov16_sequencial"]:$this->ov16_sequencial);
+       $this->ov16_sequencial = ($this->ov16_sequencial === 0 || $this->ov16_sequencial === 0.0 || $this->ov16_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ov16_sequencial"]:$this->ov16_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_situacaocidadao {
          $this->ov16_sequencial = $ov16_sequencial;
        }
      }
-     if(($this->ov16_sequencial == null) || ($this->ov16_sequencial == "") ){
+     if(($this->ov16_sequencial == null) || ($this->ov16_sequencial === 0 || $this->ov16_sequencial === 0.0 || $this->ov16_sequencial == "") ){
        $this->erro_sql = " Campo ov16_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

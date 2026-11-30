@@ -102,9 +102,9 @@ class cl_meiimportalinhacontador {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->q109_sequencial = ($this->q109_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_sequencial"]:$this->q109_sequencial);
+       $this->q109_sequencial = ($this->q109_sequencial === 0 || $this->q109_sequencial === 0.0 || $this->q109_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_sequencial"]:$this->q109_sequencial);
        $this->q109_municipio = ($this->q109_municipio == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_municipio"]:$this->q109_municipio);
-       $this->q109_meiimportalinha = ($this->q109_meiimportalinha == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_meiimportalinha"]:$this->q109_meiimportalinha);
+       $this->q109_meiimportalinha = ($this->q109_meiimportalinha === 0 || $this->q109_meiimportalinha === 0.0 || $this->q109_meiimportalinha == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_meiimportalinha"]:$this->q109_meiimportalinha);
        $this->q109_ufcrc = ($this->q109_ufcrc == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_ufcrc"]:$this->q109_ufcrc);
        $this->q109_codigocrc = ($this->q109_codigocrc == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_codigocrc"]:$this->q109_codigocrc);
        if($this->q109_datacrc == ""){
@@ -128,7 +128,7 @@ class cl_meiimportalinhacontador {
        $this->q109_fax = ($this->q109_fax == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_fax"]:$this->q109_fax);
        $this->q109_email = ($this->q109_email == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_email"]:$this->q109_email);
      }else{
-       $this->q109_sequencial = ($this->q109_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_sequencial"]:$this->q109_sequencial);
+       $this->q109_sequencial = ($this->q109_sequencial === 0 || $this->q109_sequencial === 0.0 || $this->q109_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["q109_sequencial"]:$this->q109_sequencial);
      }
    }
    // funcao para inclusao
@@ -173,7 +173,7 @@ class cl_meiimportalinhacontador {
          $this->q109_sequencial = $q109_sequencial;
        }
      }
-     if(($this->q109_sequencial == null) || ($this->q109_sequencial == "") ){
+     if(($this->q109_sequencial == null) || ($this->q109_sequencial === 0 || $this->q109_sequencial === 0.0 || $this->q109_sequencial == "") ){
        $this->erro_sql = " Campo q109_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

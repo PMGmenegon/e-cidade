@@ -76,7 +76,7 @@ class cl_recfgts {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r58_regist = ($this->r58_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r58_regist"]:$this->r58_regist);
+       $this->r58_regist = ($this->r58_regist === 0 || $this->r58_regist === 0.0 || $this->r58_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r58_regist"]:$this->r58_regist);
        $this->r58_subpes = ($this->r58_subpes == ""?@$GLOBALS["HTTP_POST_VARS"]["r58_subpes"]:$this->r58_subpes);
        if($this->r58_dtpag == ""){
          $this->r58_dtpag_dia = ($this->r58_dtpag_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["r58_dtpag_dia"]:$this->r58_dtpag_dia);
@@ -86,8 +86,8 @@ class cl_recfgts {
             $this->r58_dtpag = $this->r58_dtpag_ano."-".$this->r58_dtpag_mes."-".$this->r58_dtpag_dia;
          }
        }
-       $this->r58_base = ($this->r58_base == ""?@$GLOBALS["HTTP_POST_VARS"]["r58_base"]:$this->r58_base);
-       $this->r58_base13 = ($this->r58_base13 == ""?@$GLOBALS["HTTP_POST_VARS"]["r58_base13"]:$this->r58_base13);
+       $this->r58_base = ($this->r58_base === 0 || $this->r58_base === 0.0 || $this->r58_base == ""?@$GLOBALS["HTTP_POST_VARS"]["r58_base"]:$this->r58_base);
+       $this->r58_base13 = ($this->r58_base13 === 0 || $this->r58_base13 === 0.0 || $this->r58_base13 == ""?@$GLOBALS["HTTP_POST_VARS"]["r58_base13"]:$this->r58_base13);
      }else{
      }
    }

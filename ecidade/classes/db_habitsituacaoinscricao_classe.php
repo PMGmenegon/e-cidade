@@ -79,7 +79,7 @@ class cl_habitsituacaoinscricao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->ht13_sequencial = ($this->ht13_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht13_sequencial"]:$this->ht13_sequencial);
+       $this->ht13_sequencial = ($this->ht13_sequencial === 0 || $this->ht13_sequencial === 0.0 || $this->ht13_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht13_sequencial"]:$this->ht13_sequencial);
        $this->ht13_descricao = ($this->ht13_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["ht13_descricao"]:$this->ht13_descricao);
        $this->ht13_obs = ($this->ht13_obs == ""?@$GLOBALS["HTTP_POST_VARS"]["ht13_obs"]:$this->ht13_obs);
        if($this->ht13_datainicial == ""){
@@ -99,7 +99,7 @@ class cl_habitsituacaoinscricao {
          }
        }
      }else{
-       $this->ht13_sequencial = ($this->ht13_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht13_sequencial"]:$this->ht13_sequencial);
+       $this->ht13_sequencial = ($this->ht13_sequencial === 0 || $this->ht13_sequencial === 0.0 || $this->ht13_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht13_sequencial"]:$this->ht13_sequencial);
      }
    }
    // funcao para inclusao
@@ -144,7 +144,7 @@ class cl_habitsituacaoinscricao {
          $this->ht13_sequencial = $ht13_sequencial;
        }
      }
-     if(($this->ht13_sequencial == null) || ($this->ht13_sequencial == "") ){
+     if(($this->ht13_sequencial == null) || ($this->ht13_sequencial === 0 || $this->ht13_sequencial === 0.0 || $this->ht13_sequencial == "") ){
        $this->erro_sql = " Campo ht13_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -67,10 +67,10 @@ class cl_mensagemnotificacaotipo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db133_sequencial = ($this->db133_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db133_sequencial"]:$this->db133_sequencial);
+       $this->db133_sequencial = ($this->db133_sequencial === 0 || $this->db133_sequencial === 0.0 || $this->db133_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db133_sequencial"]:$this->db133_sequencial);
        $this->db133_descricao = ($this->db133_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["db133_descricao"]:$this->db133_descricao);
      }else{
-       $this->db133_sequencial = ($this->db133_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db133_sequencial"]:$this->db133_sequencial);
+       $this->db133_sequencial = ($this->db133_sequencial === 0 || $this->db133_sequencial === 0.0 || $this->db133_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db133_sequencial"]:$this->db133_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_mensagemnotificacaotipo {
          $this->db133_sequencial = $db133_sequencial;
        }
      }
-     if(($this->db133_sequencial == null) || ($this->db133_sequencial == "") ){
+     if(($this->db133_sequencial == null) || ($this->db133_sequencial === 0 || $this->db133_sequencial === 0.0 || $this->db133_sequencial == "") ){
        $this->erro_sql = " Campo db133_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

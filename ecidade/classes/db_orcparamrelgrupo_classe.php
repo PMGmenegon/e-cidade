@@ -75,10 +75,10 @@ class cl_orcparamrelgrupo
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao == false) {
-            $this->o112_sequencial = ($this->o112_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["o112_sequencial"] : $this->o112_sequencial);
+            $this->o112_sequencial = ($this->o112_sequencial === 0 || $this->o112_sequencial === 0.0 || $this->o112_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["o112_sequencial"] : $this->o112_sequencial);
             $this->o112_descricao = ($this->o112_descricao == "" ? @$GLOBALS["HTTP_POST_VARS"]["o112_descricao"] : $this->o112_descricao);
         } else {
-            $this->o112_sequencial = ($this->o112_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["o112_sequencial"] : $this->o112_sequencial);
+            $this->o112_sequencial = ($this->o112_sequencial === 0 || $this->o112_sequencial === 0.0 || $this->o112_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["o112_sequencial"] : $this->o112_sequencial);
         }
     }
 
@@ -131,7 +131,7 @@ class cl_orcparamrelgrupo
                 $this->o112_sequencial = $o112_sequencial;
             }
         }
-        if (($this->o112_sequencial == null) || ($this->o112_sequencial == "")) {
+        if (($this->o112_sequencial == null) || ($this->o112_sequencial === 0 || $this->o112_sequencial === 0.0 || $this->o112_sequencial == "")) {
             $this->erro_sql = " Campo o112_sequencial nao declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";

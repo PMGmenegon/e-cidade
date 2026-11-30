@@ -52,8 +52,8 @@ class cl_rhreajustesalarialesocial
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->eso39_sequencial = ($this->eso39_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["eso39_sequencial"]:$this->eso39_sequencial);
-       $this->eso39_matricula = ($this->eso39_matricula == ""?@$GLOBALS["HTTP_POST_VARS"]["eso39_matricula"]:$this->eso39_matricula);
+       $this->eso39_sequencial = ($this->eso39_sequencial === 0 || $this->eso39_sequencial === 0.0 || $this->eso39_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["eso39_sequencial"]:$this->eso39_sequencial);
+       $this->eso39_matricula = ($this->eso39_matricula === 0 || $this->eso39_matricula === 0.0 || $this->eso39_matricula == ""?@$GLOBALS["HTTP_POST_VARS"]["eso39_matricula"]:$this->eso39_matricula);
        if($this->eso39_dataefeito == ""){
          $this->eso39_dataefeito_dia = ($this->eso39_dataefeito_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["eso39_dataefeito_dia"]:$this->eso39_dataefeito_dia);
          $this->eso39_dataefeito_mes = ($this->eso39_dataefeito_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["eso39_dataefeito_mes"]:$this->eso39_dataefeito_mes);
@@ -65,7 +65,7 @@ class cl_rhreajustesalarialesocial
        $this->eso39_tipo = ($this->eso39_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["eso39_tipo"]:$this->eso39_tipo);
        $this->eso39_descricao = ($this->eso39_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["eso39_descricao"]:$this->eso39_descricao);
      }else{
-       $this->eso39_sequencial = ($this->eso39_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["eso39_sequencial"]:$this->eso39_sequencial);
+       $this->eso39_sequencial = ($this->eso39_sequencial === 0 || $this->eso39_sequencial === 0.0 || $this->eso39_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["eso39_sequencial"]:$this->eso39_sequencial);
      }
    }
 
@@ -123,7 +123,7 @@ class cl_rhreajustesalarialesocial
          $this->eso39_sequencial = $eso39_sequencial; 
        }
      }
-     if(($this->eso39_sequencial == null) || ($this->eso39_sequencial == "") ){ 
+     if(($this->eso39_sequencial == null) || ($this->eso39_sequencial === 0 || $this->eso39_sequencial === 0.0 || $this->eso39_sequencial == "") ){ 
        $this->erro_sql = " Campo eso39_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

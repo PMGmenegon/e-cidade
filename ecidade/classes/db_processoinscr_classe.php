@@ -67,8 +67,8 @@ class cl_processoinscr {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->p82_codigo = ($this->p82_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["p82_codigo"]:$this->p82_codigo);
-       $this->p82_inscr = ($this->p82_inscr == ""?@$GLOBALS["HTTP_POST_VARS"]["p82_inscr"]:$this->p82_inscr);
+       $this->p82_codigo = ($this->p82_codigo === 0 || $this->p82_codigo === 0.0 || $this->p82_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["p82_codigo"]:$this->p82_codigo);
+       $this->p82_inscr = ($this->p82_inscr === 0 || $this->p82_inscr === 0.0 || $this->p82_inscr == ""?@$GLOBALS["HTTP_POST_VARS"]["p82_inscr"]:$this->p82_inscr);
      }else{
      }
    }

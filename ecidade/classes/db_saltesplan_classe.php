@@ -66,13 +66,13 @@ class cl_saltesplan {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->k13_conta = ($this->k13_conta == ""?@$GLOBALS["HTTP_POST_VARS"]["k13_conta"]:$this->k13_conta);
-       $this->c01_anousu = ($this->c01_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_anousu"]:$this->c01_anousu);
-       $this->c01_reduz = ($this->c01_reduz == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_reduz"]:$this->c01_reduz);
+       $this->k13_conta = ($this->k13_conta === 0 || $this->k13_conta === 0.0 || $this->k13_conta == ""?@$GLOBALS["HTTP_POST_VARS"]["k13_conta"]:$this->k13_conta);
+       $this->c01_anousu = ($this->c01_anousu === 0 || $this->c01_anousu === 0.0 || $this->c01_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_anousu"]:$this->c01_anousu);
+       $this->c01_reduz = ($this->c01_reduz === 0 || $this->c01_reduz === 0.0 || $this->c01_reduz == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_reduz"]:$this->c01_reduz);
      }else{
-       $this->k13_conta = ($this->k13_conta == ""?@$GLOBALS["HTTP_POST_VARS"]["k13_conta"]:$this->k13_conta);
-       $this->c01_anousu = ($this->c01_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_anousu"]:$this->c01_anousu);
-       $this->c01_reduz = ($this->c01_reduz == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_reduz"]:$this->c01_reduz);
+       $this->k13_conta = ($this->k13_conta === 0 || $this->k13_conta === 0.0 || $this->k13_conta == ""?@$GLOBALS["HTTP_POST_VARS"]["k13_conta"]:$this->k13_conta);
+       $this->c01_anousu = ($this->c01_anousu === 0 || $this->c01_anousu === 0.0 || $this->c01_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_anousu"]:$this->c01_anousu);
+       $this->c01_reduz = ($this->c01_reduz === 0 || $this->c01_reduz === 0.0 || $this->c01_reduz == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_reduz"]:$this->c01_reduz);
      }
    }
    // funcao para inclusao
@@ -81,7 +81,7 @@ class cl_saltesplan {
        $this->k13_conta = $k13_conta;
        $this->c01_anousu = $c01_anousu;
        $this->c01_reduz = $c01_reduz;
-     if(($this->k13_conta == null) || ($this->k13_conta == "") ){
+     if(($this->k13_conta == null) || ($this->k13_conta === 0 || $this->k13_conta === 0.0 || $this->k13_conta == "") ){
        $this->erro_sql = " Campo k13_conta nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -89,7 +89,7 @@ class cl_saltesplan {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->c01_anousu == null) || ($this->c01_anousu == "") ){
+     if(($this->c01_anousu == null) || ($this->c01_anousu === 0 || $this->c01_anousu === 0.0 || $this->c01_anousu == "") ){
        $this->erro_sql = " Campo c01_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -97,7 +97,7 @@ class cl_saltesplan {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->c01_reduz == null) || ($this->c01_reduz == "") ){
+     if(($this->c01_reduz == null) || ($this->c01_reduz === 0 || $this->c01_reduz === 0.0 || $this->c01_reduz == "") ){
        $this->erro_sql = " Campo c01_reduz nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

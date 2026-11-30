@@ -72,11 +72,11 @@ class cl_db_sysparamtipo {
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
        $this->db24_conversao = ($this->db24_conversao == ""?@$GLOBALS["HTTP_POST_VARS"]["db24_conversao"]:$this->db24_conversao);
-       $this->db24_primitivo = ($this->db24_primitivo == ""?@$GLOBALS["HTTP_POST_VARS"]["db24_primitivo"]:$this->db24_primitivo);
+       $this->db24_primitivo = ($this->db24_primitivo === 0 || $this->db24_primitivo === 0.0 || $this->db24_primitivo == ""?@$GLOBALS["HTTP_POST_VARS"]["db24_primitivo"]:$this->db24_primitivo);
        $this->db24_nome = ($this->db24_nome == ""?@$GLOBALS["HTTP_POST_VARS"]["db24_nome"]:$this->db24_nome);
-       $this->db24_codigo = ($this->db24_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db24_codigo"]:$this->db24_codigo);
+       $this->db24_codigo = ($this->db24_codigo === 0 || $this->db24_codigo === 0.0 || $this->db24_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db24_codigo"]:$this->db24_codigo);
      }else{
-       $this->db24_codigo = ($this->db24_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db24_codigo"]:$this->db24_codigo);
+       $this->db24_codigo = ($this->db24_codigo === 0 || $this->db24_codigo === 0.0 || $this->db24_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db24_codigo"]:$this->db24_codigo);
      }
    }
    // funcao para inclusao
@@ -133,7 +133,7 @@ class cl_db_sysparamtipo {
          $this->db24_codigo = $db24_codigo; 
        }
      }
-     if(($this->db24_codigo == null) || ($this->db24_codigo == "") ){ 
+     if(($this->db24_codigo == null) || ($this->db24_codigo === 0 || $this->db24_codigo === 0.0 || $this->db24_codigo == "") ){ 
        $this->erro_sql = " Campo db24_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -74,7 +74,7 @@ class cl_fornrequ {
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
        $this->l10_n_requ = ($this->l10_n_requ == ""?@$GLOBALS["HTTP_POST_VARS"]["l10_n_requ"]:$this->l10_n_requ);
-       $this->l10_n_forn = ($this->l10_n_forn == ""?@$GLOBALS["HTTP_POST_VARS"]["l10_n_forn"]:$this->l10_n_forn);
+       $this->l10_n_forn = ($this->l10_n_forn === 0 || $this->l10_n_forn === 0.0 || $this->l10_n_forn == ""?@$GLOBALS["HTTP_POST_VARS"]["l10_n_forn"]:$this->l10_n_forn);
        $this->l10_p_empe = ($this->l10_p_empe == ""?@$GLOBALS["HTTP_POST_VARS"]["l10_p_empe"]:$this->l10_p_empe);
        $this->l10_n_auto = ($this->l10_n_auto == ""?@$GLOBALS["HTTP_POST_VARS"]["l10_n_auto"]:$this->l10_n_auto);
        $this->l10_2_auto = ($this->l10_2_auto == ""?@$GLOBALS["HTTP_POST_VARS"]["l10_2_auto"]:$this->l10_2_auto);

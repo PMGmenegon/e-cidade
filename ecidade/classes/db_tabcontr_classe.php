@@ -70,7 +70,7 @@ class cl_tabcontr {
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
        $this->h20_descr = ($this->h20_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["h20_descr"]:$this->h20_descr);
-       $this->h20_coluna = ($this->h20_coluna == ""?@$GLOBALS["HTTP_POST_VARS"]["h20_coluna"]:$this->h20_coluna);
+       $this->h20_coluna = ($this->h20_coluna === 0 || $this->h20_coluna === 0.0 || $this->h20_coluna == ""?@$GLOBALS["HTTP_POST_VARS"]["h20_coluna"]:$this->h20_coluna);
        $this->h20_rubr = ($this->h20_rubr == ""?@$GLOBALS["HTTP_POST_VARS"]["h20_rubr"]:$this->h20_rubr);
      }else{
      }

@@ -52,7 +52,7 @@ class cl_contranslanelemento {
                  c114_elemento = varchar(15) = Elemento 
                  ";
    //funcao construtor da classe 
-   function cl_contranslanelemento() { 
+   function __construct() { 
      //classes dos rotulos dos campos
      $this->rotulo = new rotulo("contranslanelemento"); 
      $this->pagina_retorno =  basename($GLOBALS["HTTP_SERVER_VARS"]["PHP_SELF"]);
@@ -69,11 +69,11 @@ class cl_contranslanelemento {
    // funcao para atualizar campos
    function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->c114_sequencial = ($this->c114_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c114_sequencial"]:$this->c114_sequencial);
-       $this->c114_contranslan = ($this->c114_contranslan == ""?@$GLOBALS["HTTP_POST_VARS"]["c114_contranslan"]:$this->c114_contranslan);
+       $this->c114_sequencial = ($this->c114_sequencial === 0 || $this->c114_sequencial === 0.0 || $this->c114_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c114_sequencial"]:$this->c114_sequencial);
+       $this->c114_contranslan = ($this->c114_contranslan === 0 || $this->c114_contranslan === 0.0 || $this->c114_contranslan == ""?@$GLOBALS["HTTP_POST_VARS"]["c114_contranslan"]:$this->c114_contranslan);
        $this->c114_elemento = ($this->c114_elemento == ""?@$GLOBALS["HTTP_POST_VARS"]["c114_elemento"]:$this->c114_elemento);
      }else{
-       $this->c114_sequencial = ($this->c114_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c114_sequencial"]:$this->c114_sequencial);
+       $this->c114_sequencial = ($this->c114_sequencial === 0 || $this->c114_sequencial === 0.0 || $this->c114_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c114_sequencial"]:$this->c114_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_contranslanelemento {
          $this->c114_sequencial = $c114_sequencial; 
        }
      }
-     if(($this->c114_sequencial == null) || ($this->c114_sequencial == "") ){ 
+     if(($this->c114_sequencial == null) || ($this->c114_sequencial === 0 || $this->c114_sequencial === 0.0 || $this->c114_sequencial == "") ){ 
        $this->erro_sql = " Campo c114_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

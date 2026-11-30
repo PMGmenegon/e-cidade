@@ -80,9 +80,9 @@ class cl_atendocupadolog {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at73_id = ($this->at73_id == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_id"]:$this->at73_id);
-       $this->at73_id_usuario = ($this->at73_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_id_usuario"]:$this->at73_id_usuario);
-       $this->at73_codtipo = ($this->at73_codtipo == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_codtipo"]:$this->at73_codtipo);
+       $this->at73_id = ($this->at73_id === 0 || $this->at73_id === 0.0 || $this->at73_id == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_id"]:$this->at73_id);
+       $this->at73_id_usuario = ($this->at73_id_usuario === 0 || $this->at73_id_usuario === 0.0 || $this->at73_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_id_usuario"]:$this->at73_id_usuario);
+       $this->at73_codtipo = ($this->at73_codtipo === 0 || $this->at73_codtipo === 0.0 || $this->at73_codtipo == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_codtipo"]:$this->at73_codtipo);
        if($this->at73_data == ""){
          $this->at73_data_dia = ($this->at73_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_data_dia"]:$this->at73_data_dia);
          $this->at73_data_mes = ($this->at73_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_data_mes"]:$this->at73_data_mes);
@@ -92,10 +92,10 @@ class cl_atendocupadolog {
          }
        }
        $this->at73_hora = ($this->at73_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_hora"]:$this->at73_hora);
-       $this->at73_codatend = ($this->at73_codatend == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_codatend"]:$this->at73_codatend);
-       $this->at73_tarefa = ($this->at73_tarefa == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_tarefa"]:$this->at73_tarefa);
+       $this->at73_codatend = ($this->at73_codatend === 0 || $this->at73_codatend === 0.0 || $this->at73_codatend == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_codatend"]:$this->at73_codatend);
+       $this->at73_tarefa = ($this->at73_tarefa === 0 || $this->at73_tarefa === 0.0 || $this->at73_tarefa == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_tarefa"]:$this->at73_tarefa);
      }else{
-       $this->at73_id = ($this->at73_id == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_id"]:$this->at73_id);
+       $this->at73_id = ($this->at73_id === 0 || $this->at73_id === 0.0 || $this->at73_id == ""?@$GLOBALS["HTTP_POST_VARS"]["at73_id"]:$this->at73_id);
      }
    }
    // funcao para inclusao
@@ -156,7 +156,7 @@ class cl_atendocupadolog {
        return false;
      }
        $this->at73_id = $at73_id;
-     if(($this->at73_id == null) || ($this->at73_id == "") ){
+     if(($this->at73_id == null) || ($this->at73_id === 0 || $this->at73_id === 0.0 || $this->at73_id == "") ){
        $this->erro_sql = " Campo at73_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

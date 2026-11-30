@@ -87,18 +87,18 @@ class cl_folhaemp {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r42_anousu = ($this->r42_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_anousu"]:$this->r42_anousu);
-       $this->r42_mesusu = ($this->r42_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_mesusu"]:$this->r42_mesusu);
+       $this->r42_anousu = ($this->r42_anousu === 0 || $this->r42_anousu === 0.0 || $this->r42_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_anousu"]:$this->r42_anousu);
+       $this->r42_mesusu = ($this->r42_mesusu === 0 || $this->r42_mesusu === 0.0 || $this->r42_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_mesusu"]:$this->r42_mesusu);
        $this->r42_lotac = ($this->r42_lotac == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_lotac"]:$this->r42_lotac);
        $this->r42_proati = ($this->r42_proati == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_proati"]:$this->r42_proati);
        $this->r42_rubric = ($this->r42_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_rubric"]:$this->r42_rubric);
        $this->r42_elemen = ($this->r42_elemen == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_elemen"]:$this->r42_elemen);
-       $this->r42_proven = ($this->r42_proven == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_proven"]:$this->r42_proven);
-       $this->r42_descon = ($this->r42_descon == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_descon"]:$this->r42_descon);
+       $this->r42_proven = ($this->r42_proven === 0 || $this->r42_proven === 0.0 || $this->r42_proven == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_proven"]:$this->r42_proven);
+       $this->r42_descon = ($this->r42_descon === 0 || $this->r42_descon === 0.0 || $this->r42_descon == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_descon"]:$this->r42_descon);
        $this->r42_arqui = ($this->r42_arqui == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_arqui"]:$this->r42_arqui);
        $this->r42_tipo = ($this->r42_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_tipo"]:$this->r42_tipo);
-       $this->r42_reduz = ($this->r42_reduz == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_reduz"]:$this->r42_reduz);
-       $this->r42_saldo = ($this->r42_saldo == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_saldo"]:$this->r42_saldo);
+       $this->r42_reduz = ($this->r42_reduz === 0 || $this->r42_reduz === 0.0 || $this->r42_reduz == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_reduz"]:$this->r42_reduz);
+       $this->r42_saldo = ($this->r42_saldo === 0 || $this->r42_saldo === 0.0 || $this->r42_saldo == ""?@$GLOBALS["HTTP_POST_VARS"]["r42_saldo"]:$this->r42_saldo);
      }else{
      }
    }

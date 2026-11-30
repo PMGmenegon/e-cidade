@@ -71,12 +71,12 @@ class cl_db_modeloimpressao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db66_sequencial = ($this->db66_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db66_sequencial"]:$this->db66_sequencial);
-       $this->db66_db_tipomodeloimpressao = ($this->db66_db_tipomodeloimpressao == ""?@$GLOBALS["HTTP_POST_VARS"]["db66_db_tipomodeloimpressao"]:$this->db66_db_tipomodeloimpressao);
-       $this->db66_db_impressora = ($this->db66_db_impressora == ""?@$GLOBALS["HTTP_POST_VARS"]["db66_db_impressora"]:$this->db66_db_impressora);
+       $this->db66_sequencial = ($this->db66_sequencial === 0 || $this->db66_sequencial === 0.0 || $this->db66_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db66_sequencial"]:$this->db66_sequencial);
+       $this->db66_db_tipomodeloimpressao = ($this->db66_db_tipomodeloimpressao === 0 || $this->db66_db_tipomodeloimpressao === 0.0 || $this->db66_db_tipomodeloimpressao == ""?@$GLOBALS["HTTP_POST_VARS"]["db66_db_tipomodeloimpressao"]:$this->db66_db_tipomodeloimpressao);
+       $this->db66_db_impressora = ($this->db66_db_impressora === 0 || $this->db66_db_impressora === 0.0 || $this->db66_db_impressora == ""?@$GLOBALS["HTTP_POST_VARS"]["db66_db_impressora"]:$this->db66_db_impressora);
        $this->db66_descricao = ($this->db66_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["db66_descricao"]:$this->db66_descricao);
      }else{
-       $this->db66_sequencial = ($this->db66_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db66_sequencial"]:$this->db66_sequencial);
+       $this->db66_sequencial = ($this->db66_sequencial === 0 || $this->db66_sequencial === 0.0 || $this->db66_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db66_sequencial"]:$this->db66_sequencial);
      }
    }
    // funcao para inclusao
@@ -133,7 +133,7 @@ class cl_db_modeloimpressao {
          $this->db66_sequencial = $db66_sequencial;
        }
      }
-     if(($this->db66_sequencial == null) || ($this->db66_sequencial == "") ){
+     if(($this->db66_sequencial == null) || ($this->db66_sequencial === 0 || $this->db66_sequencial === 0.0 || $this->db66_sequencial == "") ){
        $this->erro_sql = " Campo db66_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

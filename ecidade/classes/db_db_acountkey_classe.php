@@ -71,8 +71,8 @@ class cl_db_acountkey {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->id_acount = ($this->id_acount == ""?@$GLOBALS["HTTP_POST_VARS"]["id_acount"]:$this->id_acount);
-       $this->id_codcam = ($this->id_codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["id_codcam"]:$this->id_codcam);
+       $this->id_acount = ($this->id_acount === 0 || $this->id_acount === 0.0 || $this->id_acount == ""?@$GLOBALS["HTTP_POST_VARS"]["id_acount"]:$this->id_acount);
+       $this->id_codcam = ($this->id_codcam === 0 || $this->id_codcam === 0.0 || $this->id_codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["id_codcam"]:$this->id_codcam);
        $this->campotext = ($this->campotext == ""?@$GLOBALS["HTTP_POST_VARS"]["campotext"]:$this->campotext);
        $this->actipo = ($this->actipo == ""?@$GLOBALS["HTTP_POST_VARS"]["actipo"]:$this->actipo);
      }else{

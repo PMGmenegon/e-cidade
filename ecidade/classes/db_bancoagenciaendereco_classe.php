@@ -43,11 +43,11 @@ class cl_bancoagenciaendereco {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db92_sequencial = ($this->db92_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db92_sequencial"]:$this->db92_sequencial);
-       $this->db92_bancoagencia = ($this->db92_bancoagencia == ""?@$GLOBALS["HTTP_POST_VARS"]["db92_bancoagencia"]:$this->db92_bancoagencia);
-       $this->db92_endereco = ($this->db92_endereco == ""?@$GLOBALS["HTTP_POST_VARS"]["db92_endereco"]:$this->db92_endereco);
+       $this->db92_sequencial = ($this->db92_sequencial === 0 || $this->db92_sequencial === 0.0 || $this->db92_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db92_sequencial"]:$this->db92_sequencial);
+       $this->db92_bancoagencia = ($this->db92_bancoagencia === 0 || $this->db92_bancoagencia === 0.0 || $this->db92_bancoagencia == ""?@$GLOBALS["HTTP_POST_VARS"]["db92_bancoagencia"]:$this->db92_bancoagencia);
+       $this->db92_endereco = ($this->db92_endereco === 0 || $this->db92_endereco === 0.0 || $this->db92_endereco == ""?@$GLOBALS["HTTP_POST_VARS"]["db92_endereco"]:$this->db92_endereco);
      }else{
-       $this->db92_sequencial = ($this->db92_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db92_sequencial"]:$this->db92_sequencial);
+       $this->db92_sequencial = ($this->db92_sequencial === 0 || $this->db92_sequencial === 0.0 || $this->db92_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db92_sequencial"]:$this->db92_sequencial);
      }
    }
    // funcao para inclusao
@@ -95,7 +95,7 @@ class cl_bancoagenciaendereco {
          $this->db92_sequencial = $db92_sequencial;
        }
      }
-     if(($this->db92_sequencial == null) || ($this->db92_sequencial == "") ){
+     if(($this->db92_sequencial == null) || ($this->db92_sequencial === 0 || $this->db92_sequencial === 0.0 || $this->db92_sequencial == "") ){
        $this->erro_sql = " Campo db92_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

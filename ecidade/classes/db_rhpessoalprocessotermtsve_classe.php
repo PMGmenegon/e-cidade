@@ -50,8 +50,8 @@ class cl_rhpessoalprocessotermtsve
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->rh275_sequencial = ($this->rh275_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh275_sequencial"]:$this->rh275_sequencial);
-       $this->rh275_sequencialprocessoservidor = ($this->rh275_sequencialprocessoservidor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh275_sequencialprocessoservidor"]:$this->rh275_sequencialprocessoservidor);
+       $this->rh275_sequencial = ($this->rh275_sequencial === 0 || $this->rh275_sequencial === 0.0 || $this->rh275_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh275_sequencial"]:$this->rh275_sequencial);
+       $this->rh275_sequencialprocessoservidor = ($this->rh275_sequencialprocessoservidor === 0 || $this->rh275_sequencialprocessoservidor === 0.0 || $this->rh275_sequencialprocessoservidor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh275_sequencialprocessoservidor"]:$this->rh275_sequencialprocessoservidor);
        if($this->rh275_dtterm == ""){
          $this->rh275_dtterm_dia = ($this->rh275_dtterm_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["rh275_dtterm_dia"]:$this->rh275_dtterm_dia);
          $this->rh275_dtterm_mes = ($this->rh275_dtterm_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh275_dtterm_mes"]:$this->rh275_dtterm_mes);
@@ -62,7 +62,7 @@ class cl_rhpessoalprocessotermtsve
        }
        $this->rh275_mtvdesligtsv = ($this->rh275_mtvdesligtsv == ""?@$GLOBALS["HTTP_POST_VARS"]["rh275_mtvdesligtsv"]:$this->rh275_mtvdesligtsv);
      }else{
-       $this->rh275_sequencial = ($this->rh275_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh275_sequencial"]:$this->rh275_sequencial);
+       $this->rh275_sequencial = ($this->rh275_sequencial === 0 || $this->rh275_sequencial === 0.0 || $this->rh275_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh275_sequencial"]:$this->rh275_sequencial);
      }
    }
 
@@ -82,7 +82,7 @@ class cl_rhpessoalprocessotermtsve
        $this->rh275_dtterm = "null";
      }
        $this->rh275_sequencial = $rh275_sequencial; 
-     if(($this->rh275_sequencial == null) || ($this->rh275_sequencial == "") ){ 
+     if(($this->rh275_sequencial == null) || ($this->rh275_sequencial === 0 || $this->rh275_sequencial === 0.0 || $this->rh275_sequencial == "") ){ 
        $this->erro_sql = " Campo rh275_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

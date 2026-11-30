@@ -67,10 +67,10 @@ class cl_fis_lanccgm {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->nl06_codlanc = ($this->nl06_codlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl06_codlanc"]:$this->nl06_codlanc);
-       $this->nl06_numcgm = ($this->nl06_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["nl06_numcgm"]:$this->nl06_numcgm);
+       $this->nl06_codlanc = ($this->nl06_codlanc === 0 || $this->nl06_codlanc === 0.0 || $this->nl06_codlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl06_codlanc"]:$this->nl06_codlanc);
+       $this->nl06_numcgm = ($this->nl06_numcgm === 0 || $this->nl06_numcgm === 0.0 || $this->nl06_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["nl06_numcgm"]:$this->nl06_numcgm);
      }else{
-       $this->nl06_codlanc = ($this->nl06_codlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl06_codlanc"]:$this->nl06_codlanc);
+       $this->nl06_codlanc = ($this->nl06_codlanc === 0 || $this->nl06_codlanc === 0.0 || $this->nl06_codlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl06_codlanc"]:$this->nl06_codlanc);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_fis_lanccgm {
        return false;
      }
        $this->nl06_codlanc = $nl06_codlanc;
-     if(($this->nl06_codlanc == null) || ($this->nl06_codlanc == "") ){
+     if(($this->nl06_codlanc == null) || ($this->nl06_codlanc === 0 || $this->nl06_codlanc === 0.0 || $this->nl06_codlanc == "") ){
        $this->erro_sql = " Campo nl06_codlanc nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

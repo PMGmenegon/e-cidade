@@ -80,8 +80,8 @@ class cl_bomov {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->bo04_codmov = ($this->bo04_codmov == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_codmov"]:$this->bo04_codmov);
-       $this->bo04_codbo = ($this->bo04_codbo == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_codbo"]:$this->bo04_codbo);
+       $this->bo04_codmov = ($this->bo04_codmov === 0 || $this->bo04_codmov === 0.0 || $this->bo04_codmov == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_codmov"]:$this->bo04_codmov);
+       $this->bo04_codbo = ($this->bo04_codbo === 0 || $this->bo04_codbo === 0.0 || $this->bo04_codbo == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_codbo"]:$this->bo04_codbo);
        if($this->bo04_datamov == ""){
          $this->bo04_datamov_dia = ($this->bo04_datamov_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_datamov_dia"]:$this->bo04_datamov_dia);
          $this->bo04_datamov_mes = ($this->bo04_datamov_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_datamov_mes"]:$this->bo04_datamov_mes);
@@ -90,12 +90,12 @@ class cl_bomov {
             $this->bo04_datamov = $this->bo04_datamov_ano."-".$this->bo04_datamov_mes."-".$this->bo04_datamov_dia;
          }
        }
-       $this->bo04_coddepto_ori = ($this->bo04_coddepto_ori == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_coddepto_ori"]:$this->bo04_coddepto_ori);
-       $this->bo04_coddepto_dest = ($this->bo04_coddepto_dest == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_coddepto_dest"]:$this->bo04_coddepto_dest);
+       $this->bo04_coddepto_ori = ($this->bo04_coddepto_ori === 0 || $this->bo04_coddepto_ori === 0.0 || $this->bo04_coddepto_ori == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_coddepto_ori"]:$this->bo04_coddepto_ori);
+       $this->bo04_coddepto_dest = ($this->bo04_coddepto_dest === 0 || $this->bo04_coddepto_dest === 0.0 || $this->bo04_coddepto_dest == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_coddepto_dest"]:$this->bo04_coddepto_dest);
        $this->bo04_entrada = ($this->bo04_entrada == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_entrada"]:$this->bo04_entrada);
        $this->bo04_saida = ($this->bo04_saida == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_saida"]:$this->bo04_saida);
      }else{
-       $this->bo04_codmov = ($this->bo04_codmov == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_codmov"]:$this->bo04_codmov);
+       $this->bo04_codmov = ($this->bo04_codmov === 0 || $this->bo04_codmov === 0.0 || $this->bo04_codmov == ""?@$GLOBALS["HTTP_POST_VARS"]["bo04_codmov"]:$this->bo04_codmov);
      }
    }
    // funcao para inclusao
@@ -179,7 +179,7 @@ class cl_bomov {
          $this->bo04_codmov = $bo04_codmov;
        }
      }
-     if(($this->bo04_codmov == null) || ($this->bo04_codmov == "") ){
+     if(($this->bo04_codmov == null) || ($this->bo04_codmov === 0 || $this->bo04_codmov === 0.0 || $this->bo04_codmov == "") ){
        $this->erro_sql = " Campo bo04_codmov nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

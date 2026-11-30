@@ -97,12 +97,12 @@ class cl_db_logs {
        }
        $this->hora = ($this->hora == ""?@$GLOBALS["HTTP_POST_VARS"]["hora"]:$this->hora);
        $this->arquivo = ($this->arquivo == ""?@$GLOBALS["HTTP_POST_VARS"]["arquivo"]:$this->arquivo);
-       $this->matricula = ($this->matricula == ""?@$GLOBALS["HTTP_POST_VARS"]["matricula"]:$this->matricula);
-       $this->inscricao = ($this->inscricao == ""?@$GLOBALS["HTTP_POST_VARS"]["inscricao"]:$this->inscricao);
-       $this->numcgm = ($this->numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["numcgm"]:$this->numcgm);
+       $this->matricula = ($this->matricula === 0 || $this->matricula === 0.0 || $this->matricula == ""?@$GLOBALS["HTTP_POST_VARS"]["matricula"]:$this->matricula);
+       $this->inscricao = ($this->inscricao === 0 || $this->inscricao === 0.0 || $this->inscricao == ""?@$GLOBALS["HTTP_POST_VARS"]["inscricao"]:$this->inscricao);
+       $this->numcgm = ($this->numcgm === 0 || $this->numcgm === 0.0 || $this->numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["numcgm"]:$this->numcgm);
        $this->obs = ($this->obs == ""?@$GLOBALS["HTTP_POST_VARS"]["obs"]:$this->obs);
-       $this->id_usuario = ($this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
-       $this->sistema = ($this->sistema == ""?@$GLOBALS["HTTP_POST_VARS"]["sistema"]:$this->sistema);
+       $this->id_usuario = ($this->id_usuario === 0 || $this->id_usuario === 0.0 || $this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
+       $this->sistema = ($this->sistema === 0 || $this->sistema === 0.0 || $this->sistema == ""?@$GLOBALS["HTTP_POST_VARS"]["sistema"]:$this->sistema);
      }else{
      }
    }

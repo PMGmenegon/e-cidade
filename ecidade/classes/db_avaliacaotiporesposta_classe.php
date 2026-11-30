@@ -67,10 +67,10 @@ class cl_avaliacaotiporesposta {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db105_sequencial = ($this->db105_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db105_sequencial"]:$this->db105_sequencial);
+       $this->db105_sequencial = ($this->db105_sequencial === 0 || $this->db105_sequencial === 0.0 || $this->db105_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db105_sequencial"]:$this->db105_sequencial);
        $this->db105_descricao = ($this->db105_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["db105_descricao"]:$this->db105_descricao);
      }else{
-       $this->db105_sequencial = ($this->db105_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db105_sequencial"]:$this->db105_sequencial);
+       $this->db105_sequencial = ($this->db105_sequencial === 0 || $this->db105_sequencial === 0.0 || $this->db105_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db105_sequencial"]:$this->db105_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_avaliacaotiporesposta {
          $this->db105_sequencial = $db105_sequencial;
        }
      }
-     if(($this->db105_sequencial == null) || ($this->db105_sequencial == "") ){
+     if(($this->db105_sequencial == null) || ($this->db105_sequencial === 0 || $this->db105_sequencial === 0.0 || $this->db105_sequencial == "") ){
        $this->erro_sql = " Campo db105_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

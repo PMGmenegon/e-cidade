@@ -45,11 +45,11 @@ class cl_tipomovimentacaobnafar
     public function atualizacampos($exclusao = false)
     {
 		if($exclusao==false){
-			$this->fa68_codigo = ($this->fa68_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa68_codigo"]:$this->fa68_codigo);
+			$this->fa68_codigo = ($this->fa68_codigo === 0 || $this->fa68_codigo === 0.0 || $this->fa68_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa68_codigo"]:$this->fa68_codigo);
 			$this->fa68_descricao = ($this->fa68_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["fa68_descricao"]:$this->fa68_descricao);
 			$this->fa68_tipo = ($this->fa68_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa68_tipo"]:$this->fa68_tipo);
 		}else{
-			$this->fa68_codigo = ($this->fa68_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa68_codigo"]:$this->fa68_codigo);
+			$this->fa68_codigo = ($this->fa68_codigo === 0 || $this->fa68_codigo === 0.0 || $this->fa68_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa68_codigo"]:$this->fa68_codigo);
 		}
 	}
 

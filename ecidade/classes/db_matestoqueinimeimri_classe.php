@@ -69,11 +69,11 @@ class cl_matestoqueinimeimri {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->m48_codigo = ($this->m48_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["m48_codigo"]:$this->m48_codigo);
-       $this->m48_codmatrequiitem = ($this->m48_codmatrequiitem == ""?@$GLOBALS["HTTP_POST_VARS"]["m48_codmatrequiitem"]:$this->m48_codmatrequiitem);
-       $this->m48_codmatestoqueinimei = ($this->m48_codmatestoqueinimei == ""?@$GLOBALS["HTTP_POST_VARS"]["m48_codmatestoqueinimei"]:$this->m48_codmatestoqueinimei);
+       $this->m48_codigo = ($this->m48_codigo === 0 || $this->m48_codigo === 0.0 || $this->m48_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["m48_codigo"]:$this->m48_codigo);
+       $this->m48_codmatrequiitem = ($this->m48_codmatrequiitem === 0 || $this->m48_codmatrequiitem === 0.0 || $this->m48_codmatrequiitem == ""?@$GLOBALS["HTTP_POST_VARS"]["m48_codmatrequiitem"]:$this->m48_codmatrequiitem);
+       $this->m48_codmatestoqueinimei = ($this->m48_codmatestoqueinimei === 0 || $this->m48_codmatestoqueinimei === 0.0 || $this->m48_codmatestoqueinimei == ""?@$GLOBALS["HTTP_POST_VARS"]["m48_codmatestoqueinimei"]:$this->m48_codmatestoqueinimei);
      }else{
-       $this->m48_codigo = ($this->m48_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["m48_codigo"]:$this->m48_codigo);
+       $this->m48_codigo = ($this->m48_codigo === 0 || $this->m48_codigo === 0.0 || $this->m48_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["m48_codigo"]:$this->m48_codigo);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_matestoqueinimeimri {
          $this->m48_codigo = $m48_codigo;
        }
      }
-     if(($this->m48_codigo == null) || ($this->m48_codigo == "") ){
+     if(($this->m48_codigo == null) || ($this->m48_codigo === 0 || $this->m48_codigo === 0.0 || $this->m48_codigo == "") ){
        $this->erro_sql = " Campo m48_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

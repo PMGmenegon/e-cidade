@@ -73,13 +73,13 @@ class cl_fis_autolocallanclanc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->nl02_codauto = ($this->nl02_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_codauto"]:$this->nl02_codauto);
-       $this->nl02_codigo = ($this->nl02_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_codigo"]:$this->nl02_codigo);
-       $this->nl02_codi = ($this->nl02_codi == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_codi"]:$this->nl02_codi);
-       $this->nl02_numero = ($this->nl02_numero == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_numero"]:$this->nl02_numero);
+       $this->nl02_codauto = ($this->nl02_codauto === 0 || $this->nl02_codauto === 0.0 || $this->nl02_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_codauto"]:$this->nl02_codauto);
+       $this->nl02_codigo = ($this->nl02_codigo === 0 || $this->nl02_codigo === 0.0 || $this->nl02_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_codigo"]:$this->nl02_codigo);
+       $this->nl02_codi = ($this->nl02_codi === 0 || $this->nl02_codi === 0.0 || $this->nl02_codi == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_codi"]:$this->nl02_codi);
+       $this->nl02_numero = ($this->nl02_numero === 0 || $this->nl02_numero === 0.0 || $this->nl02_numero == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_numero"]:$this->nl02_numero);
        $this->nl02_compl = ($this->nl02_compl == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_compl"]:$this->nl02_compl);
      }else{
-       $this->nl02_codauto = ($this->nl02_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_codauto"]:$this->nl02_codauto);
+       $this->nl02_codauto = ($this->nl02_codauto === 0 || $this->nl02_codauto === 0.0 || $this->nl02_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl02_codauto"]:$this->nl02_codauto);
      }
    }
    // funcao para inclusao
@@ -113,7 +113,7 @@ class cl_fis_autolocallanclanc {
        return false;
      }
        $this->nl02_codauto = $nl02_codauto;
-     if(($this->nl02_codauto == null) || ($this->nl02_codauto == "") ){
+     if(($this->nl02_codauto == null) || ($this->nl02_codauto === 0 || $this->nl02_codauto === 0.0 || $this->nl02_codauto == "") ){
        $this->erro_sql = " Campo nl02_codauto nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

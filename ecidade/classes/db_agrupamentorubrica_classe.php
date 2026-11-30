@@ -73,12 +73,12 @@ class cl_agrupamentorubrica {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh113_sequencial = ($this->rh113_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh113_sequencial"]:$this->rh113_sequencial);
-       $this->rh113_codigo = ($this->rh113_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh113_codigo"]:$this->rh113_codigo);
+       $this->rh113_sequencial = ($this->rh113_sequencial === 0 || $this->rh113_sequencial === 0.0 || $this->rh113_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh113_sequencial"]:$this->rh113_sequencial);
+       $this->rh113_codigo = ($this->rh113_codigo === 0 || $this->rh113_codigo === 0.0 || $this->rh113_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh113_codigo"]:$this->rh113_codigo);
        $this->rh113_descricao = ($this->rh113_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["rh113_descricao"]:$this->rh113_descricao);
-       $this->rh113_tipo = ($this->rh113_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh113_tipo"]:$this->rh113_tipo);
+       $this->rh113_tipo = ($this->rh113_tipo === 0 || $this->rh113_tipo === 0.0 || $this->rh113_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh113_tipo"]:$this->rh113_tipo);
      }else{
-       $this->rh113_sequencial = ($this->rh113_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh113_sequencial"]:$this->rh113_sequencial);
+       $this->rh113_sequencial = ($this->rh113_sequencial === 0 || $this->rh113_sequencial === 0.0 || $this->rh113_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh113_sequencial"]:$this->rh113_sequencial);
      }
    }
    // funcao para inclusao
@@ -145,7 +145,7 @@ class cl_agrupamentorubrica {
          $this->rh113_sequencial = $rh113_sequencial;
        }
      }
-     if(($this->rh113_sequencial == null) || ($this->rh113_sequencial == "") ){
+     if(($this->rh113_sequencial == null) || ($this->rh113_sequencial === 0 || $this->rh113_sequencial === 0.0 || $this->rh113_sequencial == "") ){
        $this->erro_sql = " Campo rh113_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -294,7 +294,7 @@ class cl_agrupamentorubrica {
            $resac = db_query("insert into db_acount values($acount,3478,19559,'".AddSlashes(pg_result($resaco,$conresaco,'rh113_descricao'))."','$this->rh113_descricao',".db_getsession('DB_datausu').",".db_getsession('DB_id_usuario').")");
          if(isset($GLOBALS["HTTP_POST_VARS"]["rh113_tipo"]) || $this->rh113_tipo != "")
            $resac = db_query("insert into db_acount values($acount,3478,19561,'".AddSlashes(pg_result($resaco,$conresaco,'rh113_tipo'))."','$this->rh113_tipo',".db_getsession('DB_datausu').",".db_getsession('DB_id_usuario').")");
-         if(isset($GLOBALS["HTTP_POST_VARS"]["rh113_tipogrupo"]) || $this->rh113_tipogrupo != "")
+         if(isset($GLOBALS["HTTP_POST_VARS"]["rh113_tipogrupo"]) || ($this->rh113_tipogrupo != "" && $this->rh113_tipogrupo !== 0 && $this->rh113_tipogrupo !== 0.0))
            $resac = db_query("insert into db_acount values($acount,3478,1011850,'".AddSlashes(pg_result($resaco,$conresaco,'rh113_tipogrupo'))."','$this->rh113_tipogrupo',".db_getsession('DB_datausu').",".db_getsession('DB_id_usuario').")");
        }
      }
@@ -505,7 +505,7 @@ class cl_agrupamentorubrica {
     return $sSql;
   }
 
-  function sql_queryRubricasAgrupamento ($sCampos = '*', $iCodigoAgrupamento, $sOrderBy = null) {
+  function sql_queryRubricasAgrupamento ($sCampos = '*', $iCodigoAgrupamento = null, $sOrderBy = null) {
 
   	$iInstituicao = db_getsession('DB_instit');
 

@@ -71,12 +71,12 @@ class cl_cgmsaude {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->z01_numcgm = ($this->z01_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_numcgm"]:$this->z01_numcgm);
-       $this->z01_tiposangue = ($this->z01_tiposangue == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_tiposangue"]:$this->z01_tiposangue);
-       $this->z01_fatorrh = ($this->z01_fatorrh == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_fatorrh"]:$this->z01_fatorrh);
+       $this->z01_numcgm = ($this->z01_numcgm === 0 || $this->z01_numcgm === 0.0 || $this->z01_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_numcgm"]:$this->z01_numcgm);
+       $this->z01_tiposangue = ($this->z01_tiposangue === 0 || $this->z01_tiposangue === 0.0 || $this->z01_tiposangue == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_tiposangue"]:$this->z01_tiposangue);
+       $this->z01_fatorrh = ($this->z01_fatorrh === 0 || $this->z01_fatorrh === 0.0 || $this->z01_fatorrh == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_fatorrh"]:$this->z01_fatorrh);
        $this->z01_cartaosus = ($this->z01_cartaosus == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_cartaosus"]:$this->z01_cartaosus);
      }else{
-       $this->z01_numcgm = ($this->z01_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_numcgm"]:$this->z01_numcgm);
+       $this->z01_numcgm = ($this->z01_numcgm === 0 || $this->z01_numcgm === 0.0 || $this->z01_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_numcgm"]:$this->z01_numcgm);
      }
    }
    // funcao para inclusao
@@ -110,7 +110,7 @@ class cl_cgmsaude {
        return false;
      }
        $this->z01_numcgm = $z01_numcgm; 
-     if(($this->z01_numcgm == null) || ($this->z01_numcgm == "") ){ 
+     if(($this->z01_numcgm == null) || ($this->z01_numcgm === 0 || $this->z01_numcgm === 0.0 || $this->z01_numcgm == "") ){ 
        $this->erro_sql = " Campo z01_numcgm nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

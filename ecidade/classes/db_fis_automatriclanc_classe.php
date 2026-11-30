@@ -67,10 +67,10 @@ class cl_fis_automatriclanc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->nl05_codauto = ($this->nl05_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl05_codauto"]:$this->nl05_codauto);
-       $this->nl05_matric = ($this->nl05_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["nl05_matric"]:$this->nl05_matric);
+       $this->nl05_codauto = ($this->nl05_codauto === 0 || $this->nl05_codauto === 0.0 || $this->nl05_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl05_codauto"]:$this->nl05_codauto);
+       $this->nl05_matric = ($this->nl05_matric === 0 || $this->nl05_matric === 0.0 || $this->nl05_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["nl05_matric"]:$this->nl05_matric);
      }else{
-       $this->nl05_codauto = ($this->nl05_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl05_codauto"]:$this->nl05_codauto);
+       $this->nl05_codauto = ($this->nl05_codauto === 0 || $this->nl05_codauto === 0.0 || $this->nl05_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl05_codauto"]:$this->nl05_codauto);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_fis_automatriclanc {
        return false;
      }
        $this->nl05_codauto = $nl05_codauto;
-     if(($this->nl05_codauto == null) || ($this->nl05_codauto == "") ){
+     if(($this->nl05_codauto == null) || ($this->nl05_codauto === 0 || $this->nl05_codauto === 0.0 || $this->nl05_codauto == "") ){
        $this->erro_sql = " Campo nl05_codauto nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

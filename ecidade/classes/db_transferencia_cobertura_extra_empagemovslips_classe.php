@@ -45,11 +45,11 @@ class cl_transferencia_cobertura_extra_empagemovslips
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->id = ($this->id == ""?@$GLOBALS["HTTP_POST_VARS"]["id"]:$this->id);
-       $this->transferencia_cobertura_extra_id = ($this->transferencia_cobertura_extra_id == ""?@$GLOBALS["HTTP_POST_VARS"]["transferencia_cobertura_extra_id"]:$this->transferencia_cobertura_extra_id);
-       $this->empagemovslips_id = ($this->empagemovslips_id == ""?@$GLOBALS["HTTP_POST_VARS"]["empagemovslips_id"]:$this->empagemovslips_id);
+       $this->id = ($this->id === 0 || $this->id === 0.0 || $this->id == ""?@$GLOBALS["HTTP_POST_VARS"]["id"]:$this->id);
+       $this->transferencia_cobertura_extra_id = ($this->transferencia_cobertura_extra_id === 0 || $this->transferencia_cobertura_extra_id === 0.0 || $this->transferencia_cobertura_extra_id == ""?@$GLOBALS["HTTP_POST_VARS"]["transferencia_cobertura_extra_id"]:$this->transferencia_cobertura_extra_id);
+       $this->empagemovslips_id = ($this->empagemovslips_id === 0 || $this->empagemovslips_id === 0.0 || $this->empagemovslips_id == ""?@$GLOBALS["HTTP_POST_VARS"]["empagemovslips_id"]:$this->empagemovslips_id);
      }else{
-       $this->id = ($this->id == ""?@$GLOBALS["HTTP_POST_VARS"]["id"]:$this->id);
+       $this->id = ($this->id === 0 || $this->id === 0.0 || $this->id == ""?@$GLOBALS["HTTP_POST_VARS"]["id"]:$this->id);
      }
    }
 
@@ -98,7 +98,7 @@ class cl_transferencia_cobertura_extra_empagemovslips
          $this->id = $id; 
        }
      }
-     if(($this->id == null) || ($this->id == "") ){ 
+     if(($this->id == null) || ($this->id === 0 || $this->id === 0.0 || $this->id == "") ){ 
        $this->erro_sql = " Campo id não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

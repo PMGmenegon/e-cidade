@@ -45,11 +45,11 @@ class cl_subtaxas
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->ar54_subtaxa = ($this->ar54_subtaxa == ""?@$GLOBALS["HTTP_POST_VARS"]["ar54_subtaxa"]:$this->ar54_subtaxa);
-       $this->ar54_taxa = ($this->ar54_taxa == ""?@$GLOBALS["HTTP_POST_VARS"]["ar54_taxa"]:$this->ar54_taxa);
-       $this->ar54_sequencial = ($this->ar54_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ar54_sequencial"]:$this->ar54_sequencial);
+       $this->ar54_subtaxa = ($this->ar54_subtaxa === 0 || $this->ar54_subtaxa === 0.0 || $this->ar54_subtaxa == ""?@$GLOBALS["HTTP_POST_VARS"]["ar54_subtaxa"]:$this->ar54_subtaxa);
+       $this->ar54_taxa = ($this->ar54_taxa === 0 || $this->ar54_taxa === 0.0 || $this->ar54_taxa == ""?@$GLOBALS["HTTP_POST_VARS"]["ar54_taxa"]:$this->ar54_taxa);
+       $this->ar54_sequencial = ($this->ar54_sequencial === 0 || $this->ar54_sequencial === 0.0 || $this->ar54_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ar54_sequencial"]:$this->ar54_sequencial);
      }else{
-       $this->ar54_sequencial = ($this->ar54_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ar54_sequencial"]:$this->ar54_sequencial);
+       $this->ar54_sequencial = ($this->ar54_sequencial === 0 || $this->ar54_sequencial === 0.0 || $this->ar54_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ar54_sequencial"]:$this->ar54_sequencial);
      }
    }
 

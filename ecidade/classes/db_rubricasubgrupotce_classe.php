@@ -47,12 +47,12 @@ class cl_rubricasubgrupotce
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->rh263_sequencial = ($this->rh263_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh263_sequencial"]:$this->rh263_sequencial);
+       $this->rh263_sequencial = ($this->rh263_sequencial === 0 || $this->rh263_sequencial === 0.0 || $this->rh263_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh263_sequencial"]:$this->rh263_sequencial);
        $this->rh263_grupo = ($this->rh263_grupo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh263_grupo"]:$this->rh263_grupo);
        $this->rh263_subgrupo = ($this->rh263_subgrupo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh263_subgrupo"]:$this->rh263_subgrupo);
        $this->rh263_descricao = ($this->rh263_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["rh263_descricao"]:$this->rh263_descricao);
      }else{
-       $this->rh263_sequencial = ($this->rh263_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh263_sequencial"]:$this->rh263_sequencial);
+       $this->rh263_sequencial = ($this->rh263_sequencial === 0 || $this->rh263_sequencial === 0.0 || $this->rh263_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh263_sequencial"]:$this->rh263_sequencial);
      }
    }
 
@@ -110,7 +110,7 @@ class cl_rubricasubgrupotce
          $this->rh263_sequencial = $rh263_sequencial; 
        }
      }
-     if(($this->rh263_sequencial == null) || ($this->rh263_sequencial == "") ){ 
+     if(($this->rh263_sequencial == null) || ($this->rh263_sequencial === 0 || $this->rh263_sequencial === 0.0 || $this->rh263_sequencial == "") ){ 
        $this->erro_sql = " Campo rh263_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

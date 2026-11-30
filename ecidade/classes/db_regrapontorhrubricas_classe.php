@@ -71,12 +71,12 @@ class cl_regrapontorhrubricas {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh124_sequencial = ($this->rh124_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh124_sequencial"]:$this->rh124_sequencial);
-       $this->rh124_regraponto = ($this->rh124_regraponto == ""?@$GLOBALS["HTTP_POST_VARS"]["rh124_regraponto"]:$this->rh124_regraponto);
+       $this->rh124_sequencial = ($this->rh124_sequencial === 0 || $this->rh124_sequencial === 0.0 || $this->rh124_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh124_sequencial"]:$this->rh124_sequencial);
+       $this->rh124_regraponto = ($this->rh124_regraponto === 0 || $this->rh124_regraponto === 0.0 || $this->rh124_regraponto == ""?@$GLOBALS["HTTP_POST_VARS"]["rh124_regraponto"]:$this->rh124_regraponto);
        $this->rh124_rubrica = ($this->rh124_rubrica == ""?@$GLOBALS["HTTP_POST_VARS"]["rh124_rubrica"]:$this->rh124_rubrica);
-       $this->rh124_instit = ($this->rh124_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["rh124_instit"]:$this->rh124_instit);
+       $this->rh124_instit = ($this->rh124_instit === 0 || $this->rh124_instit === 0.0 || $this->rh124_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["rh124_instit"]:$this->rh124_instit);
      }else{
-       $this->rh124_sequencial = ($this->rh124_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh124_sequencial"]:$this->rh124_sequencial);
+       $this->rh124_sequencial = ($this->rh124_sequencial === 0 || $this->rh124_sequencial === 0.0 || $this->rh124_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh124_sequencial"]:$this->rh124_sequencial);
      }
    }
    // funcao para inclusao
@@ -133,7 +133,7 @@ class cl_regrapontorhrubricas {
          $this->rh124_sequencial = $rh124_sequencial;
        }
      }
-     if(($this->rh124_sequencial == null) || ($this->rh124_sequencial == "") ){
+     if(($this->rh124_sequencial == null) || ($this->rh124_sequencial === 0 || $this->rh124_sequencial === 0.0 || $this->rh124_sequencial == "") ){
        $this->erro_sql = " Campo rh124_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

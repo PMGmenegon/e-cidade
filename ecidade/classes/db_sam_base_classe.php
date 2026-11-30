@@ -69,11 +69,11 @@ class cl_sam_base {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->sm01_sequencial = ($this->sm01_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sm01_sequencial"]:$this->sm01_sequencial);
-       $this->sm01_departamento = ($this->sm01_departamento == ""?@$GLOBALS["HTTP_POST_VARS"]["sm01_departamento"]:$this->sm01_departamento);
+       $this->sm01_sequencial = ($this->sm01_sequencial === 0 || $this->sm01_sequencial === 0.0 || $this->sm01_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sm01_sequencial"]:$this->sm01_sequencial);
+       $this->sm01_departamento = ($this->sm01_departamento === 0 || $this->sm01_departamento === 0.0 || $this->sm01_departamento == ""?@$GLOBALS["HTTP_POST_VARS"]["sm01_departamento"]:$this->sm01_departamento);
        $this->sm01_descr = ($this->sm01_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["sm01_descr"]:$this->sm01_descr);
      }else{
-       $this->sm01_sequencial = ($this->sm01_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sm01_sequencial"]:$this->sm01_sequencial);
+       $this->sm01_sequencial = ($this->sm01_sequencial === 0 || $this->sm01_sequencial === 0.0 || $this->sm01_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sm01_sequencial"]:$this->sm01_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_sam_base {
          $this->sm01_sequencial = $sm01_sequencial;
        }
      }
-     if(($this->sm01_sequencial == null) || ($this->sm01_sequencial == "") ){
+     if(($this->sm01_sequencial == null) || ($this->sm01_sequencial === 0 || $this->sm01_sequencial === 0.0 || $this->sm01_sequencial == "") ){
        $this->erro_sql = " Campo sm01_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

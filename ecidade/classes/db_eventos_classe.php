@@ -81,9 +81,9 @@ class cl_eventos {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r26_anousu = ($this->r26_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_anousu"]:$this->r26_anousu);
-       $this->r26_mesusu = ($this->r26_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_mesusu"]:$this->r26_mesusu);
-       $this->r26_regist = ($this->r26_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_regist"]:$this->r26_regist);
+       $this->r26_anousu = ($this->r26_anousu === 0 || $this->r26_anousu === 0.0 || $this->r26_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_anousu"]:$this->r26_anousu);
+       $this->r26_mesusu = ($this->r26_mesusu === 0 || $this->r26_mesusu === 0.0 || $this->r26_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_mesusu"]:$this->r26_mesusu);
+       $this->r26_regist = ($this->r26_regist === 0 || $this->r26_regist === 0.0 || $this->r26_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_regist"]:$this->r26_regist);
        $this->r26_evento = ($this->r26_evento == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_evento"]:$this->r26_evento);
        if($this->r26_dtinic == ""){
          $this->r26_dtinic_dia = ($this->r26_dtinic_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_dtinic_dia"]:$this->r26_dtinic_dia);
@@ -102,9 +102,9 @@ class cl_eventos {
          }
        }
      }else{
-       $this->r26_anousu = ($this->r26_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_anousu"]:$this->r26_anousu);
-       $this->r26_mesusu = ($this->r26_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_mesusu"]:$this->r26_mesusu);
-       $this->r26_regist = ($this->r26_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_regist"]:$this->r26_regist);
+       $this->r26_anousu = ($this->r26_anousu === 0 || $this->r26_anousu === 0.0 || $this->r26_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_anousu"]:$this->r26_anousu);
+       $this->r26_mesusu = ($this->r26_mesusu === 0 || $this->r26_mesusu === 0.0 || $this->r26_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_mesusu"]:$this->r26_mesusu);
+       $this->r26_regist = ($this->r26_regist === 0 || $this->r26_regist === 0.0 || $this->r26_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_regist"]:$this->r26_regist);
        $this->r26_evento = ($this->r26_evento == ""?@$GLOBALS["HTTP_POST_VARS"]["r26_evento"]:$this->r26_evento);
      }
    }
@@ -133,7 +133,7 @@ class cl_eventos {
        $this->r26_mesusu = $r26_mesusu;
        $this->r26_regist = $r26_regist;
        $this->r26_evento = $r26_evento;
-     if(($this->r26_anousu == null) || ($this->r26_anousu == "") ){
+     if(($this->r26_anousu == null) || ($this->r26_anousu === 0 || $this->r26_anousu === 0.0 || $this->r26_anousu == "") ){
        $this->erro_sql = " Campo r26_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -141,7 +141,7 @@ class cl_eventos {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r26_mesusu == null) || ($this->r26_mesusu == "") ){
+     if(($this->r26_mesusu == null) || ($this->r26_mesusu === 0 || $this->r26_mesusu === 0.0 || $this->r26_mesusu == "") ){
        $this->erro_sql = " Campo r26_mesusu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -149,7 +149,7 @@ class cl_eventos {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r26_regist == null) || ($this->r26_regist == "") ){
+     if(($this->r26_regist == null) || ($this->r26_regist === 0 || $this->r26_regist === 0.0 || $this->r26_regist == "") ){
        $this->erro_sql = " Campo r26_regist nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

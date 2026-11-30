@@ -66,7 +66,7 @@ class cl_fis_retauto {
    }
    // // funcao para inclusao
    public function incluir(){
-     if(($this->pl11_autoold == null) || ($this->pl11_autoold == "") ){
+     if(($this->pl11_autoold == null) || ($this->pl11_autoold === 0 || $this->pl11_autoold === 0.0 || $this->pl11_autoold == "") ){
        $this->erro_sql    = " Campo Codigo do Auto Antigo nao declarado.";
        $this->erro_banco  = " Chave Estrangeira zerada.";
        $this->erro_msg    = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -74,7 +74,7 @@ class cl_fis_retauto {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->pl11_autoret == null) || ($this->pl11_autoret == "") ){
+     if(($this->pl11_autoret == null) || ($this->pl11_autoret === 0 || $this->pl11_autoret === 0.0 || $this->pl11_autoret == "") ){
        $this->erro_sql    = " Campo do Auto Novo nao declarado.";
        $this->erro_banco  = "Chave Primaria zerada.";
        $this->erro_msg    = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

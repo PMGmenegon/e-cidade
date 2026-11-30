@@ -85,21 +85,21 @@ class cl_gerfprovfer {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r93_anousu = ($this->r93_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_anousu"]:$this->r93_anousu);
-       $this->r93_mesusu = ($this->r93_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_mesusu"]:$this->r93_mesusu);
-       $this->r93_regist = ($this->r93_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_regist"]:$this->r93_regist);
+       $this->r93_anousu = ($this->r93_anousu === 0 || $this->r93_anousu === 0.0 || $this->r93_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_anousu"]:$this->r93_anousu);
+       $this->r93_mesusu = ($this->r93_mesusu === 0 || $this->r93_mesusu === 0.0 || $this->r93_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_mesusu"]:$this->r93_mesusu);
+       $this->r93_regist = ($this->r93_regist === 0 || $this->r93_regist === 0.0 || $this->r93_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_regist"]:$this->r93_regist);
        $this->r93_rubric = ($this->r93_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_rubric"]:$this->r93_rubric);
-       $this->r93_valor = ($this->r93_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_valor"]:$this->r93_valor);
-       $this->r93_pd = ($this->r93_pd == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_pd"]:$this->r93_pd);
-       $this->r93_quant = ($this->r93_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_quant"]:$this->r93_quant);
+       $this->r93_valor = ($this->r93_valor === 0 || $this->r93_valor === 0.0 || $this->r93_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_valor"]:$this->r93_valor);
+       $this->r93_pd = ($this->r93_pd === 0 || $this->r93_pd === 0.0 || $this->r93_pd == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_pd"]:$this->r93_pd);
+       $this->r93_quant = ($this->r93_quant === 0 || $this->r93_quant === 0.0 || $this->r93_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_quant"]:$this->r93_quant);
        $this->r93_lotac = ($this->r93_lotac == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_lotac"]:$this->r93_lotac);
-       $this->r93_semest = ($this->r93_semest == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_semest"]:$this->r93_semest);
+       $this->r93_semest = ($this->r93_semest === 0 || $this->r93_semest === 0.0 || $this->r93_semest == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_semest"]:$this->r93_semest);
        $this->r93_tpp = ($this->r93_tpp == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_tpp"]:$this->r93_tpp);
-       $this->r93_instit = ($this->r93_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_instit"]:$this->r93_instit);
+       $this->r93_instit = ($this->r93_instit === 0 || $this->r93_instit === 0.0 || $this->r93_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_instit"]:$this->r93_instit);
      }else{
-       $this->r93_anousu = ($this->r93_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_anousu"]:$this->r93_anousu);
-       $this->r93_mesusu = ($this->r93_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_mesusu"]:$this->r93_mesusu);
-       $this->r93_regist = ($this->r93_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_regist"]:$this->r93_regist);
+       $this->r93_anousu = ($this->r93_anousu === 0 || $this->r93_anousu === 0.0 || $this->r93_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_anousu"]:$this->r93_anousu);
+       $this->r93_mesusu = ($this->r93_mesusu === 0 || $this->r93_mesusu === 0.0 || $this->r93_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_mesusu"]:$this->r93_mesusu);
+       $this->r93_regist = ($this->r93_regist === 0 || $this->r93_regist === 0.0 || $this->r93_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_regist"]:$this->r93_regist);
        $this->r93_rubric = ($this->r93_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_rubric"]:$this->r93_rubric);
        $this->r93_tpp = ($this->r93_tpp == ""?@$GLOBALS["HTTP_POST_VARS"]["r93_tpp"]:$this->r93_tpp);
      }
@@ -166,7 +166,7 @@ class cl_gerfprovfer {
        $this->r93_regist = $r93_regist;
        $this->r93_rubric = $r93_rubric;
        $this->r93_tpp = $r93_tpp;
-     if(($this->r93_anousu == null) || ($this->r93_anousu == "") ){
+     if(($this->r93_anousu == null) || ($this->r93_anousu === 0 || $this->r93_anousu === 0.0 || $this->r93_anousu == "") ){
        $this->erro_sql = " Campo r93_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -174,7 +174,7 @@ class cl_gerfprovfer {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r93_mesusu == null) || ($this->r93_mesusu == "") ){
+     if(($this->r93_mesusu == null) || ($this->r93_mesusu === 0 || $this->r93_mesusu === 0.0 || $this->r93_mesusu == "") ){
        $this->erro_sql = " Campo r93_mesusu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -182,7 +182,7 @@ class cl_gerfprovfer {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r93_regist == null) || ($this->r93_regist == "") ){
+     if(($this->r93_regist == null) || ($this->r93_regist === 0 || $this->r93_regist === 0.0 || $this->r93_regist == "") ){
        $this->erro_sql = " Campo r93_regist nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

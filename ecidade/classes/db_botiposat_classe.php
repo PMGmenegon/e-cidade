@@ -67,10 +67,10 @@ class cl_botiposat {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->bo02_codsat = ($this->bo02_codsat == ""?@$GLOBALS["HTTP_POST_VARS"]["bo02_codsat"]:$this->bo02_codsat);
+       $this->bo02_codsat = ($this->bo02_codsat === 0 || $this->bo02_codsat === 0.0 || $this->bo02_codsat == ""?@$GLOBALS["HTTP_POST_VARS"]["bo02_codsat"]:$this->bo02_codsat);
        $this->bo02_descsat = ($this->bo02_descsat == ""?@$GLOBALS["HTTP_POST_VARS"]["bo02_descsat"]:$this->bo02_descsat);
      }else{
-       $this->bo02_codsat = ($this->bo02_codsat == ""?@$GLOBALS["HTTP_POST_VARS"]["bo02_codsat"]:$this->bo02_codsat);
+       $this->bo02_codsat = ($this->bo02_codsat === 0 || $this->bo02_codsat === 0.0 || $this->bo02_codsat == ""?@$GLOBALS["HTTP_POST_VARS"]["bo02_codsat"]:$this->bo02_codsat);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_botiposat {
          $this->bo02_codsat = $bo02_codsat;
        }
      }
-     if(($this->bo02_codsat == null) || ($this->bo02_codsat == "") ){
+     if(($this->bo02_codsat == null) || ($this->bo02_codsat === 0 || $this->bo02_codsat === 0.0 || $this->bo02_codsat == "") ){
        $this->erro_sql = " Campo bo02_codsat nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

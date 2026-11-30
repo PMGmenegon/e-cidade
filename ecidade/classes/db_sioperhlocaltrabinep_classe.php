@@ -45,11 +45,11 @@ class cl_sioperhlocaltrabinep
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->si05_rhlocaltrab = ($this->si05_rhlocaltrab == ""?@$GLOBALS["HTTP_POST_VARS"]["si05_rhlocaltrab"]:$this->si05_rhlocaltrab);
-       $this->si05_instit = ($this->si05_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["si05_instit"]:$this->si05_instit);
-       $this->si05_inep = ($this->si05_inep == ""?@$GLOBALS["HTTP_POST_VARS"]["si05_inep"]:$this->si05_inep);
+       $this->si05_rhlocaltrab = ($this->si05_rhlocaltrab === 0 || $this->si05_rhlocaltrab === 0.0 || $this->si05_rhlocaltrab == ""?@$GLOBALS["HTTP_POST_VARS"]["si05_rhlocaltrab"]:$this->si05_rhlocaltrab);
+       $this->si05_instit = ($this->si05_instit === 0 || $this->si05_instit === 0.0 || $this->si05_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["si05_instit"]:$this->si05_instit);
+       $this->si05_inep = ($this->si05_inep === 0 || $this->si05_inep === 0.0 || $this->si05_inep == ""?@$GLOBALS["HTTP_POST_VARS"]["si05_inep"]:$this->si05_inep);
      }else{
-       $this->si05_rhlocaltrab = ($this->si05_rhlocaltrab == ""?@$GLOBALS["HTTP_POST_VARS"]["si05_rhlocaltrab"]:$this->si05_rhlocaltrab);
+       $this->si05_rhlocaltrab = ($this->si05_rhlocaltrab === 0 || $this->si05_rhlocaltrab === 0.0 || $this->si05_rhlocaltrab == ""?@$GLOBALS["HTTP_POST_VARS"]["si05_rhlocaltrab"]:$this->si05_rhlocaltrab);
      }
    }
 
@@ -75,7 +75,7 @@ class cl_sioperhlocaltrabinep
        return false;
      }
        $this->si05_rhlocaltrab = $si05_rhlocaltrab; 
-     if(($this->si05_rhlocaltrab == null) || ($this->si05_rhlocaltrab == "") ){ 
+     if(($this->si05_rhlocaltrab == null) || ($this->si05_rhlocaltrab === 0 || $this->si05_rhlocaltrab === 0.0 || $this->si05_rhlocaltrab == "") ){ 
        $this->erro_sql = " Campo si05_rhlocaltrab não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

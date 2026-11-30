@@ -73,13 +73,13 @@ class cl_db_impressora {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db64_sequencial = ($this->db64_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db64_sequencial"]:$this->db64_sequencial);
-       $this->db64_db_tipoimpressora = ($this->db64_db_tipoimpressora == ""?@$GLOBALS["HTTP_POST_VARS"]["db64_db_tipoimpressora"]:$this->db64_db_tipoimpressora);
+       $this->db64_sequencial = ($this->db64_sequencial === 0 || $this->db64_sequencial === 0.0 || $this->db64_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db64_sequencial"]:$this->db64_sequencial);
+       $this->db64_db_tipoimpressora = ($this->db64_db_tipoimpressora === 0 || $this->db64_db_tipoimpressora === 0.0 || $this->db64_db_tipoimpressora == ""?@$GLOBALS["HTTP_POST_VARS"]["db64_db_tipoimpressora"]:$this->db64_db_tipoimpressora);
        $this->db64_nome = ($this->db64_nome == ""?@$GLOBALS["HTTP_POST_VARS"]["db64_nome"]:$this->db64_nome);
        $this->db64_modelo = ($this->db64_modelo == ""?@$GLOBALS["HTTP_POST_VARS"]["db64_modelo"]:$this->db64_modelo);
        $this->db64_fabricante = ($this->db64_fabricante == ""?@$GLOBALS["HTTP_POST_VARS"]["db64_fabricante"]:$this->db64_fabricante);
      }else{
-       $this->db64_sequencial = ($this->db64_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db64_sequencial"]:$this->db64_sequencial);
+       $this->db64_sequencial = ($this->db64_sequencial === 0 || $this->db64_sequencial === 0.0 || $this->db64_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db64_sequencial"]:$this->db64_sequencial);
      }
    }
    // funcao para inclusao
@@ -127,7 +127,7 @@ class cl_db_impressora {
          $this->db64_sequencial = $db64_sequencial;
        }
      }
-     if(($this->db64_sequencial == null) || ($this->db64_sequencial == "") ){
+     if(($this->db64_sequencial == null) || ($this->db64_sequencial === 0 || $this->db64_sequencial === 0.0 || $this->db64_sequencial == "") ){
        $this->erro_sql = " Campo db64_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

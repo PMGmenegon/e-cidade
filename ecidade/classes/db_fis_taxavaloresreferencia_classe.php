@@ -52,9 +52,9 @@ class cl_fis_taxavaloresreferencia
     public function atualizacampos($exclusao = false)
     {
         if (!$exclusao) {
-            $this->y121_sequencial = ($this->y121_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y121_sequencial"]:$this->y121_sequencial);
+            $this->y121_sequencial = ($this->y121_sequencial === 0 || $this->y121_sequencial === 0.0 || $this->y121_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y121_sequencial"]:$this->y121_sequencial);
             $this->y121_descricao = ($this->y121_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["y121_descricao"]:$this->y121_descricao);
-            $this->y121_valor = ($this->y121_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["y121_valor"]:$this->y121_valor);
+            $this->y121_valor = ($this->y121_valor === 0 || $this->y121_valor === 0.0 || $this->y121_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["y121_valor"]:$this->y121_valor);
             if ($this->y121_data_base == "") {
                 $this->y121_data_base_dia = ($this->y121_data_base_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["y121_data_base_dia"]:$this->y121_data_base_dia);
                 $this->y121_data_base_mes = ($this->y121_data_base_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["y121_data_base_mes"]:$this->y121_data_base_mes);
@@ -64,7 +64,7 @@ class cl_fis_taxavaloresreferencia
                 }
             }
         } else {
-            $this->y121_sequencial = ($this->y121_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y121_sequencial"]:$this->y121_sequencial);
+            $this->y121_sequencial = ($this->y121_sequencial === 0 || $this->y121_sequencial === 0.0 || $this->y121_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y121_sequencial"]:$this->y121_sequencial);
         }
     }
    // funcao para Inclusão

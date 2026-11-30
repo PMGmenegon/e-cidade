@@ -78,8 +78,8 @@ class cl_bodesp {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->bo05_cod_desp = ($this->bo05_cod_desp == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_cod_desp"]:$this->bo05_cod_desp);
-       $this->bo05_codmov = ($this->bo05_codmov == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_codmov"]:$this->bo05_codmov);
+       $this->bo05_cod_desp = ($this->bo05_cod_desp === 0 || $this->bo05_cod_desp === 0.0 || $this->bo05_cod_desp == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_cod_desp"]:$this->bo05_cod_desp);
+       $this->bo05_codmov = ($this->bo05_codmov === 0 || $this->bo05_codmov === 0.0 || $this->bo05_codmov == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_codmov"]:$this->bo05_codmov);
        if($this->bo05_datadesp == ""){
          $this->bo05_datadesp_dia = ($this->bo05_datadesp_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_datadesp_dia"]:$this->bo05_datadesp_dia);
          $this->bo05_datadesp_mes = ($this->bo05_datadesp_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_datadesp_mes"]:$this->bo05_datadesp_mes);
@@ -88,11 +88,11 @@ class cl_bodesp {
             $this->bo05_datadesp = $this->bo05_datadesp_ano."-".$this->bo05_datadesp_mes."-".$this->bo05_datadesp_dia;
          }
        }
-       $this->bo05_coddepto_ori = ($this->bo05_coddepto_ori == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_coddepto_ori"]:$this->bo05_coddepto_ori);
-       $this->bo05_coddepto_dest = ($this->bo05_coddepto_dest == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_coddepto_dest"]:$this->bo05_coddepto_dest);
+       $this->bo05_coddepto_ori = ($this->bo05_coddepto_ori === 0 || $this->bo05_coddepto_ori === 0.0 || $this->bo05_coddepto_ori == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_coddepto_ori"]:$this->bo05_coddepto_ori);
+       $this->bo05_coddepto_dest = ($this->bo05_coddepto_dest === 0 || $this->bo05_coddepto_dest === 0.0 || $this->bo05_coddepto_dest == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_coddepto_dest"]:$this->bo05_coddepto_dest);
        $this->bo05_despacho = ($this->bo05_despacho == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_despacho"]:$this->bo05_despacho);
      }else{
-       $this->bo05_cod_desp = ($this->bo05_cod_desp == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_cod_desp"]:$this->bo05_cod_desp);
+       $this->bo05_cod_desp = ($this->bo05_cod_desp === 0 || $this->bo05_cod_desp === 0.0 || $this->bo05_cod_desp == ""?@$GLOBALS["HTTP_POST_VARS"]["bo05_cod_desp"]:$this->bo05_cod_desp);
      }
    }
    // funcao para inclusao
@@ -167,7 +167,7 @@ class cl_bodesp {
          $this->bo05_cod_desp = $bo05_cod_desp;
        }
      }
-     if(($this->bo05_cod_desp == null) || ($this->bo05_cod_desp == "") ){
+     if(($this->bo05_cod_desp == null) || ($this->bo05_cod_desp === 0 || $this->bo05_cod_desp === 0.0 || $this->bo05_cod_desp == "") ){
        $this->erro_sql = " Campo bo05_cod_desp nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

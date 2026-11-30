@@ -69,13 +69,13 @@ class cl_calfolha {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r51_anousu = ($this->r51_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_anousu"]:$this->r51_anousu);
-       $this->r51_mesusu = ($this->r51_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_mesusu"]:$this->r51_mesusu);
-       $this->r51_regist = ($this->r51_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_regist"]:$this->r51_regist);
+       $this->r51_anousu = ($this->r51_anousu === 0 || $this->r51_anousu === 0.0 || $this->r51_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_anousu"]:$this->r51_anousu);
+       $this->r51_mesusu = ($this->r51_mesusu === 0 || $this->r51_mesusu === 0.0 || $this->r51_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_mesusu"]:$this->r51_mesusu);
+       $this->r51_regist = ($this->r51_regist === 0 || $this->r51_regist === 0.0 || $this->r51_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_regist"]:$this->r51_regist);
      }else{
-       $this->r51_anousu = ($this->r51_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_anousu"]:$this->r51_anousu);
-       $this->r51_mesusu = ($this->r51_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_mesusu"]:$this->r51_mesusu);
-       $this->r51_regist = ($this->r51_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_regist"]:$this->r51_regist);
+       $this->r51_anousu = ($this->r51_anousu === 0 || $this->r51_anousu === 0.0 || $this->r51_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_anousu"]:$this->r51_anousu);
+       $this->r51_mesusu = ($this->r51_mesusu === 0 || $this->r51_mesusu === 0.0 || $this->r51_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_mesusu"]:$this->r51_mesusu);
+       $this->r51_regist = ($this->r51_regist === 0 || $this->r51_regist === 0.0 || $this->r51_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r51_regist"]:$this->r51_regist);
      }
    }
    // funcao para inclusao
@@ -84,7 +84,7 @@ class cl_calfolha {
        $this->r51_anousu = $r51_anousu; 
        $this->r51_mesusu = $r51_mesusu; 
        $this->r51_regist = $r51_regist; 
-     if(($this->r51_anousu == null) || ($this->r51_anousu == "") ){ 
+     if(($this->r51_anousu == null) || ($this->r51_anousu === 0 || $this->r51_anousu === 0.0 || $this->r51_anousu == "") ){ 
        $this->erro_sql = " Campo r51_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -92,7 +92,7 @@ class cl_calfolha {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r51_mesusu == null) || ($this->r51_mesusu == "") ){ 
+     if(($this->r51_mesusu == null) || ($this->r51_mesusu === 0 || $this->r51_mesusu === 0.0 || $this->r51_mesusu == "") ){ 
        $this->erro_sql = " Campo r51_mesusu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -100,7 +100,7 @@ class cl_calfolha {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r51_regist == null) || ($this->r51_regist == "") ){ 
+     if(($this->r51_regist == null) || ($this->r51_regist === 0 || $this->r51_regist === 0.0 || $this->r51_regist == "") ){ 
        $this->erro_sql = " Campo r51_regist nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

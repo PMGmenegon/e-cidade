@@ -45,11 +45,11 @@ class cl_lotelancamentoconlancam
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao == false) {
-            $this->c161_codigo = ($this->c161_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["c161_codigo"] : $this->c161_codigo);
-            $this->c161_lotelancamento = ($this->c161_lotelancamento == "" ? @$GLOBALS["HTTP_POST_VARS"]["c161_lotelancamento"] : $this->c161_lotelancamento);
-            $this->c161_conlancam = ($this->c161_conlancam == "" ? @$GLOBALS["HTTP_POST_VARS"]["c161_conlancam"] : $this->c161_conlancam);
+            $this->c161_codigo = ($this->c161_codigo === 0 || $this->c161_codigo === 0.0 || $this->c161_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["c161_codigo"] : $this->c161_codigo);
+            $this->c161_lotelancamento = ($this->c161_lotelancamento === 0 || $this->c161_lotelancamento === 0.0 || $this->c161_lotelancamento == "" ? @$GLOBALS["HTTP_POST_VARS"]["c161_lotelancamento"] : $this->c161_lotelancamento);
+            $this->c161_conlancam = ($this->c161_conlancam === 0 || $this->c161_conlancam === 0.0 || $this->c161_conlancam == "" ? @$GLOBALS["HTTP_POST_VARS"]["c161_conlancam"] : $this->c161_conlancam);
         } else {
-            $this->c161_codigo = ($this->c161_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["c161_codigo"] : $this->c161_codigo);
+            $this->c161_codigo = ($this->c161_codigo === 0 || $this->c161_codigo === 0.0 || $this->c161_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["c161_codigo"] : $this->c161_codigo);
         }
     }
 
@@ -98,7 +98,7 @@ class cl_lotelancamentoconlancam
                 $this->c161_codigo = $c161_codigo;
             }
         }
-        if (($this->c161_codigo == null) || ($this->c161_codigo == "")) {
+        if (($this->c161_codigo == null) || ($this->c161_codigo === 0 || $this->c161_codigo === 0.0 || $this->c161_codigo == "")) {
             $this->erro_sql = " Campo c161_codigo não declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";

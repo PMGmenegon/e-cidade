@@ -69,11 +69,11 @@ class cl_tipo_acidentes {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr01_id = ($this->tr01_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr01_id"]:$this->tr01_id);
+       $this->tr01_id = ($this->tr01_id === 0 || $this->tr01_id === 0.0 || $this->tr01_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr01_id"]:$this->tr01_id);
        $this->tr01_sigla = ($this->tr01_sigla == ""?@$GLOBALS["HTTP_POST_VARS"]["tr01_sigla"]:$this->tr01_sigla);
        $this->tr01_descr = ($this->tr01_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["tr01_descr"]:$this->tr01_descr);
      }else{
-       $this->tr01_id = ($this->tr01_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr01_id"]:$this->tr01_id);
+       $this->tr01_id = ($this->tr01_id === 0 || $this->tr01_id === 0.0 || $this->tr01_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr01_id"]:$this->tr01_id);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_tipo_acidentes {
          $this->tr01_id = $tr01_id;
        }
      }
-     if(($this->tr01_id == null) || ($this->tr01_id == "") ){
+     if(($this->tr01_id == null) || ($this->tr01_id === 0 || $this->tr01_id === 0.0 || $this->tr01_id == "") ){
        $this->erro_sql = " Campo tr01_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -71,12 +71,12 @@ class cl_configuracaoged {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db141_sequencial = ($this->db141_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db141_sequencial"]:$this->db141_sequencial);
+       $this->db141_sequencial = ($this->db141_sequencial === 0 || $this->db141_sequencial === 0.0 || $this->db141_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db141_sequencial"]:$this->db141_sequencial);
        $this->db141_ativo = ($this->db141_ativo == "f"?@$GLOBALS["HTTP_POST_VARS"]["db141_ativo"]:$this->db141_ativo);
        $this->db141_webserviceuri = ($this->db141_webserviceuri == ""?@$GLOBALS["HTTP_POST_VARS"]["db141_webserviceuri"]:$this->db141_webserviceuri);
        $this->db141_webservicelocation = ($this->db141_webservicelocation == ""?@$GLOBALS["HTTP_POST_VARS"]["db141_webservicelocation"]:$this->db141_webservicelocation);
      }else{
-       $this->db141_sequencial = ($this->db141_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db141_sequencial"]:$this->db141_sequencial);
+       $this->db141_sequencial = ($this->db141_sequencial === 0 || $this->db141_sequencial === 0.0 || $this->db141_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db141_sequencial"]:$this->db141_sequencial);
      }
    }
    // funcao para inclusao
@@ -115,7 +115,7 @@ class cl_configuracaoged {
          $this->db141_sequencial = $db141_sequencial;
        }
      }
-     if(($this->db141_sequencial == null) || ($this->db141_sequencial == "") ){
+     if(($this->db141_sequencial == null) || ($this->db141_sequencial === 0 || $this->db141_sequencial === 0.0 || $this->db141_sequencial == "") ){
        $this->erro_sql = " Campo db141_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -67,11 +67,11 @@ class cl_arreproc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->k80_numpre = ($this->k80_numpre == ""?@$GLOBALS["HTTP_POST_VARS"]["k80_numpre"]:$this->k80_numpre);
-       $this->k80_codproc = ($this->k80_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["k80_codproc"]:$this->k80_codproc);
+       $this->k80_numpre = ($this->k80_numpre === 0 || $this->k80_numpre === 0.0 || $this->k80_numpre == ""?@$GLOBALS["HTTP_POST_VARS"]["k80_numpre"]:$this->k80_numpre);
+       $this->k80_codproc = ($this->k80_codproc === 0 || $this->k80_codproc === 0.0 || $this->k80_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["k80_codproc"]:$this->k80_codproc);
      }else{
-       $this->k80_numpre = ($this->k80_numpre == ""?@$GLOBALS["HTTP_POST_VARS"]["k80_numpre"]:$this->k80_numpre);
-       $this->k80_codproc = ($this->k80_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["k80_codproc"]:$this->k80_codproc);
+       $this->k80_numpre = ($this->k80_numpre === 0 || $this->k80_numpre === 0.0 || $this->k80_numpre == ""?@$GLOBALS["HTTP_POST_VARS"]["k80_numpre"]:$this->k80_numpre);
+       $this->k80_codproc = ($this->k80_codproc === 0 || $this->k80_codproc === 0.0 || $this->k80_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["k80_codproc"]:$this->k80_codproc);
      }
    }
    // funcao para inclusao
@@ -79,7 +79,7 @@ class cl_arreproc {
       $this->atualizacampos();
        $this->k80_numpre = $k80_numpre;
        $this->k80_codproc = $k80_codproc;
-     if(($this->k80_numpre == null) || ($this->k80_numpre == "") ){
+     if(($this->k80_numpre == null) || ($this->k80_numpre === 0 || $this->k80_numpre === 0.0 || $this->k80_numpre == "") ){
        $this->erro_sql = " Campo k80_numpre nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -87,7 +87,7 @@ class cl_arreproc {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->k80_codproc == null) || ($this->k80_codproc == "") ){
+     if(($this->k80_codproc == null) || ($this->k80_codproc === 0 || $this->k80_codproc === 0.0 || $this->k80_codproc == "") ){
        $this->erro_sql = " Campo k80_codproc nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

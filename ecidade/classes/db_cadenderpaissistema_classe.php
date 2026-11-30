@@ -71,12 +71,12 @@ class cl_cadenderpaissistema {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db135_sequencial = ($this->db135_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db135_sequencial"]:$this->db135_sequencial);
-       $this->db135_db_sistemaexterno = ($this->db135_db_sistemaexterno == ""?@$GLOBALS["HTTP_POST_VARS"]["db135_db_sistemaexterno"]:$this->db135_db_sistemaexterno);
-       $this->db135_db_cadenderpais = ($this->db135_db_cadenderpais == ""?@$GLOBALS["HTTP_POST_VARS"]["db135_db_cadenderpais"]:$this->db135_db_cadenderpais);
+       $this->db135_sequencial = ($this->db135_sequencial === 0 || $this->db135_sequencial === 0.0 || $this->db135_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db135_sequencial"]:$this->db135_sequencial);
+       $this->db135_db_sistemaexterno = ($this->db135_db_sistemaexterno === 0 || $this->db135_db_sistemaexterno === 0.0 || $this->db135_db_sistemaexterno == ""?@$GLOBALS["HTTP_POST_VARS"]["db135_db_sistemaexterno"]:$this->db135_db_sistemaexterno);
+       $this->db135_db_cadenderpais = ($this->db135_db_cadenderpais === 0 || $this->db135_db_cadenderpais === 0.0 || $this->db135_db_cadenderpais == ""?@$GLOBALS["HTTP_POST_VARS"]["db135_db_cadenderpais"]:$this->db135_db_cadenderpais);
        $this->db135_codigo = ($this->db135_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db135_codigo"]:$this->db135_codigo);
      }else{
-       $this->db135_sequencial = ($this->db135_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db135_sequencial"]:$this->db135_sequencial);
+       $this->db135_sequencial = ($this->db135_sequencial === 0 || $this->db135_sequencial === 0.0 || $this->db135_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db135_sequencial"]:$this->db135_sequencial);
      }
    }
    // funcao para inclusao
@@ -133,7 +133,7 @@ class cl_cadenderpaissistema {
          $this->db135_sequencial = $db135_sequencial;
        }
      }
-     if(($this->db135_sequencial == null) || ($this->db135_sequencial == "") ){
+     if(($this->db135_sequencial == null) || ($this->db135_sequencial === 0 || $this->db135_sequencial === 0.0 || $this->db135_sequencial == "") ){
        $this->erro_sql = " Campo db135_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

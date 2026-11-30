@@ -70,7 +70,7 @@ class cl_rhpesprogres {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh07_seqpes = ($this->rh07_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh07_seqpes"]:$this->rh07_seqpes);
+       $this->rh07_seqpes = ($this->rh07_seqpes === 0 || $this->rh07_seqpes === 0.0 || $this->rh07_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh07_seqpes"]:$this->rh07_seqpes);
        if($this->rh07_data == ""){
          $this->rh07_data_dia = ($this->rh07_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["rh07_data_dia"]:$this->rh07_data_dia);
          $this->rh07_data_mes = ($this->rh07_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh07_data_mes"]:$this->rh07_data_mes);
@@ -80,7 +80,7 @@ class cl_rhpesprogres {
          }
        }
      }else{
-       $this->rh07_seqpes = ($this->rh07_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh07_seqpes"]:$this->rh07_seqpes);
+       $this->rh07_seqpes = ($this->rh07_seqpes === 0 || $this->rh07_seqpes === 0.0 || $this->rh07_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh07_seqpes"]:$this->rh07_seqpes);
      }
    }
    // funcao para inclusao
@@ -96,7 +96,7 @@ class cl_rhpesprogres {
        return false;
      }
        $this->rh07_seqpes = $rh07_seqpes;
-     if(($this->rh07_seqpes == null) || ($this->rh07_seqpes == "") ){
+     if(($this->rh07_seqpes == null) || ($this->rh07_seqpes === 0 || $this->rh07_seqpes === 0.0 || $this->rh07_seqpes == "") ){
        $this->erro_sql = " Campo rh07_seqpes nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

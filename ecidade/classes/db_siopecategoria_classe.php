@@ -45,11 +45,11 @@ class cl_siopecategoria
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->si03_id = ($this->si03_id == ""?@$GLOBALS["HTTP_POST_VARS"]["si03_id"]:$this->si03_id);
-       $this->si03_siopecategoriatipo = ($this->si03_siopecategoriatipo == ""?@$GLOBALS["HTTP_POST_VARS"]["si03_siopecategoriatipo"]:$this->si03_siopecategoriatipo);
+       $this->si03_id = ($this->si03_id === 0 || $this->si03_id === 0.0 || $this->si03_id == ""?@$GLOBALS["HTTP_POST_VARS"]["si03_id"]:$this->si03_id);
+       $this->si03_siopecategoriatipo = ($this->si03_siopecategoriatipo === 0 || $this->si03_siopecategoriatipo === 0.0 || $this->si03_siopecategoriatipo == ""?@$GLOBALS["HTTP_POST_VARS"]["si03_siopecategoriatipo"]:$this->si03_siopecategoriatipo);
        $this->si03_descricao = ($this->si03_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["si03_descricao"]:$this->si03_descricao);
      }else{
-       $this->si03_id = ($this->si03_id == ""?@$GLOBALS["HTTP_POST_VARS"]["si03_id"]:$this->si03_id);
+       $this->si03_id = ($this->si03_id === 0 || $this->si03_id === 0.0 || $this->si03_id == ""?@$GLOBALS["HTTP_POST_VARS"]["si03_id"]:$this->si03_id);
      }
    }
 
@@ -89,7 +89,7 @@ class cl_siopecategoria
          $this->si03_id = $si03_id; 
        }
      }
-     if(($this->si03_id == null) || ($this->si03_id == "") ){ 
+     if(($this->si03_id == null) || ($this->si03_id === 0 || $this->si03_id === 0.0 || $this->si03_id == "") ){ 
        $this->erro_sql = " Campo si03_id não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

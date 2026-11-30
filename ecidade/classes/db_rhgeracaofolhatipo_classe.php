@@ -68,12 +68,12 @@ class cl_rhgeracaofolhatipo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh103_sequencial = ($this->rh103_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh103_sequencial"]:$this->rh103_sequencial);
-       $this->rh103_rhgeracaofolhareg = ($this->rh103_rhgeracaofolhareg == ""?@$GLOBALS["HTTP_POST_VARS"]["rh103_rhgeracaofolhareg"]:$this->rh103_rhgeracaofolhareg);
-       $this->rh103_tipofolha = ($this->rh103_tipofolha == ""?@$GLOBALS["HTTP_POST_VARS"]["rh103_tipofolha"]:$this->rh103_tipofolha);
-       $this->rh103_complementar = ($this->rh103_complementar == ""?@$GLOBALS["HTTP_POST_VARS"]["rh103_complementar"]:$this->rh103_complementar);
+       $this->rh103_sequencial = ($this->rh103_sequencial === 0 || $this->rh103_sequencial === 0.0 || $this->rh103_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh103_sequencial"]:$this->rh103_sequencial);
+       $this->rh103_rhgeracaofolhareg = ($this->rh103_rhgeracaofolhareg === 0 || $this->rh103_rhgeracaofolhareg === 0.0 || $this->rh103_rhgeracaofolhareg == ""?@$GLOBALS["HTTP_POST_VARS"]["rh103_rhgeracaofolhareg"]:$this->rh103_rhgeracaofolhareg);
+       $this->rh103_tipofolha = ($this->rh103_tipofolha === 0 || $this->rh103_tipofolha === 0.0 || $this->rh103_tipofolha == ""?@$GLOBALS["HTTP_POST_VARS"]["rh103_tipofolha"]:$this->rh103_tipofolha);
+       $this->rh103_complementar = ($this->rh103_complementar === 0 || $this->rh103_complementar === 0.0 || $this->rh103_complementar == ""?@$GLOBALS["HTTP_POST_VARS"]["rh103_complementar"]:$this->rh103_complementar);
      }else{
-       $this->rh103_sequencial = ($this->rh103_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh103_sequencial"]:$this->rh103_sequencial);
+       $this->rh103_sequencial = ($this->rh103_sequencial === 0 || $this->rh103_sequencial === 0.0 || $this->rh103_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh103_sequencial"]:$this->rh103_sequencial);
      }
    }
    // funcao para inclusao
@@ -130,7 +130,7 @@ class cl_rhgeracaofolhatipo {
          $this->rh103_sequencial = $rh103_sequencial;
        }
      }
-     if(($this->rh103_sequencial == null) || ($this->rh103_sequencial == "") ){
+     if(($this->rh103_sequencial == null) || ($this->rh103_sequencial === 0 || $this->rh103_sequencial === 0.0 || $this->rh103_sequencial == "") ){
        $this->erro_sql = " Campo rh103_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

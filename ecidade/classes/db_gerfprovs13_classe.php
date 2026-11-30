@@ -83,20 +83,20 @@ class cl_gerfprovs13 {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r94_anousu = ($this->r94_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_anousu"]:$this->r94_anousu);
-       $this->r94_mesusu = ($this->r94_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_mesusu"]:$this->r94_mesusu);
-       $this->r94_regist = ($this->r94_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_regist"]:$this->r94_regist);
+       $this->r94_anousu = ($this->r94_anousu === 0 || $this->r94_anousu === 0.0 || $this->r94_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_anousu"]:$this->r94_anousu);
+       $this->r94_mesusu = ($this->r94_mesusu === 0 || $this->r94_mesusu === 0.0 || $this->r94_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_mesusu"]:$this->r94_mesusu);
+       $this->r94_regist = ($this->r94_regist === 0 || $this->r94_regist === 0.0 || $this->r94_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_regist"]:$this->r94_regist);
        $this->r94_rubric = ($this->r94_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_rubric"]:$this->r94_rubric);
-       $this->r94_valor = ($this->r94_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_valor"]:$this->r94_valor);
-       $this->r94_pd = ($this->r94_pd == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_pd"]:$this->r94_pd);
-       $this->r94_quant = ($this->r94_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_quant"]:$this->r94_quant);
+       $this->r94_valor = ($this->r94_valor === 0 || $this->r94_valor === 0.0 || $this->r94_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_valor"]:$this->r94_valor);
+       $this->r94_pd = ($this->r94_pd === 0 || $this->r94_pd === 0.0 || $this->r94_pd == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_pd"]:$this->r94_pd);
+       $this->r94_quant = ($this->r94_quant === 0 || $this->r94_quant === 0.0 || $this->r94_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_quant"]:$this->r94_quant);
        $this->r94_lotac = ($this->r94_lotac == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_lotac"]:$this->r94_lotac);
-       $this->r94_semest = ($this->r94_semest == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_semest"]:$this->r94_semest);
-       $this->r94_instit = ($this->r94_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_instit"]:$this->r94_instit);
+       $this->r94_semest = ($this->r94_semest === 0 || $this->r94_semest === 0.0 || $this->r94_semest == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_semest"]:$this->r94_semest);
+       $this->r94_instit = ($this->r94_instit === 0 || $this->r94_instit === 0.0 || $this->r94_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_instit"]:$this->r94_instit);
      }else{
-       $this->r94_anousu = ($this->r94_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_anousu"]:$this->r94_anousu);
-       $this->r94_mesusu = ($this->r94_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_mesusu"]:$this->r94_mesusu);
-       $this->r94_regist = ($this->r94_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_regist"]:$this->r94_regist);
+       $this->r94_anousu = ($this->r94_anousu === 0 || $this->r94_anousu === 0.0 || $this->r94_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_anousu"]:$this->r94_anousu);
+       $this->r94_mesusu = ($this->r94_mesusu === 0 || $this->r94_mesusu === 0.0 || $this->r94_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_mesusu"]:$this->r94_mesusu);
+       $this->r94_regist = ($this->r94_regist === 0 || $this->r94_regist === 0.0 || $this->r94_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_regist"]:$this->r94_regist);
        $this->r94_rubric = ($this->r94_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["r94_rubric"]:$this->r94_rubric);
      }
    }
@@ -161,7 +161,7 @@ class cl_gerfprovs13 {
        $this->r94_mesusu = $r94_mesusu;
        $this->r94_regist = $r94_regist;
        $this->r94_rubric = $r94_rubric;
-     if(($this->r94_anousu == null) || ($this->r94_anousu == "") ){
+     if(($this->r94_anousu == null) || ($this->r94_anousu === 0 || $this->r94_anousu === 0.0 || $this->r94_anousu == "") ){
        $this->erro_sql = " Campo r94_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -169,7 +169,7 @@ class cl_gerfprovs13 {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r94_mesusu == null) || ($this->r94_mesusu == "") ){
+     if(($this->r94_mesusu == null) || ($this->r94_mesusu === 0 || $this->r94_mesusu === 0.0 || $this->r94_mesusu == "") ){
        $this->erro_sql = " Campo r94_mesusu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -177,7 +177,7 @@ class cl_gerfprovs13 {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r94_regist == null) || ($this->r94_regist == "") ){
+     if(($this->r94_regist == null) || ($this->r94_regist === 0 || $this->r94_regist === 0.0 || $this->r94_regist == "") ){
        $this->erro_sql = " Campo r94_regist nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

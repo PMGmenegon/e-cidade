@@ -68,10 +68,10 @@ class cl_tabrub {
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
        $this->h21_rubric = ($this->h21_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["h21_rubric"]:$this->h21_rubric);
-       $this->h21_codigo = ($this->h21_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["h21_codigo"]:$this->h21_codigo);
+       $this->h21_codigo = ($this->h21_codigo === 0 || $this->h21_codigo === 0.0 || $this->h21_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["h21_codigo"]:$this->h21_codigo);
      }else{
        $this->h21_rubric = ($this->h21_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["h21_rubric"]:$this->h21_rubric);
-       $this->h21_codigo = ($this->h21_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["h21_codigo"]:$this->h21_codigo);
+       $this->h21_codigo = ($this->h21_codigo === 0 || $this->h21_codigo === 0.0 || $this->h21_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["h21_codigo"]:$this->h21_codigo);
      }
    }
    // funcao para inclusao
@@ -87,7 +87,7 @@ class cl_tabrub {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->h21_codigo == null) || ($this->h21_codigo == "") ){ 
+     if(($this->h21_codigo == null) || ($this->h21_codigo === 0 || $this->h21_codigo === 0.0 || $this->h21_codigo == "") ){ 
        $this->erro_sql = " Campo h21_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

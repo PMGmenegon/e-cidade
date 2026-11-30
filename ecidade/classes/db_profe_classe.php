@@ -79,7 +79,7 @@ class cl_profe {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->h18_regist = ($this->h18_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["h18_regist"]:$this->h18_regist);
+       $this->h18_regist = ($this->h18_regist === 0 || $this->h18_regist === 0.0 || $this->h18_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["h18_regist"]:$this->h18_regist);
        $this->h18_local = ($this->h18_local == ""?@$GLOBALS["HTTP_POST_VARS"]["h18_local"]:$this->h18_local);
        if($this->h18_dtini == ""){
          $this->h18_dtini_dia = ($this->h18_dtini_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["h18_dtini_dia"]:$this->h18_dtini_dia);

@@ -69,11 +69,11 @@ class cl_tipoidentificacaocredor {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->c24_sequencial = ($this->c24_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c24_sequencial"]:$this->c24_sequencial);
+       $this->c24_sequencial = ($this->c24_sequencial === 0 || $this->c24_sequencial === 0.0 || $this->c24_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c24_sequencial"]:$this->c24_sequencial);
        $this->c24_codigo = ($this->c24_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["c24_codigo"]:$this->c24_codigo);
        $this->c24_descricao = ($this->c24_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["c24_descricao"]:$this->c24_descricao);
      }else{
-       $this->c24_sequencial = ($this->c24_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c24_sequencial"]:$this->c24_sequencial);
+       $this->c24_sequencial = ($this->c24_sequencial === 0 || $this->c24_sequencial === 0.0 || $this->c24_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c24_sequencial"]:$this->c24_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_tipoidentificacaocredor {
          $this->c24_sequencial = $c24_sequencial;
        }
      }
-     if(($this->c24_sequencial == null) || ($this->c24_sequencial == "") ){
+     if(($this->c24_sequencial == null) || ($this->c24_sequencial === 0 || $this->c24_sequencial === 0.0 || $this->c24_sequencial == "") ){
        $this->erro_sql = " Campo c24_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

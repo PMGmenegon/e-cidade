@@ -77,15 +77,15 @@ class cl_vitimas_acid {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr10_id = ($this->tr10_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_id"]:$this->tr10_id);
-       $this->tr10_idacidente = ($this->tr10_idacidente == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_idacidente"]:$this->tr10_idacidente);
-       $this->tr10_idvitima = ($this->tr10_idvitima == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_idvitima"]:$this->tr10_idvitima);
+       $this->tr10_id = ($this->tr10_id === 0 || $this->tr10_id === 0.0 || $this->tr10_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_id"]:$this->tr10_id);
+       $this->tr10_idacidente = ($this->tr10_idacidente === 0 || $this->tr10_idacidente === 0.0 || $this->tr10_idacidente == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_idacidente"]:$this->tr10_idacidente);
+       $this->tr10_idvitima = ($this->tr10_idvitima === 0 || $this->tr10_idvitima === 0.0 || $this->tr10_idvitima == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_idvitima"]:$this->tr10_idvitima);
        $this->tr10_nome = ($this->tr10_nome == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_nome"]:$this->tr10_nome);
-       $this->tr10_sexo = ($this->tr10_sexo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_sexo"]:$this->tr10_sexo);
-       $this->tr10_idade = ($this->tr10_idade == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_idade"]:$this->tr10_idade);
+       $this->tr10_sexo = ($this->tr10_sexo === 0 || $this->tr10_sexo === 0.0 || $this->tr10_sexo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_sexo"]:$this->tr10_sexo);
+       $this->tr10_idade = ($this->tr10_idade === 0 || $this->tr10_idade === 0.0 || $this->tr10_idade == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_idade"]:$this->tr10_idade);
        $this->tr10_situacao = ($this->tr10_situacao == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_situacao"]:$this->tr10_situacao);
      }else{
-       $this->tr10_id = ($this->tr10_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_id"]:$this->tr10_id);
+       $this->tr10_id = ($this->tr10_id === 0 || $this->tr10_id === 0.0 || $this->tr10_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr10_id"]:$this->tr10_id);
      }
    }
    // funcao para inclusao
@@ -154,7 +154,7 @@ class cl_vitimas_acid {
          $this->tr10_id = $tr10_id;
        }
      }
-     if(($this->tr10_id == null) || ($this->tr10_id == "") ){
+     if(($this->tr10_id == null) || ($this->tr10_id === 0 || $this->tr10_id === 0.0 || $this->tr10_id == "") ){
        $this->erro_sql = " Campo tr10_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

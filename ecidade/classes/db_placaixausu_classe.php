@@ -47,12 +47,12 @@ class cl_placaixausu
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao==false) {
-            $this->k214_sequencial = ($this->k214_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["k214_sequencial"]:$this->k214_sequencial);
-            $this->k214_placaixa = ($this->k214_placaixa == ""?@$GLOBALS["HTTP_POST_VARS"]["k214_placaixa"]:$this->k214_placaixa);
-            $this->k214_db_usuario = ($this->k214_db_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["k214_db_usuario"]:$this->k214_db_usuario);
-            $this->k214_db_depart = ($this->k214_db_depart == ""?@$GLOBALS["HTTP_POST_VARS"]["k214_db_depart"]:$this->k214_db_depart);
+            $this->k214_sequencial = ($this->k214_sequencial === 0 || $this->k214_sequencial === 0.0 || $this->k214_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["k214_sequencial"]:$this->k214_sequencial);
+            $this->k214_placaixa = ($this->k214_placaixa === 0 || $this->k214_placaixa === 0.0 || $this->k214_placaixa == ""?@$GLOBALS["HTTP_POST_VARS"]["k214_placaixa"]:$this->k214_placaixa);
+            $this->k214_db_usuario = ($this->k214_db_usuario === 0 || $this->k214_db_usuario === 0.0 || $this->k214_db_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["k214_db_usuario"]:$this->k214_db_usuario);
+            $this->k214_db_depart = ($this->k214_db_depart === 0 || $this->k214_db_depart === 0.0 || $this->k214_db_depart == ""?@$GLOBALS["HTTP_POST_VARS"]["k214_db_depart"]:$this->k214_db_depart);
         } else {
-            $this->k214_sequencial = ($this->k214_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["k214_sequencial"]:$this->k214_sequencial);
+            $this->k214_sequencial = ($this->k214_sequencial === 0 || $this->k214_sequencial === 0.0 || $this->k214_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["k214_sequencial"]:$this->k214_sequencial);
         }
     }
 
@@ -110,7 +110,7 @@ class cl_placaixausu
                 $this->k214_sequencial = $k214_sequencial;
             }
         }
-        if (($this->k214_sequencial == null) || ($this->k214_sequencial == "")) {
+        if (($this->k214_sequencial == null) || ($this->k214_sequencial === 0 || $this->k214_sequencial === 0.0 || $this->k214_sequencial == "")) {
             $this->erro_sql = " Campo k214_sequencial não declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

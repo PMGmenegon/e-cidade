@@ -69,11 +69,11 @@ class cl_habitcandidatofichasocioeconomica {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->ht11_sequencial = ($this->ht11_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht11_sequencial"]:$this->ht11_sequencial);
-       $this->ht11_candidato = ($this->ht11_candidato == ""?@$GLOBALS["HTTP_POST_VARS"]["ht11_candidato"]:$this->ht11_candidato);
-       $this->ht11_habitfichasocioeconomica = ($this->ht11_habitfichasocioeconomica == ""?@$GLOBALS["HTTP_POST_VARS"]["ht11_habitfichasocioeconomica"]:$this->ht11_habitfichasocioeconomica);
+       $this->ht11_sequencial = ($this->ht11_sequencial === 0 || $this->ht11_sequencial === 0.0 || $this->ht11_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht11_sequencial"]:$this->ht11_sequencial);
+       $this->ht11_candidato = ($this->ht11_candidato === 0 || $this->ht11_candidato === 0.0 || $this->ht11_candidato == ""?@$GLOBALS["HTTP_POST_VARS"]["ht11_candidato"]:$this->ht11_candidato);
+       $this->ht11_habitfichasocioeconomica = ($this->ht11_habitfichasocioeconomica === 0 || $this->ht11_habitfichasocioeconomica === 0.0 || $this->ht11_habitfichasocioeconomica == ""?@$GLOBALS["HTTP_POST_VARS"]["ht11_habitfichasocioeconomica"]:$this->ht11_habitfichasocioeconomica);
      }else{
-       $this->ht11_sequencial = ($this->ht11_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht11_sequencial"]:$this->ht11_sequencial);
+       $this->ht11_sequencial = ($this->ht11_sequencial === 0 || $this->ht11_sequencial === 0.0 || $this->ht11_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht11_sequencial"]:$this->ht11_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_habitcandidatofichasocioeconomica {
          $this->ht11_sequencial = $ht11_sequencial;
        }
      }
-     if(($this->ht11_sequencial == null) || ($this->ht11_sequencial == "") ){
+     if(($this->ht11_sequencial == null) || ($this->ht11_sequencial === 0 || $this->ht11_sequencial === 0.0 || $this->ht11_sequencial == "") ){
        $this->erro_sql = " Campo ht11_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -67,10 +67,10 @@ class cl_rhnivellota {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r71_codigo = ($this->r71_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r71_codigo"]:$this->r71_codigo);
+       $this->r71_codigo = ($this->r71_codigo === 0 || $this->r71_codigo === 0.0 || $this->r71_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r71_codigo"]:$this->r71_codigo);
        $this->r71_descr = ($this->r71_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["r71_descr"]:$this->r71_descr);
      }else{
-       $this->r71_codigo = ($this->r71_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r71_codigo"]:$this->r71_codigo);
+       $this->r71_codigo = ($this->r71_codigo === 0 || $this->r71_codigo === 0.0 || $this->r71_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r71_codigo"]:$this->r71_codigo);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_rhnivellota {
        return false;
      }
        $this->r71_codigo = $r71_codigo; 
-     if(($this->r71_codigo == null) || ($this->r71_codigo == "") ){ 
+     if(($this->r71_codigo == null) || ($this->r71_codigo === 0 || $this->r71_codigo === 0.0 || $this->r71_codigo == "") ){ 
        $this->erro_sql = " Campo r71_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

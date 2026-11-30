@@ -69,11 +69,11 @@ class cl_db_syscampodef {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->codcam = ($this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
+       $this->codcam = ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
        $this->defcampo = ($this->defcampo == ""?@$GLOBALS["HTTP_POST_VARS"]["defcampo"]:$this->defcampo);
        $this->defdescr = ($this->defdescr == ""?@$GLOBALS["HTTP_POST_VARS"]["defdescr"]:$this->defdescr);
      }else{
-       $this->codcam = ($this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
+       $this->codcam = ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
        $this->defcampo = ($this->defcampo == ""?@$GLOBALS["HTTP_POST_VARS"]["defcampo"]:$this->defcampo);
      }
    }
@@ -91,7 +91,7 @@ class cl_db_syscampodef {
      }
        $this->codcam = $codcam;
        $this->defcampo = $defcampo;
-     if(($this->codcam == null) || ($this->codcam == "") ){
+     if(($this->codcam == null) || ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == "") ){
        $this->erro_sql = " Campo codcam nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

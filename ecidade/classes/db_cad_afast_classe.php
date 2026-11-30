@@ -75,16 +75,16 @@ class cl_cad_afast {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r68_anousu = ($this->r68_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_anousu"]:$this->r68_anousu);
-       $this->r68_mesusu = ($this->r68_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_mesusu"]:$this->r68_mesusu);
-       $this->r68_codigo = ($this->r68_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_codigo"]:$this->r68_codigo);
+       $this->r68_anousu = ($this->r68_anousu === 0 || $this->r68_anousu === 0.0 || $this->r68_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_anousu"]:$this->r68_anousu);
+       $this->r68_mesusu = ($this->r68_mesusu === 0 || $this->r68_mesusu === 0.0 || $this->r68_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_mesusu"]:$this->r68_mesusu);
+       $this->r68_codigo = ($this->r68_codigo === 0 || $this->r68_codigo === 0.0 || $this->r68_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_codigo"]:$this->r68_codigo);
        $this->r68_descr = ($this->r68_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_descr"]:$this->r68_descr);
        $this->r68_vt = ($this->r68_vt == "f"?@$GLOBALS["HTTP_POST_VARS"]["r68_vt"]:$this->r68_vt);
        $this->r68_salario = ($this->r68_salario == "f"?@$GLOBALS["HTTP_POST_VARS"]["r68_salario"]:$this->r68_salario);
      }else{
-       $this->r68_anousu = ($this->r68_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_anousu"]:$this->r68_anousu);
-       $this->r68_mesusu = ($this->r68_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_mesusu"]:$this->r68_mesusu);
-       $this->r68_codigo = ($this->r68_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_codigo"]:$this->r68_codigo);
+       $this->r68_anousu = ($this->r68_anousu === 0 || $this->r68_anousu === 0.0 || $this->r68_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_anousu"]:$this->r68_anousu);
+       $this->r68_mesusu = ($this->r68_mesusu === 0 || $this->r68_mesusu === 0.0 || $this->r68_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_mesusu"]:$this->r68_mesusu);
+       $this->r68_codigo = ($this->r68_codigo === 0 || $this->r68_codigo === 0.0 || $this->r68_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r68_codigo"]:$this->r68_codigo);
      }
    }
    // funcao para inclusao
@@ -120,7 +120,7 @@ class cl_cad_afast {
        $this->r68_anousu = $r68_anousu; 
        $this->r68_mesusu = $r68_mesusu; 
        $this->r68_codigo = $r68_codigo; 
-     if(($this->r68_anousu == null) || ($this->r68_anousu == "") ){ 
+     if(($this->r68_anousu == null) || ($this->r68_anousu === 0 || $this->r68_anousu === 0.0 || $this->r68_anousu == "") ){ 
        $this->erro_sql = " Campo r68_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -128,7 +128,7 @@ class cl_cad_afast {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r68_mesusu == null) || ($this->r68_mesusu == "") ){ 
+     if(($this->r68_mesusu == null) || ($this->r68_mesusu === 0 || $this->r68_mesusu === 0.0 || $this->r68_mesusu == "") ){ 
        $this->erro_sql = " Campo r68_mesusu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -136,7 +136,7 @@ class cl_cad_afast {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r68_codigo == null) || ($this->r68_codigo == "") ){ 
+     if(($this->r68_codigo == null) || ($this->r68_codigo === 0 || $this->r68_codigo === 0.0 || $this->r68_codigo == "") ){ 
        $this->erro_sql = " Campo r68_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

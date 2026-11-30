@@ -108,7 +108,7 @@ class cl_guiabc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->anousu = ($this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
+       $this->anousu = ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
        $this->tr = ($this->tr == ""?@$GLOBALS["HTTP_POST_VARS"]["tr"]:$this->tr);
        $this->cgcter = ($this->cgcter == ""?@$GLOBALS["HTTP_POST_VARS"]["cgcter"]:$this->cgcter);
        $this->cgcte = ($this->cgcte == ""?@$GLOBALS["HTTP_POST_VARS"]["cgcte"]:$this->cgcte);
@@ -131,7 +131,7 @@ class cl_guiabc {
        }
        $this->catego = ($this->catego == ""?@$GLOBALS["HTTP_POST_VARS"]["catego"]:$this->catego);
        $this->substi = ($this->substi == ""?@$GLOBALS["HTTP_POST_VARS"]["substi"]:$this->substi);
-       $this->fatur = ($this->fatur == ""?@$GLOBALS["HTTP_POST_VARS"]["fatur"]:$this->fatur);
+       $this->fatur = ($this->fatur === 0 || $this->fatur === 0.0 || $this->fatur == ""?@$GLOBALS["HTTP_POST_VARS"]["fatur"]:$this->fatur);
        $this->origem = ($this->origem == ""?@$GLOBALS["HTTP_POST_VARS"]["origem"]:$this->origem);
        if($this->transm == ""){
          $this->transm_dia = ($this->transm_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["transm_dia"]:$this->transm_dia);
@@ -148,7 +148,7 @@ class cl_guiabc {
        $this->z01_cgccpf = ($this->z01_cgccpf == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_cgccpf"]:$this->z01_cgccpf);
        $this->anexo = ($this->anexo == ""?@$GLOBALS["HTTP_POST_VARS"]["anexo"]:$this->anexo);
      }else{
-       $this->anousu = ($this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
+       $this->anousu = ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
        $this->tr = ($this->tr == ""?@$GLOBALS["HTTP_POST_VARS"]["tr"]:$this->tr);
        $this->cgcter = ($this->cgcter == ""?@$GLOBALS["HTTP_POST_VARS"]["cgcter"]:$this->cgcter);
        $this->cgcte = ($this->cgcte == ""?@$GLOBALS["HTTP_POST_VARS"]["cgcte"]:$this->cgcte);
@@ -278,7 +278,7 @@ class cl_guiabc {
        $this->tr = $tr; 
        $this->cgcter = $cgcter; 
        $this->cgcte = $cgcte; 
-     if(($this->anousu == null) || ($this->anousu == "") ){ 
+     if(($this->anousu == null) || ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == "") ){ 
        $this->erro_sql = " Campo anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

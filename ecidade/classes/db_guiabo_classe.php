@@ -83,15 +83,15 @@ class cl_guiabo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->anousu = ($this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
+       $this->anousu = ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
        $this->tr = ($this->tr == ""?@$GLOBALS["HTTP_POST_VARS"]["tr"]:$this->tr);
        $this->cgcter = ($this->cgcter == ""?@$GLOBALS["HTTP_POST_VARS"]["cgcter"]:$this->cgcter);
        $this->cgcte = ($this->cgcte == ""?@$GLOBALS["HTTP_POST_VARS"]["cgcte"]:$this->cgcte);
        $this->mes = ($this->mes == ""?@$GLOBALS["HTTP_POST_VARS"]["mes"]:$this->mes);
-       $this->saida = ($this->saida == ""?@$GLOBALS["HTTP_POST_VARS"]["saida"]:$this->saida);
-       $this->credi = ($this->credi == ""?@$GLOBALS["HTTP_POST_VARS"]["credi"]:$this->credi);
-       $this->debit = ($this->debit == ""?@$GLOBALS["HTTP_POST_VARS"]["debit"]:$this->debit);
-       $this->dbesp = ($this->dbesp == ""?@$GLOBALS["HTTP_POST_VARS"]["dbesp"]:$this->dbesp);
+       $this->saida = ($this->saida === 0 || $this->saida === 0.0 || $this->saida == ""?@$GLOBALS["HTTP_POST_VARS"]["saida"]:$this->saida);
+       $this->credi = ($this->credi === 0 || $this->credi === 0.0 || $this->credi == ""?@$GLOBALS["HTTP_POST_VARS"]["credi"]:$this->credi);
+       $this->debit = ($this->debit === 0 || $this->debit === 0.0 || $this->debit == ""?@$GLOBALS["HTTP_POST_VARS"]["debit"]:$this->debit);
+       $this->dbesp = ($this->dbesp === 0 || $this->dbesp === 0.0 || $this->dbesp == ""?@$GLOBALS["HTTP_POST_VARS"]["dbesp"]:$this->dbesp);
        $this->faiep = ($this->faiep == ""?@$GLOBALS["HTTP_POST_VARS"]["faiep"]:$this->faiep);
      }else{
      }

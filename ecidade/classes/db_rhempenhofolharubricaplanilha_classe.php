@@ -69,11 +69,11 @@ class cl_rhempenhofolharubricaplanilha {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh111_sequencial = ($this->rh111_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh111_sequencial"]:$this->rh111_sequencial);
-       $this->rh111_rhempenhofolharubrica = ($this->rh111_rhempenhofolharubrica == ""?@$GLOBALS["HTTP_POST_VARS"]["rh111_rhempenhofolharubrica"]:$this->rh111_rhempenhofolharubrica);
-       $this->rh111_placaixarec = ($this->rh111_placaixarec == ""?@$GLOBALS["HTTP_POST_VARS"]["rh111_placaixarec"]:$this->rh111_placaixarec);
+       $this->rh111_sequencial = ($this->rh111_sequencial === 0 || $this->rh111_sequencial === 0.0 || $this->rh111_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh111_sequencial"]:$this->rh111_sequencial);
+       $this->rh111_rhempenhofolharubrica = ($this->rh111_rhempenhofolharubrica === 0 || $this->rh111_rhempenhofolharubrica === 0.0 || $this->rh111_rhempenhofolharubrica == ""?@$GLOBALS["HTTP_POST_VARS"]["rh111_rhempenhofolharubrica"]:$this->rh111_rhempenhofolharubrica);
+       $this->rh111_placaixarec = ($this->rh111_placaixarec === 0 || $this->rh111_placaixarec === 0.0 || $this->rh111_placaixarec == ""?@$GLOBALS["HTTP_POST_VARS"]["rh111_placaixarec"]:$this->rh111_placaixarec);
      }else{
-       $this->rh111_sequencial = ($this->rh111_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh111_sequencial"]:$this->rh111_sequencial);
+       $this->rh111_sequencial = ($this->rh111_sequencial === 0 || $this->rh111_sequencial === 0.0 || $this->rh111_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh111_sequencial"]:$this->rh111_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_rhempenhofolharubricaplanilha {
          $this->rh111_sequencial = $rh111_sequencial;
        }
      }
-     if(($this->rh111_sequencial == null) || ($this->rh111_sequencial == "") ){
+     if(($this->rh111_sequencial == null) || ($this->rh111_sequencial === 0 || $this->rh111_sequencial === 0.0 || $this->rh111_sequencial == "") ){
        $this->erro_sql = " Campo rh111_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

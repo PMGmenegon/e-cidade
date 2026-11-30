@@ -67,8 +67,8 @@ class cl_fis_lancamentonumpre {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->nl16_numpre = ($this->nl16_numpre == ""?@$GLOBALS["HTTP_POST_VARS"]["nl16_numpre"]:$this->nl16_numpre);
-       $this->nl16_codlanc = ($this->nl16_codlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl16_codlanc"]:$this->nl16_codlanc);
+       $this->nl16_numpre = ($this->nl16_numpre === 0 || $this->nl16_numpre === 0.0 || $this->nl16_numpre == ""?@$GLOBALS["HTTP_POST_VARS"]["nl16_numpre"]:$this->nl16_numpre);
+       $this->nl16_codlanc = ($this->nl16_codlanc === 0 || $this->nl16_codlanc === 0.0 || $this->nl16_codlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl16_codlanc"]:$this->nl16_codlanc);
      }else{
      }
    }

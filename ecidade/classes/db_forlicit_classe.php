@@ -78,7 +78,7 @@ class cl_forlicit {
      if($exclusao==false){
        $this->l09_tipo = ($this->l09_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["l09_tipo"]:$this->l09_tipo);
        $this->l09_numero = ($this->l09_numero == ""?@$GLOBALS["HTTP_POST_VARS"]["l09_numero"]:$this->l09_numero);
-       $this->l09_numcgm = ($this->l09_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["l09_numcgm"]:$this->l09_numcgm);
+       $this->l09_numcgm = ($this->l09_numcgm === 0 || $this->l09_numcgm === 0.0 || $this->l09_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["l09_numcgm"]:$this->l09_numcgm);
        if($this->l09_data == ""){
          $this->l09_data_dia = ($this->l09_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["l09_data_dia"]:$this->l09_data_dia);
          $this->l09_data_mes = ($this->l09_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["l09_data_mes"]:$this->l09_data_mes);

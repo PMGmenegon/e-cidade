@@ -55,15 +55,15 @@ class cl_fis_taxadiversos
     public function atualizacampos($exclusao = false)
     {
         if (!$exclusao) {
-            $this->y119_sequencial = ($this->y119_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_sequencial"]:$this->y119_sequencial);
-            $this->y119_grupotaxadiversos = ($this->y119_grupotaxadiversos == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_grupotaxadiversos"]:$this->y119_grupotaxadiversos);
+            $this->y119_sequencial = ($this->y119_sequencial === 0 || $this->y119_sequencial === 0.0 || $this->y119_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_sequencial"]:$this->y119_sequencial);
+            $this->y119_grupotaxadiversos = ($this->y119_grupotaxadiversos === 0 || $this->y119_grupotaxadiversos === 0.0 || $this->y119_grupotaxadiversos == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_grupotaxadiversos"]:$this->y119_grupotaxadiversos);
             $this->y119_natureza = ($this->y119_natureza == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_natureza"]:$this->y119_natureza);
-            $this->y119_formula = ($this->y119_formula == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_formula"]:$this->y119_formula);
+            $this->y119_formula = ($this->y119_formula === 0 || $this->y119_formula === 0.0 || $this->y119_formula == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_formula"]:$this->y119_formula);
             $this->y119_unidade = ($this->y119_unidade == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_unidade"]:$this->y119_unidade);
             $this->y119_tipo_periodo = ($this->y119_tipo_periodo == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_tipo_periodo"]:$this->y119_tipo_periodo);
             $this->y119_tipo_calculo = ($this->y119_tipo_calculo == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_tipo_calculo"]:$this->y119_tipo_calculo);
         } else {
-            $this->y119_sequencial = ($this->y119_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_sequencial"]:$this->y119_sequencial);
+            $this->y119_sequencial = ($this->y119_sequencial === 0 || $this->y119_sequencial === 0.0 || $this->y119_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y119_sequencial"]:$this->y119_sequencial);
         }
     }
    // funcao para Inclusão

@@ -71,12 +71,12 @@ class cl_cepbairros {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->cp01_codlocalidade = ($this->cp01_codlocalidade == ""?@$GLOBALS["HTTP_POST_VARS"]["cp01_codlocalidade"]:$this->cp01_codlocalidade);
+       $this->cp01_codlocalidade = ($this->cp01_codlocalidade === 0 || $this->cp01_codlocalidade === 0.0 || $this->cp01_codlocalidade == ""?@$GLOBALS["HTTP_POST_VARS"]["cp01_codlocalidade"]:$this->cp01_codlocalidade);
        $this->cp01_bairro = ($this->cp01_bairro == ""?@$GLOBALS["HTTP_POST_VARS"]["cp01_bairro"]:$this->cp01_bairro);
        $this->cp01_sigla = ($this->cp01_sigla == ""?@$GLOBALS["HTTP_POST_VARS"]["cp01_sigla"]:$this->cp01_sigla);
-       $this->cp01_codbairro = ($this->cp01_codbairro == ""?@$GLOBALS["HTTP_POST_VARS"]["cp01_codbairro"]:$this->cp01_codbairro);
+       $this->cp01_codbairro = ($this->cp01_codbairro === 0 || $this->cp01_codbairro === 0.0 || $this->cp01_codbairro == ""?@$GLOBALS["HTTP_POST_VARS"]["cp01_codbairro"]:$this->cp01_codbairro);
      }else{
-       $this->cp01_codbairro = ($this->cp01_codbairro == ""?@$GLOBALS["HTTP_POST_VARS"]["cp01_codbairro"]:$this->cp01_codbairro);
+       $this->cp01_codbairro = ($this->cp01_codbairro === 0 || $this->cp01_codbairro === 0.0 || $this->cp01_codbairro == ""?@$GLOBALS["HTTP_POST_VARS"]["cp01_codbairro"]:$this->cp01_codbairro);
      }
    }
    // funcao para inclusao
@@ -110,7 +110,7 @@ class cl_cepbairros {
        return false;
      }
        $this->cp01_codbairro = $cp01_codbairro;
-     if(($this->cp01_codbairro == null) || ($this->cp01_codbairro == "") ){
+     if(($this->cp01_codbairro == null) || ($this->cp01_codbairro === 0 || $this->cp01_codbairro === 0.0 || $this->cp01_codbairro == "") ){
        $this->erro_sql = " Campo cp01_codbairro nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

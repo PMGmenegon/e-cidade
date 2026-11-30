@@ -67,10 +67,10 @@ class cl_tipo_veiculos {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr05_id = ($this->tr05_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr05_id"]:$this->tr05_id);
+       $this->tr05_id = ($this->tr05_id === 0 || $this->tr05_id === 0.0 || $this->tr05_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr05_id"]:$this->tr05_id);
        $this->tr05_descr = ($this->tr05_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["tr05_descr"]:$this->tr05_descr);
      }else{
-       $this->tr05_id = ($this->tr05_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr05_id"]:$this->tr05_id);
+       $this->tr05_id = ($this->tr05_id === 0 || $this->tr05_id === 0.0 || $this->tr05_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr05_id"]:$this->tr05_id);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_tipo_veiculos {
          $this->tr05_id = $tr05_id;
        }
      }
-     if(($this->tr05_id == null) || ($this->tr05_id == "") ){
+     if(($this->tr05_id == null) || ($this->tr05_id === 0 || $this->tr05_id === 0.0 || $this->tr05_id == "") ){
        $this->erro_sql = " Campo tr05_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -73,9 +73,9 @@ class cl_db_carnescampos {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->codmodelo = ($this->codmodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["codmodelo"]:$this->codmodelo);
-       $this->posxmodelo = ($this->posxmodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["posxmodelo"]:$this->posxmodelo);
-       $this->posymodelo = ($this->posymodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["posymodelo"]:$this->posymodelo);
+       $this->codmodelo = ($this->codmodelo === 0 || $this->codmodelo === 0.0 || $this->codmodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["codmodelo"]:$this->codmodelo);
+       $this->posxmodelo = ($this->posxmodelo === 0 || $this->posxmodelo === 0.0 || $this->posxmodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["posxmodelo"]:$this->posxmodelo);
+       $this->posymodelo = ($this->posymodelo === 0 || $this->posymodelo === 0.0 || $this->posymodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["posymodelo"]:$this->posymodelo);
        $this->nomecam = ($this->nomecam == ""?@$GLOBALS["HTTP_POST_VARS"]["nomecam"]:$this->nomecam);
        $this->tipocamp = ($this->tipocamp == "f"?@$GLOBALS["HTTP_POST_VARS"]["tipocamp"]:$this->tipocamp);
      }else{

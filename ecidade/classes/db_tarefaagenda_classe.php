@@ -92,10 +92,10 @@ class cl_tarefaagenda {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at77_sequen = ($this->at77_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_sequen"]:$this->at77_sequen);
-       $this->at77_tarefa = ($this->at77_tarefa == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_tarefa"]:$this->at77_tarefa);
-       $this->at77_id_usuario = ($this->at77_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_id_usuario"]:$this->at77_id_usuario);
-       $this->at77_usuenvolvido = ($this->at77_usuenvolvido == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_usuenvolvido"]:$this->at77_usuenvolvido);
+       $this->at77_sequen = ($this->at77_sequen === 0 || $this->at77_sequen === 0.0 || $this->at77_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_sequen"]:$this->at77_sequen);
+       $this->at77_tarefa = ($this->at77_tarefa === 0 || $this->at77_tarefa === 0.0 || $this->at77_tarefa == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_tarefa"]:$this->at77_tarefa);
+       $this->at77_id_usuario = ($this->at77_id_usuario === 0 || $this->at77_id_usuario === 0.0 || $this->at77_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_id_usuario"]:$this->at77_id_usuario);
+       $this->at77_usuenvolvido = ($this->at77_usuenvolvido === 0 || $this->at77_usuenvolvido === 0.0 || $this->at77_usuenvolvido == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_usuenvolvido"]:$this->at77_usuenvolvido);
        if($this->at77_datainclusao == ""){
          $this->at77_datainclusao_dia = ($this->at77_datainclusao_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_datainclusao_dia"]:$this->at77_datainclusao_dia);
          $this->at77_datainclusao_mes = ($this->at77_datainclusao_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_datainclusao_mes"]:$this->at77_datainclusao_mes);
@@ -122,9 +122,9 @@ class cl_tarefaagenda {
          }
        }
        $this->at77_hora = ($this->at77_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_hora"]:$this->at77_hora);
-       $this->at77_cliente = ($this->at77_cliente == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_cliente"]:$this->at77_cliente);
+       $this->at77_cliente = ($this->at77_cliente === 0 || $this->at77_cliente === 0.0 || $this->at77_cliente == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_cliente"]:$this->at77_cliente);
      }else{
-       $this->at77_sequen = ($this->at77_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_sequen"]:$this->at77_sequen);
+       $this->at77_sequen = ($this->at77_sequen === 0 || $this->at77_sequen === 0.0 || $this->at77_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["at77_sequen"]:$this->at77_sequen);
      }
    }
    // funcao para inclusao
@@ -235,7 +235,7 @@ class cl_tarefaagenda {
          $this->at77_sequen = $at77_sequen;
        }
      }
-     if(($this->at77_sequen == null) || ($this->at77_sequen == "") ){
+     if(($this->at77_sequen == null) || ($this->at77_sequen === 0 || $this->at77_sequen === 0.0 || $this->at77_sequen == "") ){
        $this->erro_sql = " Campo at77_sequen nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

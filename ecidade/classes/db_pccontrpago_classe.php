@@ -67,10 +67,10 @@ class cl_pccontrpago {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->p76_codpago = ($this->p76_codpago == ""?@$GLOBALS["HTTP_POST_VARS"]["p76_codpago"]:$this->p76_codpago);
-       $this->p76_codcontr = ($this->p76_codcontr == ""?@$GLOBALS["HTTP_POST_VARS"]["p76_codcontr"]:$this->p76_codcontr);
+       $this->p76_codpago = ($this->p76_codpago === 0 || $this->p76_codpago === 0.0 || $this->p76_codpago == ""?@$GLOBALS["HTTP_POST_VARS"]["p76_codpago"]:$this->p76_codpago);
+       $this->p76_codcontr = ($this->p76_codcontr === 0 || $this->p76_codcontr === 0.0 || $this->p76_codcontr == ""?@$GLOBALS["HTTP_POST_VARS"]["p76_codcontr"]:$this->p76_codcontr);
      }else{
-       $this->p76_codpago = ($this->p76_codpago == ""?@$GLOBALS["HTTP_POST_VARS"]["p76_codpago"]:$this->p76_codpago);
+       $this->p76_codpago = ($this->p76_codpago === 0 || $this->p76_codpago === 0.0 || $this->p76_codpago == ""?@$GLOBALS["HTTP_POST_VARS"]["p76_codpago"]:$this->p76_codpago);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_pccontrpago {
          $this->p76_codpago = $p76_codpago; 
        }
      }
-     if(($this->p76_codpago == null) || ($this->p76_codpago == "") ){ 
+     if(($this->p76_codpago == null) || ($this->p76_codpago === 0 || $this->p76_codpago === 0.0 || $this->p76_codpago == "") ){ 
        $this->erro_sql = " Campo p76_codpago nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

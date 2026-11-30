@@ -71,10 +71,10 @@ class cl_fis_lanctipobaixa
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao==false) {
-            $this->nl23_codlanctipo = ($this->nl23_codlanctipo == ""?@$GLOBALS["HTTP_POST_VARS"]["nl23_codlanctipo"]:$this->nl23_codlanctipo);
-            $this->nl23_codbaixaproc = ($this->nl23_codbaixaproc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl23_codbaixaproc"]:$this->nl23_codbaixaproc);
+            $this->nl23_codlanctipo = ($this->nl23_codlanctipo === 0 || $this->nl23_codlanctipo === 0.0 || $this->nl23_codlanctipo == ""?@$GLOBALS["HTTP_POST_VARS"]["nl23_codlanctipo"]:$this->nl23_codlanctipo);
+            $this->nl23_codbaixaproc = ($this->nl23_codbaixaproc === 0 || $this->nl23_codbaixaproc === 0.0 || $this->nl23_codbaixaproc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl23_codbaixaproc"]:$this->nl23_codbaixaproc);
         } else {
-            $this->nl23_codlanctipo = ($this->nl23_codlanctipo == ""?@$GLOBALS["HTTP_POST_VARS"]["nl23_codlanctipo"]:$this->nl23_codlanctipo);
+            $this->nl23_codlanctipo = ($this->nl23_codlanctipo === 0 || $this->nl23_codlanctipo === 0.0 || $this->nl23_codlanctipo == ""?@$GLOBALS["HTTP_POST_VARS"]["nl23_codlanctipo"]:$this->nl23_codlanctipo);
         }
     }
    // funcao para inclusao
@@ -91,7 +91,7 @@ class cl_fis_lanctipobaixa
             return false;
         }
         $this->nl23_codlanctipo = $nl23_codlanctipo;
-        if (($this->nl23_codlanctipo == null) || ($this->nl23_codlanctipo == "")) {
+        if (($this->nl23_codlanctipo == null) || ($this->nl23_codlanctipo === 0 || $this->nl23_codlanctipo === 0.0 || $this->nl23_codlanctipo == "")) {
             $this->erro_sql = " Campo nl23_codlanctipo nao declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

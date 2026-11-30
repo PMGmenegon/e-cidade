@@ -83,8 +83,8 @@ class cl_lotativ {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r41_anousu = ($this->r41_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_anousu"]:$this->r41_anousu);
-       $this->r41_mesusu = ($this->r41_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_mesusu"]:$this->r41_mesusu);
+       $this->r41_anousu = ($this->r41_anousu === 0 || $this->r41_anousu === 0.0 || $this->r41_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_anousu"]:$this->r41_anousu);
+       $this->r41_mesusu = ($this->r41_mesusu === 0 || $this->r41_mesusu === 0.0 || $this->r41_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_mesusu"]:$this->r41_mesusu);
        $this->r41_lotac = ($this->r41_lotac == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_lotac"]:$this->r41_lotac);
        $this->r41_rubric = ($this->r41_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_rubric"]:$this->r41_rubric);
        $this->r41_proati = ($this->r41_proati == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_proati"]:$this->r41_proati);
@@ -94,8 +94,8 @@ class cl_lotativ {
        $this->r41_rpaina = ($this->r41_rpaina == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_rpaina"]:$this->r41_rpaina);
        $this->r41_rsubel = ($this->r41_rsubel == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_rsubel"]:$this->r41_rsubel);
      }else{
-       $this->r41_anousu = ($this->r41_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_anousu"]:$this->r41_anousu);
-       $this->r41_mesusu = ($this->r41_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_mesusu"]:$this->r41_mesusu);
+       $this->r41_anousu = ($this->r41_anousu === 0 || $this->r41_anousu === 0.0 || $this->r41_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_anousu"]:$this->r41_anousu);
+       $this->r41_mesusu = ($this->r41_mesusu === 0 || $this->r41_mesusu === 0.0 || $this->r41_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_mesusu"]:$this->r41_mesusu);
        $this->r41_lotac = ($this->r41_lotac == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_lotac"]:$this->r41_lotac);
        $this->r41_rubric = ($this->r41_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["r41_rubric"]:$this->r41_rubric);
      }
@@ -161,7 +161,7 @@ class cl_lotativ {
        $this->r41_mesusu = $r41_mesusu;
        $this->r41_lotac = $r41_lotac;
        $this->r41_rubric = $r41_rubric;
-     if(($this->r41_anousu == null) || ($this->r41_anousu == "") ){
+     if(($this->r41_anousu == null) || ($this->r41_anousu === 0 || $this->r41_anousu === 0.0 || $this->r41_anousu == "") ){
        $this->erro_sql = " Campo r41_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -169,7 +169,7 @@ class cl_lotativ {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r41_mesusu == null) || ($this->r41_mesusu == "") ){
+     if(($this->r41_mesusu == null) || ($this->r41_mesusu === 0 || $this->r41_mesusu === 0.0 || $this->r41_mesusu == "") ){
        $this->erro_sql = " Campo r41_mesusu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

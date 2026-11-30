@@ -81,13 +81,13 @@ class cl_db_usuariosonline {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->uol_id = ($this->uol_id == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_id"]:$this->uol_id);
-       $this->uol_hora = ($this->uol_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_hora"]:$this->uol_hora);
+       $this->uol_id = ($this->uol_id === 0 || $this->uol_id === 0.0 || $this->uol_id == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_id"]:$this->uol_id);
+       $this->uol_hora = ($this->uol_hora === 0 || $this->uol_hora === 0.0 || $this->uol_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_hora"]:$this->uol_hora);
        $this->uol_ip = ($this->uol_ip == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_ip"]:$this->uol_ip);
        $this->uol_login = ($this->uol_login == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_login"]:$this->uol_login);
        $this->uol_arquivo = ($this->uol_arquivo == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_arquivo"]:$this->uol_arquivo);
        $this->uol_modulo = ($this->uol_modulo == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_modulo"]:$this->uol_modulo);
-       $this->uol_inativo = ($this->uol_inativo == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_inativo"]:$this->uol_inativo);
+       $this->uol_inativo = ($this->uol_inativo === 0 || $this->uol_inativo === 0.0 || $this->uol_inativo == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_inativo"]:$this->uol_inativo);
        $this->uol_chat = ($this->uol_chat == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_chat"]:$this->uol_chat);
        $this->uol_sol = ($this->uol_sol == ""?@$GLOBALS["HTTP_POST_VARS"]["uol_sol"]:$this->uol_sol);
      }else{

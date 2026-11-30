@@ -144,7 +144,7 @@ class cl_fis_enderecopecas{
    // funcao para alteracao
    public function alterar () {
 
-    if( $this->end01_codpeca == "" ){
+    if( $this->end01_codpeca === 0 || $this->end01_codpeca === 0.0 || $this->end01_codpeca == "" ){
        $this->erro_sql    = "Codigo de peças não informada.";
        $this->erro_campo  = "end01_codpeca";
        $this->erro_banco  = "";

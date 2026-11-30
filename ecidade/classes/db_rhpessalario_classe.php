@@ -67,10 +67,10 @@ class cl_rhpessalario {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh04_seqpes = ($this->rh04_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh04_seqpes"]:$this->rh04_seqpes);
-       $this->rh04_salari = ($this->rh04_salari == ""?@$GLOBALS["HTTP_POST_VARS"]["rh04_salari"]:$this->rh04_salari);
+       $this->rh04_seqpes = ($this->rh04_seqpes === 0 || $this->rh04_seqpes === 0.0 || $this->rh04_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh04_seqpes"]:$this->rh04_seqpes);
+       $this->rh04_salari = ($this->rh04_salari === 0 || $this->rh04_salari === 0.0 || $this->rh04_salari == ""?@$GLOBALS["HTTP_POST_VARS"]["rh04_salari"]:$this->rh04_salari);
      }else{
-       $this->rh04_seqpes = ($this->rh04_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh04_seqpes"]:$this->rh04_seqpes);
+       $this->rh04_seqpes = ($this->rh04_seqpes === 0 || $this->rh04_seqpes === 0.0 || $this->rh04_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh04_seqpes"]:$this->rh04_seqpes);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_rhpessalario {
        return false;
      }
        $this->rh04_seqpes = $rh04_seqpes;
-     if(($this->rh04_seqpes == null) || ($this->rh04_seqpes == "") ){
+     if(($this->rh04_seqpes == null) || ($this->rh04_seqpes === 0 || $this->rh04_seqpes === 0.0 || $this->rh04_seqpes == "") ){
        $this->erro_sql = " Campo rh04_seqpes nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

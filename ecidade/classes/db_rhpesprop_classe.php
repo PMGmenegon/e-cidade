@@ -67,10 +67,10 @@ class cl_rhpesprop {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh19_regist = ($this->rh19_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh19_regist"]:$this->rh19_regist);
-       $this->rh19_propi = ($this->rh19_propi == ""?@$GLOBALS["HTTP_POST_VARS"]["rh19_propi"]:$this->rh19_propi);
+       $this->rh19_regist = ($this->rh19_regist === 0 || $this->rh19_regist === 0.0 || $this->rh19_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh19_regist"]:$this->rh19_regist);
+       $this->rh19_propi = ($this->rh19_propi === 0 || $this->rh19_propi === 0.0 || $this->rh19_propi == ""?@$GLOBALS["HTTP_POST_VARS"]["rh19_propi"]:$this->rh19_propi);
      }else{
-       $this->rh19_regist = ($this->rh19_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh19_regist"]:$this->rh19_regist);
+       $this->rh19_regist = ($this->rh19_regist === 0 || $this->rh19_regist === 0.0 || $this->rh19_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh19_regist"]:$this->rh19_regist);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_rhpesprop {
        return false;
      }
        $this->rh19_regist = $rh19_regist;
-     if(($this->rh19_regist == null) || ($this->rh19_regist == "") ){
+     if(($this->rh19_regist == null) || ($this->rh19_regist === 0 || $this->rh19_regist === 0.0 || $this->rh19_regist == "") ){
        $this->erro_sql = " Campo rh19_regist nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

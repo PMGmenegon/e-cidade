@@ -73,13 +73,13 @@ class cl_db_listadump {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db54_sequencial = ($this->db54_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db54_sequencial"]:$this->db54_sequencial);
+       $this->db54_sequencial = ($this->db54_sequencial === 0 || $this->db54_sequencial === 0.0 || $this->db54_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db54_sequencial"]:$this->db54_sequencial);
        $this->db54_tabela = ($this->db54_tabela == ""?@$GLOBALS["HTTP_POST_VARS"]["db54_tabela"]:$this->db54_tabela);
        $this->db54_sqlapaga = ($this->db54_sqlapaga == ""?@$GLOBALS["HTTP_POST_VARS"]["db54_sqlapaga"]:$this->db54_sqlapaga);
        $this->db54_sqlantes = ($this->db54_sqlantes == ""?@$GLOBALS["HTTP_POST_VARS"]["db54_sqlantes"]:$this->db54_sqlantes);
        $this->db54_sqldepois = ($this->db54_sqldepois == ""?@$GLOBALS["HTTP_POST_VARS"]["db54_sqldepois"]:$this->db54_sqldepois);
      }else{
-       $this->db54_sequencial = ($this->db54_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db54_sequencial"]:$this->db54_sequencial);
+       $this->db54_sequencial = ($this->db54_sequencial === 0 || $this->db54_sequencial === 0.0 || $this->db54_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db54_sequencial"]:$this->db54_sequencial);
      }
    }
    // funcao para inclusao
@@ -145,7 +145,7 @@ class cl_db_listadump {
          $this->db54_sequencial = $db54_sequencial; 
        }
      }
-     if(($this->db54_sequencial == null) || ($this->db54_sequencial == "") ){ 
+     if(($this->db54_sequencial == null) || ($this->db54_sequencial === 0 || $this->db54_sequencial === 0.0 || $this->db54_sequencial == "") ){ 
        $this->erro_sql = " Campo db54_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -76,9 +76,9 @@ class cl_bo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->bo01_codbo = ($this->bo01_codbo == ""?@$GLOBALS["HTTP_POST_VARS"]["bo01_codbo"]:$this->bo01_codbo);
-       $this->bo01_numcgm = ($this->bo01_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["bo01_numcgm"]:$this->bo01_numcgm);
-       $this->bo01_codtipo = ($this->bo01_codtipo == ""?@$GLOBALS["HTTP_POST_VARS"]["bo01_codtipo"]:$this->bo01_codtipo);
+       $this->bo01_codbo = ($this->bo01_codbo === 0 || $this->bo01_codbo === 0.0 || $this->bo01_codbo == ""?@$GLOBALS["HTTP_POST_VARS"]["bo01_codbo"]:$this->bo01_codbo);
+       $this->bo01_numcgm = ($this->bo01_numcgm === 0 || $this->bo01_numcgm === 0.0 || $this->bo01_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["bo01_numcgm"]:$this->bo01_numcgm);
+       $this->bo01_codtipo = ($this->bo01_codtipo === 0 || $this->bo01_codtipo === 0.0 || $this->bo01_codtipo == ""?@$GLOBALS["HTTP_POST_VARS"]["bo01_codtipo"]:$this->bo01_codtipo);
        $this->bo01_obs = ($this->bo01_obs == ""?@$GLOBALS["HTTP_POST_VARS"]["bo01_obs"]:$this->bo01_obs);
        if($this->bo01_data == ""){
          $this->bo01_data_dia = ($this->bo01_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["bo01_data_dia"]:$this->bo01_data_dia);
@@ -89,7 +89,7 @@ class cl_bo {
          }
        }
      }else{
-       $this->bo01_codbo = ($this->bo01_codbo == ""?@$GLOBALS["HTTP_POST_VARS"]["bo01_codbo"]:$this->bo01_codbo);
+       $this->bo01_codbo = ($this->bo01_codbo === 0 || $this->bo01_codbo === 0.0 || $this->bo01_codbo == ""?@$GLOBALS["HTTP_POST_VARS"]["bo01_codbo"]:$this->bo01_codbo);
      }
    }
    // funcao para inclusao
@@ -155,7 +155,7 @@ class cl_bo {
          $this->bo01_codbo = $bo01_codbo;
        }
      }
-     if(($this->bo01_codbo == null) || ($this->bo01_codbo == "") ){
+     if(($this->bo01_codbo == null) || ($this->bo01_codbo === 0 || $this->bo01_codbo === 0.0 || $this->bo01_codbo == "") ){
        $this->erro_sql = " Campo bo01_codbo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

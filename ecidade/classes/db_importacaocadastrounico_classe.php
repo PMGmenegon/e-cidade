@@ -79,8 +79,8 @@ class cl_importacaocadastrounico {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->as07_sequencial = ($this->as07_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["as07_sequencial"]:$this->as07_sequencial);
-       $this->as07_usuario = ($this->as07_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["as07_usuario"]:$this->as07_usuario);
+       $this->as07_sequencial = ($this->as07_sequencial === 0 || $this->as07_sequencial === 0.0 || $this->as07_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["as07_sequencial"]:$this->as07_sequencial);
+       $this->as07_usuario = ($this->as07_usuario === 0 || $this->as07_usuario === 0.0 || $this->as07_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["as07_usuario"]:$this->as07_usuario);
        if($this->as07_dataarquivo == ""){
          $this->as07_dataarquivo_dia = ($this->as07_dataarquivo_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["as07_dataarquivo_dia"]:$this->as07_dataarquivo_dia);
          $this->as07_dataarquivo_mes = ($this->as07_dataarquivo_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["as07_dataarquivo_mes"]:$this->as07_dataarquivo_mes);
@@ -99,7 +99,7 @@ class cl_importacaocadastrounico {
        }
        $this->as07_hora = ($this->as07_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["as07_hora"]:$this->as07_hora);
      }else{
-       $this->as07_sequencial = ($this->as07_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["as07_sequencial"]:$this->as07_sequencial);
+       $this->as07_sequencial = ($this->as07_sequencial === 0 || $this->as07_sequencial === 0.0 || $this->as07_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["as07_sequencial"]:$this->as07_sequencial);
      }
    }
    // funcao para inclusao
@@ -165,7 +165,7 @@ class cl_importacaocadastrounico {
          $this->as07_sequencial = $as07_sequencial;
        }
      }
-     if(($this->as07_sequencial == null) || ($this->as07_sequencial == "") ){
+     if(($this->as07_sequencial == null) || ($this->as07_sequencial === 0 || $this->as07_sequencial === 0.0 || $this->as07_sequencial == "") ){
        $this->erro_sql = " Campo as07_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

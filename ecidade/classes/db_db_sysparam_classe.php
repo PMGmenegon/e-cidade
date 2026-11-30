@@ -79,16 +79,16 @@ class cl_db_sysparam {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db23_codigo = ($this->db23_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_codigo"]:$this->db23_codigo);
-       $this->db23_modulo = ($this->db23_modulo == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_modulo"]:$this->db23_modulo);
-       $this->db23_instit = ($this->db23_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_instit"]:$this->db23_instit);
-       $this->db23_tipo = ($this->db23_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_tipo"]:$this->db23_tipo);
-       $this->db23_anousu = ($this->db23_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_anousu"]:$this->db23_anousu);
+       $this->db23_codigo = ($this->db23_codigo === 0 || $this->db23_codigo === 0.0 || $this->db23_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_codigo"]:$this->db23_codigo);
+       $this->db23_modulo = ($this->db23_modulo === 0 || $this->db23_modulo === 0.0 || $this->db23_modulo == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_modulo"]:$this->db23_modulo);
+       $this->db23_instit = ($this->db23_instit === 0 || $this->db23_instit === 0.0 || $this->db23_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_instit"]:$this->db23_instit);
+       $this->db23_tipo = ($this->db23_tipo === 0 || $this->db23_tipo === 0.0 || $this->db23_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_tipo"]:$this->db23_tipo);
+       $this->db23_anousu = ($this->db23_anousu === 0 || $this->db23_anousu === 0.0 || $this->db23_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_anousu"]:$this->db23_anousu);
        $this->db23_nome = ($this->db23_nome == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_nome"]:$this->db23_nome);
        $this->db23_valor = ($this->db23_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_valor"]:$this->db23_valor);
        $this->db23_funcpesquisa = ($this->db23_funcpesquisa == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_funcpesquisa"]:$this->db23_funcpesquisa);
      }else{
-       $this->db23_codigo = ($this->db23_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_codigo"]:$this->db23_codigo);
+       $this->db23_codigo = ($this->db23_codigo === 0 || $this->db23_codigo === 0.0 || $this->db23_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db23_codigo"]:$this->db23_codigo);
      }
    }
    // funcao para inclusao
@@ -172,7 +172,7 @@ class cl_db_sysparam {
          $this->db23_codigo = $db23_codigo; 
        }
      }
-     if(($this->db23_codigo == null) || ($this->db23_codigo == "") ){ 
+     if(($this->db23_codigo == null) || ($this->db23_codigo === 0 || $this->db23_codigo === 0.0 || $this->db23_codigo == "") ){ 
        $this->erro_sql = " Campo db23_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -81,8 +81,8 @@ class cl_db_usuemp {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->z97_anousu = ($this->z97_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["z97_anousu"]:$this->z97_anousu);
-       $this->z97_usuario = ($this->z97_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["z97_usuario"]:$this->z97_usuario);
+       $this->z97_anousu = ($this->z97_anousu === 0 || $this->z97_anousu === 0.0 || $this->z97_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["z97_anousu"]:$this->z97_anousu);
+       $this->z97_usuario = ($this->z97_usuario === 0 || $this->z97_usuario === 0.0 || $this->z97_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["z97_usuario"]:$this->z97_usuario);
        $this->z97_orgao = ($this->z97_orgao == ""?@$GLOBALS["HTTP_POST_VARS"]["z97_orgao"]:$this->z97_orgao);
        $this->z97_unida = ($this->z97_unida == ""?@$GLOBALS["HTTP_POST_VARS"]["z97_unida"]:$this->z97_unida);
        $this->z97_funcao = ($this->z97_funcao == ""?@$GLOBALS["HTTP_POST_VARS"]["z97_funcao"]:$this->z97_funcao);

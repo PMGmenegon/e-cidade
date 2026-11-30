@@ -69,11 +69,11 @@ class cl_db_naoutilizado1 {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at65_sequencial = ($this->at65_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at65_sequencial"]:$this->at65_sequencial);
-       $this->at65_projeto = ($this->at65_projeto == ""?@$GLOBALS["HTTP_POST_VARS"]["at65_projeto"]:$this->at65_projeto);
-       $this->at65_usuario = ($this->at65_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at65_usuario"]:$this->at65_usuario);
+       $this->at65_sequencial = ($this->at65_sequencial === 0 || $this->at65_sequencial === 0.0 || $this->at65_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at65_sequencial"]:$this->at65_sequencial);
+       $this->at65_projeto = ($this->at65_projeto === 0 || $this->at65_projeto === 0.0 || $this->at65_projeto == ""?@$GLOBALS["HTTP_POST_VARS"]["at65_projeto"]:$this->at65_projeto);
+       $this->at65_usuario = ($this->at65_usuario === 0 || $this->at65_usuario === 0.0 || $this->at65_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at65_usuario"]:$this->at65_usuario);
      }else{
-       $this->at65_sequencial = ($this->at65_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at65_sequencial"]:$this->at65_sequencial);
+       $this->at65_sequencial = ($this->at65_sequencial === 0 || $this->at65_sequencial === 0.0 || $this->at65_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at65_sequencial"]:$this->at65_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_db_naoutilizado1 {
          $this->at65_sequencial = $at65_sequencial; 
        }
      }
-     if(($this->at65_sequencial == null) || ($this->at65_sequencial == "") ){ 
+     if(($this->at65_sequencial == null) || ($this->at65_sequencial === 0 || $this->at65_sequencial === 0.0 || $this->at65_sequencial == "") ){ 
        $this->erro_sql = " Campo at65_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

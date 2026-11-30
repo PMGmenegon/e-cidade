@@ -76,9 +76,9 @@ class cl_db_viradaitemcanc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->c32_sequencial = ($this->c32_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_sequencial"]:$this->c32_sequencial);
-       $this->c32_db_viradaitem = ($this->c32_db_viradaitem == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_db_viradaitem"]:$this->c32_db_viradaitem);
-       $this->c32_usuario = ($this->c32_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_usuario"]:$this->c32_usuario);
+       $this->c32_sequencial = ($this->c32_sequencial === 0 || $this->c32_sequencial === 0.0 || $this->c32_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_sequencial"]:$this->c32_sequencial);
+       $this->c32_db_viradaitem = ($this->c32_db_viradaitem === 0 || $this->c32_db_viradaitem === 0.0 || $this->c32_db_viradaitem == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_db_viradaitem"]:$this->c32_db_viradaitem);
+       $this->c32_usuario = ($this->c32_usuario === 0 || $this->c32_usuario === 0.0 || $this->c32_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_usuario"]:$this->c32_usuario);
        if($this->c32_data == ""){
          $this->c32_data_dia = ($this->c32_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_data_dia"]:$this->c32_data_dia);
          $this->c32_data_mes = ($this->c32_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_data_mes"]:$this->c32_data_mes);
@@ -89,7 +89,7 @@ class cl_db_viradaitemcanc {
        }
        $this->c32_hora = ($this->c32_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_hora"]:$this->c32_hora);
      }else{
-       $this->c32_sequencial = ($this->c32_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_sequencial"]:$this->c32_sequencial);
+       $this->c32_sequencial = ($this->c32_sequencial === 0 || $this->c32_sequencial === 0.0 || $this->c32_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c32_sequencial"]:$this->c32_sequencial);
      }
    }
    // funcao para inclusao
@@ -155,7 +155,7 @@ class cl_db_viradaitemcanc {
          $this->c32_sequencial = $c32_sequencial;
        }
      }
-     if(($this->c32_sequencial == null) || ($this->c32_sequencial == "") ){
+     if(($this->c32_sequencial == null) || ($this->c32_sequencial === 0 || $this->c32_sequencial === 0.0 || $this->c32_sequencial == "") ){
        $this->erro_sql = " Campo c32_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

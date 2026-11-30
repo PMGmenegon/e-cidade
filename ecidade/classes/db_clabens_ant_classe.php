@@ -87,7 +87,7 @@ class cl_clabens_ant {
      if($exclusao==false){
        $this->t01_class = ($this->t01_class == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_class"]:$this->t01_class);
        $this->t01_descr = ($this->t01_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_descr"]:$this->t01_descr);
-       $this->t01_deprec = ($this->t01_deprec == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_deprec"]:$this->t01_deprec);
+       $this->t01_deprec = ($this->t01_deprec === 0 || $this->t01_deprec === 0.0 || $this->t01_deprec == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_deprec"]:$this->t01_deprec);
        $this->t01_descr1 = ($this->t01_descr1 == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_descr1"]:$this->t01_descr1);
        $this->t01_descr2 = ($this->t01_descr2 == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_descr2"]:$this->t01_descr2);
        $this->t01_descr3 = ($this->t01_descr3 == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_descr3"]:$this->t01_descr3);
@@ -95,7 +95,7 @@ class cl_clabens_ant {
        $this->t01_descr5 = ($this->t01_descr5 == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_descr5"]:$this->t01_descr5);
        $this->t01_descr6 = ($this->t01_descr6 == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_descr6"]:$this->t01_descr6);
        $this->t01_plano = ($this->t01_plano == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_plano"]:$this->t01_plano);
-       $this->t01_ultcod = ($this->t01_ultcod == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_ultcod"]:$this->t01_ultcod);
+       $this->t01_ultcod = ($this->t01_ultcod === 0 || $this->t01_ultcod === 0.0 || $this->t01_ultcod == ""?@$GLOBALS["HTTP_POST_VARS"]["t01_ultcod"]:$this->t01_ultcod);
      }else{
      }
    }

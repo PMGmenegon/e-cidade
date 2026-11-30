@@ -67,10 +67,10 @@ class cl_parametroprocedimentotriagem {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->s166_sequencial = ($this->s166_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["s166_sequencial"]:$this->s166_sequencial);
-       $this->s166_sau_procedimento = ($this->s166_sau_procedimento == ""?@$GLOBALS["HTTP_POST_VARS"]["s166_sau_procedimento"]:$this->s166_sau_procedimento);
+       $this->s166_sequencial = ($this->s166_sequencial === 0 || $this->s166_sequencial === 0.0 || $this->s166_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["s166_sequencial"]:$this->s166_sequencial);
+       $this->s166_sau_procedimento = ($this->s166_sau_procedimento === 0 || $this->s166_sau_procedimento === 0.0 || $this->s166_sau_procedimento == ""?@$GLOBALS["HTTP_POST_VARS"]["s166_sau_procedimento"]:$this->s166_sau_procedimento);
      }else{
-       $this->s166_sequencial = ($this->s166_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["s166_sequencial"]:$this->s166_sequencial);
+       $this->s166_sequencial = ($this->s166_sequencial === 0 || $this->s166_sequencial === 0.0 || $this->s166_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["s166_sequencial"]:$this->s166_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_parametroprocedimentotriagem {
          $this->s166_sequencial = $s166_sequencial;
        }
      }
-     if(($this->s166_sequencial == null) || ($this->s166_sequencial == "") ){
+     if(($this->s166_sequencial == null) || ($this->s166_sequencial === 0 || $this->s166_sequencial === 0.0 || $this->s166_sequencial == "") ){
        $this->erro_sql = " Campo s166_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

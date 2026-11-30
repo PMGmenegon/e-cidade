@@ -69,11 +69,11 @@ class cl_portariadoc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->h32_sequencial = ($this->h32_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h32_sequencial"]:$this->h32_sequencial);
-       $this->h32_portaria = ($this->h32_portaria == ""?@$GLOBALS["HTTP_POST_VARS"]["h32_portaria"]:$this->h32_portaria);
-       $this->h32_oid = ($this->h32_oid == ""?@$GLOBALS["HTTP_POST_VARS"]["h32_oid"]:$this->h32_oid);
+       $this->h32_sequencial = ($this->h32_sequencial === 0 || $this->h32_sequencial === 0.0 || $this->h32_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h32_sequencial"]:$this->h32_sequencial);
+       $this->h32_portaria = ($this->h32_portaria === 0 || $this->h32_portaria === 0.0 || $this->h32_portaria == ""?@$GLOBALS["HTTP_POST_VARS"]["h32_portaria"]:$this->h32_portaria);
+       $this->h32_oid = ($this->h32_oid === 0 || $this->h32_oid === 0.0 || $this->h32_oid == ""?@$GLOBALS["HTTP_POST_VARS"]["h32_oid"]:$this->h32_oid);
      }else{
-       $this->h32_sequencial = ($this->h32_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h32_sequencial"]:$this->h32_sequencial);
+       $this->h32_sequencial = ($this->h32_sequencial === 0 || $this->h32_sequencial === 0.0 || $this->h32_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h32_sequencial"]:$this->h32_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_portariadoc {
          $this->h32_sequencial = $h32_sequencial; 
        }
      }
-     if(($this->h32_sequencial == null) || ($this->h32_sequencial == "") ){ 
+     if(($this->h32_sequencial == null) || ($this->h32_sequencial === 0 || $this->h32_sequencial === 0.0 || $this->h32_sequencial == "") ){ 
        $this->erro_sql = " Campo h32_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

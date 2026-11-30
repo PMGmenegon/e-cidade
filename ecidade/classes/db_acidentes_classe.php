@@ -90,10 +90,10 @@ class cl_acidentes {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr07_id = ($this->tr07_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_id"]:$this->tr07_id);
-       $this->tr07_tipoacid = ($this->tr07_tipoacid == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_tipoacid"]:$this->tr07_tipoacid);
-       $this->tr07_idpista = ($this->tr07_idpista == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_idpista"]:$this->tr07_idpista);
-       $this->tr07_idtempo = ($this->tr07_idtempo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_idtempo"]:$this->tr07_idtempo);
+       $this->tr07_id = ($this->tr07_id === 0 || $this->tr07_id === 0.0 || $this->tr07_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_id"]:$this->tr07_id);
+       $this->tr07_tipoacid = ($this->tr07_tipoacid === 0 || $this->tr07_tipoacid === 0.0 || $this->tr07_tipoacid == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_tipoacid"]:$this->tr07_tipoacid);
+       $this->tr07_idpista = ($this->tr07_idpista === 0 || $this->tr07_idpista === 0.0 || $this->tr07_idpista == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_idpista"]:$this->tr07_idpista);
+       $this->tr07_idtempo = ($this->tr07_idtempo === 0 || $this->tr07_idtempo === 0.0 || $this->tr07_idtempo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_idtempo"]:$this->tr07_idtempo);
        $this->tr07_hora = ($this->tr07_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_hora"]:$this->tr07_hora);
        if($this->tr07_data == ""){
          $this->tr07_data_dia = ($this->tr07_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_data_dia"]:$this->tr07_data_dia);
@@ -103,14 +103,14 @@ class cl_acidentes {
             $this->tr07_data = $this->tr07_data_ano."-".$this->tr07_data_mes."-".$this->tr07_data_dia;
          }
        }
-       $this->tr07_local1 = ($this->tr07_local1 == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_local1"]:$this->tr07_local1);
-       $this->tr07_local2 = ($this->tr07_local2 == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_local2"]:$this->tr07_local2);
-       $this->tr07_idcausa = ($this->tr07_idcausa == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_idcausa"]:$this->tr07_idcausa);
-       $this->tr07_idbairro = ($this->tr07_idbairro == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_idbairro"]:$this->tr07_idbairro);
-       $this->tr07_esquina = ($this->tr07_esquina == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_esquina"]:$this->tr07_esquina);
-       $this->tr07_depto = ($this->tr07_depto == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_depto"]:$this->tr07_depto);
+       $this->tr07_local1 = ($this->tr07_local1 === 0 || $this->tr07_local1 === 0.0 || $this->tr07_local1 == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_local1"]:$this->tr07_local1);
+       $this->tr07_local2 = ($this->tr07_local2 === 0 || $this->tr07_local2 === 0.0 || $this->tr07_local2 == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_local2"]:$this->tr07_local2);
+       $this->tr07_idcausa = ($this->tr07_idcausa === 0 || $this->tr07_idcausa === 0.0 || $this->tr07_idcausa == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_idcausa"]:$this->tr07_idcausa);
+       $this->tr07_idbairro = ($this->tr07_idbairro === 0 || $this->tr07_idbairro === 0.0 || $this->tr07_idbairro == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_idbairro"]:$this->tr07_idbairro);
+       $this->tr07_esquina = ($this->tr07_esquina === 0 || $this->tr07_esquina === 0.0 || $this->tr07_esquina == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_esquina"]:$this->tr07_esquina);
+       $this->tr07_depto = ($this->tr07_depto === 0 || $this->tr07_depto === 0.0 || $this->tr07_depto == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_depto"]:$this->tr07_depto);
      }else{
-       $this->tr07_id = ($this->tr07_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_id"]:$this->tr07_id);
+       $this->tr07_id = ($this->tr07_id === 0 || $this->tr07_id === 0.0 || $this->tr07_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr07_id"]:$this->tr07_id);
      }
    }
    // funcao para inclusao
@@ -227,7 +227,7 @@ class cl_acidentes {
          $this->tr07_id = $tr07_id;
        }
      }
-     if(($this->tr07_id == null) || ($this->tr07_id == "") ){
+     if(($this->tr07_id == null) || ($this->tr07_id === 0 || $this->tr07_id === 0.0 || $this->tr07_id == "") ){
        $this->erro_sql = " Campo tr07_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

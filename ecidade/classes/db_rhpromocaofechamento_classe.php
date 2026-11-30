@@ -69,11 +69,11 @@ class cl_rhpromocaofechamento {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->h77_sequencial = ($this->h77_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h77_sequencial"]:$this->h77_sequencial);
-       $this->h77_rhpromocao = ($this->h77_rhpromocao == ""?@$GLOBALS["HTTP_POST_VARS"]["h77_rhpromocao"]:$this->h77_rhpromocao);
-       $this->h77_pontosavaliacao = ($this->h77_pontosavaliacao == ""?@$GLOBALS["HTTP_POST_VARS"]["h77_pontosavaliacao"]:$this->h77_pontosavaliacao);
+       $this->h77_sequencial = ($this->h77_sequencial === 0 || $this->h77_sequencial === 0.0 || $this->h77_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h77_sequencial"]:$this->h77_sequencial);
+       $this->h77_rhpromocao = ($this->h77_rhpromocao === 0 || $this->h77_rhpromocao === 0.0 || $this->h77_rhpromocao == ""?@$GLOBALS["HTTP_POST_VARS"]["h77_rhpromocao"]:$this->h77_rhpromocao);
+       $this->h77_pontosavaliacao = ($this->h77_pontosavaliacao === 0 || $this->h77_pontosavaliacao === 0.0 || $this->h77_pontosavaliacao == ""?@$GLOBALS["HTTP_POST_VARS"]["h77_pontosavaliacao"]:$this->h77_pontosavaliacao);
      }else{
-       $this->h77_sequencial = ($this->h77_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h77_sequencial"]:$this->h77_sequencial);
+       $this->h77_sequencial = ($this->h77_sequencial === 0 || $this->h77_sequencial === 0.0 || $this->h77_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h77_sequencial"]:$this->h77_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_rhpromocaofechamento {
          $this->h77_sequencial = $h77_sequencial;
        }
      }
-     if(($this->h77_sequencial == null) || ($this->h77_sequencial == "") ){
+     if(($this->h77_sequencial == null) || ($this->h77_sequencial === 0 || $this->h77_sequencial === 0.0 || $this->h77_sequencial == "") ){
        $this->erro_sql = " Campo h77_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

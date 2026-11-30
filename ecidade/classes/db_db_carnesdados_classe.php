@@ -144,25 +144,25 @@ class cl_db_carnesdados {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->idcampos = ($this->idcampos == ""?@$GLOBALS["HTTP_POST_VARS"]["idcampos"]:$this->idcampos);
-       $this->codmodelo = ($this->codmodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["codmodelo"]:$this->codmodelo);
+       $this->idcampos = ($this->idcampos === 0 || $this->idcampos === 0.0 || $this->idcampos == ""?@$GLOBALS["HTTP_POST_VARS"]["idcampos"]:$this->idcampos);
+       $this->codmodelo = ($this->codmodelo === 0 || $this->codmodelo === 0.0 || $this->codmodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["codmodelo"]:$this->codmodelo);
        $this->z01_nome = ($this->z01_nome == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_nome"]:$this->z01_nome);
        $this->z01_ender = ($this->z01_ender == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_ender"]:$this->z01_ender);
        $this->z01_munic = ($this->z01_munic == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_munic"]:$this->z01_munic);
        $this->z01_cep = ($this->z01_cep == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_cep"]:$this->z01_cep);
        $this->z01_uf = ($this->z01_uf == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_uf"]:$this->z01_uf);
        $this->z01_bairro = ($this->z01_bairro == ""?@$GLOBALS["HTTP_POST_VARS"]["z01_bairro"]:$this->z01_bairro);
-       $this->k00_codbco = ($this->k00_codbco == ""?@$GLOBALS["HTTP_POST_VARS"]["k00_codbco"]:$this->k00_codbco);
+       $this->k00_codbco = ($this->k00_codbco === 0 || $this->k00_codbco === 0.0 || $this->k00_codbco == ""?@$GLOBALS["HTTP_POST_VARS"]["k00_codbco"]:$this->k00_codbco);
        $this->k00_codage = ($this->k00_codage == ""?@$GLOBALS["HTTP_POST_VARS"]["k00_codage"]:$this->k00_codage);
-       $this->k00_txban = ($this->k00_txban == ""?@$GLOBALS["HTTP_POST_VARS"]["k00_txban"]:$this->k00_txban);
-       $this->k00_rectx = ($this->k00_rectx == ""?@$GLOBALS["HTTP_POST_VARS"]["k00_rectx"]:$this->k00_rectx);
+       $this->k00_txban = ($this->k00_txban === 0 || $this->k00_txban === 0.0 || $this->k00_txban == ""?@$GLOBALS["HTTP_POST_VARS"]["k00_txban"]:$this->k00_txban);
+       $this->k00_rectx = ($this->k00_rectx === 0 || $this->k00_rectx === 0.0 || $this->k00_rectx == ""?@$GLOBALS["HTTP_POST_VARS"]["k00_rectx"]:$this->k00_rectx);
        $this->j34_setor = ($this->j34_setor == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_setor"]:$this->j34_setor);
        $this->j34_quadra = ($this->j34_quadra == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_quadra"]:$this->j34_quadra);
        $this->j34_lote = ($this->j34_lote == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_lote"]:$this->j34_lote);
-       $this->j39_numero = ($this->j39_numero == ""?@$GLOBALS["HTTP_POST_VARS"]["j39_numero"]:$this->j39_numero);
+       $this->j39_numero = ($this->j39_numero === 0 || $this->j39_numero === 0.0 || $this->j39_numero == ""?@$GLOBALS["HTTP_POST_VARS"]["j39_numero"]:$this->j39_numero);
        $this->j39_compl = ($this->j39_compl == ""?@$GLOBALS["HTTP_POST_VARS"]["j39_compl"]:$this->j39_compl);
-       $this->j01_matric = ($this->j01_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["j01_matric"]:$this->j01_matric);
-       $this->q02_inscr = ($this->q02_inscr == ""?@$GLOBALS["HTTP_POST_VARS"]["q02_inscr"]:$this->q02_inscr);
+       $this->j01_matric = ($this->j01_matric === 0 || $this->j01_matric === 0.0 || $this->j01_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["j01_matric"]:$this->j01_matric);
+       $this->q02_inscr = ($this->q02_inscr === 0 || $this->q02_inscr === 0.0 || $this->q02_inscr == ""?@$GLOBALS["HTTP_POST_VARS"]["q02_inscr"]:$this->q02_inscr);
        $this->k15_local = ($this->k15_local == ""?@$GLOBALS["HTTP_POST_VARS"]["k15_local"]:$this->k15_local);
        $this->k15_aceite = ($this->k15_aceite == ""?@$GLOBALS["HTTP_POST_VARS"]["k15_aceite"]:$this->k15_aceite);
        $this->k15_carte = ($this->k15_carte == ""?@$GLOBALS["HTTP_POST_VARS"]["k15_carte"]:$this->k15_carte);
@@ -179,7 +179,7 @@ class cl_db_carnesdados {
        $this->k00_hist8 = ($this->k00_hist8 == ""?@$GLOBALS["HTTP_POST_VARS"]["k00_hist8"]:$this->k00_hist8);
        $this->linhadigitavel = ($this->linhadigitavel == ""?@$GLOBALS["HTTP_POST_VARS"]["linhadigitavel"]:$this->linhadigitavel);
        $this->codigobarras = ($this->codigobarras == ""?@$GLOBALS["HTTP_POST_VARS"]["codigobarras"]:$this->codigobarras);
-       $this->vlrtotal = ($this->vlrtotal == ""?@$GLOBALS["HTTP_POST_VARS"]["vlrtotal"]:$this->vlrtotal);
+       $this->vlrtotal = ($this->vlrtotal === 0 || $this->vlrtotal === 0.0 || $this->vlrtotal == ""?@$GLOBALS["HTTP_POST_VARS"]["vlrtotal"]:$this->vlrtotal);
        if($this->vencimento == ""){
          $this->vencimento_dia = ($this->vencimento_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["vencimento_dia"]:$this->vencimento_dia);
          $this->vencimento_mes = ($this->vencimento_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["vencimento_mes"]:$this->vencimento_mes);

@@ -69,9 +69,9 @@ class cl_cfveic {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->u08_codvei = ($this->u08_codvei == ""?@$GLOBALS["HTTP_POST_VARS"]["u08_codvei"]:$this->u08_codvei);
-       $this->u08_nmanut = ($this->u08_nmanut == ""?@$GLOBALS["HTTP_POST_VARS"]["u08_nmanut"]:$this->u08_nmanut);
-       $this->u08_abast = ($this->u08_abast == ""?@$GLOBALS["HTTP_POST_VARS"]["u08_abast"]:$this->u08_abast);
+       $this->u08_codvei = ($this->u08_codvei === 0 || $this->u08_codvei === 0.0 || $this->u08_codvei == ""?@$GLOBALS["HTTP_POST_VARS"]["u08_codvei"]:$this->u08_codvei);
+       $this->u08_nmanut = ($this->u08_nmanut === 0 || $this->u08_nmanut === 0.0 || $this->u08_nmanut == ""?@$GLOBALS["HTTP_POST_VARS"]["u08_nmanut"]:$this->u08_nmanut);
+       $this->u08_abast = ($this->u08_abast === 0 || $this->u08_abast === 0.0 || $this->u08_abast == ""?@$GLOBALS["HTTP_POST_VARS"]["u08_abast"]:$this->u08_abast);
      }else{
      }
    }

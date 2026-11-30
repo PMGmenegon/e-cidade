@@ -77,15 +77,15 @@ class cl_db_systriggers {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->codtrigger = ($this->codtrigger == ""?@$GLOBALS["HTTP_POST_VARS"]["codtrigger"]:$this->codtrigger);
+       $this->codtrigger = ($this->codtrigger === 0 || $this->codtrigger === 0.0 || $this->codtrigger == ""?@$GLOBALS["HTTP_POST_VARS"]["codtrigger"]:$this->codtrigger);
        $this->nometrigger = ($this->nometrigger == ""?@$GLOBALS["HTTP_POST_VARS"]["nometrigger"]:$this->nometrigger);
        $this->quandotrigger = ($this->quandotrigger == ""?@$GLOBALS["HTTP_POST_VARS"]["quandotrigger"]:$this->quandotrigger);
        $this->erro = ($this->erro == ""?@$GLOBALS["HTTP_POST_VARS"]["erro"]:$this->erro);
-       $this->codfuncao = ($this->codfuncao == ""?@$GLOBALS["HTTP_POST_VARS"]["codfuncao"]:$this->codfuncao);
-       $this->codarq = ($this->codarq == ""?@$GLOBALS["HTTP_POST_VARS"]["codarq"]:$this->codarq);
+       $this->codfuncao = ($this->codfuncao === 0 || $this->codfuncao === 0.0 || $this->codfuncao == ""?@$GLOBALS["HTTP_POST_VARS"]["codfuncao"]:$this->codfuncao);
+       $this->codarq = ($this->codarq === 0 || $this->codarq === 0.0 || $this->codarq == ""?@$GLOBALS["HTTP_POST_VARS"]["codarq"]:$this->codarq);
        $this->eventotrigger = ($this->eventotrigger == ""?@$GLOBALS["HTTP_POST_VARS"]["eventotrigger"]:$this->eventotrigger);
      }else{
-       $this->codtrigger = ($this->codtrigger == ""?@$GLOBALS["HTTP_POST_VARS"]["codtrigger"]:$this->codtrigger);
+       $this->codtrigger = ($this->codtrigger === 0 || $this->codtrigger === 0.0 || $this->codtrigger == ""?@$GLOBALS["HTTP_POST_VARS"]["codtrigger"]:$this->codtrigger);
      }
    }
    // funcao para inclusao
@@ -169,7 +169,7 @@ class cl_db_systriggers {
          $this->codtrigger = $codtrigger; 
        }
      }
-     if(($this->codtrigger == null) || ($this->codtrigger == "") ){ 
+     if(($this->codtrigger == null) || ($this->codtrigger === 0 || $this->codtrigger === 0.0 || $this->codtrigger == "") ){ 
        $this->erro_sql = " Campo codtrigger nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

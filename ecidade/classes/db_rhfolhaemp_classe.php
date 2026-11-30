@@ -87,18 +87,18 @@ class cl_rhfolhaemp {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh42_anousu = ($this->rh42_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_anousu"]:$this->rh42_anousu);
-       $this->rh42_mesusu = ($this->rh42_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_mesusu"]:$this->rh42_mesusu);
-       $this->rh42_lotac = ($this->rh42_lotac == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_lotac"]:$this->rh42_lotac);
-       $this->rh42_proati = ($this->rh42_proati == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_proati"]:$this->rh42_proati);
+       $this->rh42_anousu = ($this->rh42_anousu === 0 || $this->rh42_anousu === 0.0 || $this->rh42_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_anousu"]:$this->rh42_anousu);
+       $this->rh42_mesusu = ($this->rh42_mesusu === 0 || $this->rh42_mesusu === 0.0 || $this->rh42_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_mesusu"]:$this->rh42_mesusu);
+       $this->rh42_lotac = ($this->rh42_lotac === 0 || $this->rh42_lotac === 0.0 || $this->rh42_lotac == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_lotac"]:$this->rh42_lotac);
+       $this->rh42_proati = ($this->rh42_proati === 0 || $this->rh42_proati === 0.0 || $this->rh42_proati == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_proati"]:$this->rh42_proati);
        $this->rh42_rubric = ($this->rh42_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_rubric"]:$this->rh42_rubric);
-       $this->rh42_codele = ($this->rh42_codele == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_codele"]:$this->rh42_codele);
-       $this->rh42_proven = ($this->rh42_proven == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_proven"]:$this->rh42_proven);
-       $this->rh42_descon = ($this->rh42_descon == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_descon"]:$this->rh42_descon);
+       $this->rh42_codele = ($this->rh42_codele === 0 || $this->rh42_codele === 0.0 || $this->rh42_codele == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_codele"]:$this->rh42_codele);
+       $this->rh42_proven = ($this->rh42_proven === 0 || $this->rh42_proven === 0.0 || $this->rh42_proven == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_proven"]:$this->rh42_proven);
+       $this->rh42_descon = ($this->rh42_descon === 0 || $this->rh42_descon === 0.0 || $this->rh42_descon == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_descon"]:$this->rh42_descon);
        $this->rh42_arquiv = ($this->rh42_arquiv == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_arquiv"]:$this->rh42_arquiv);
-       $this->rh42_tipo = ($this->rh42_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_tipo"]:$this->rh42_tipo);
-       $this->rh42_reduz = ($this->rh42_reduz == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_reduz"]:$this->rh42_reduz);
-       $this->rh42_saldo = ($this->rh42_saldo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_saldo"]:$this->rh42_saldo);
+       $this->rh42_tipo = ($this->rh42_tipo === 0 || $this->rh42_tipo === 0.0 || $this->rh42_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_tipo"]:$this->rh42_tipo);
+       $this->rh42_reduz = ($this->rh42_reduz === 0 || $this->rh42_reduz === 0.0 || $this->rh42_reduz == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_reduz"]:$this->rh42_reduz);
+       $this->rh42_saldo = ($this->rh42_saldo === 0 || $this->rh42_saldo === 0.0 || $this->rh42_saldo == ""?@$GLOBALS["HTTP_POST_VARS"]["rh42_saldo"]:$this->rh42_saldo);
      }else{
      }
    }

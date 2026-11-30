@@ -74,8 +74,8 @@ class cl_atenditemlanc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at07_atenditem = ($this->at07_atenditem == ""?@$GLOBALS["HTTP_POST_VARS"]["at07_atenditem"]:$this->at07_atenditem);
-       $this->at07_usuariolanc = ($this->at07_usuariolanc == ""?@$GLOBALS["HTTP_POST_VARS"]["at07_usuariolanc"]:$this->at07_usuariolanc);
+       $this->at07_atenditem = ($this->at07_atenditem === 0 || $this->at07_atenditem === 0.0 || $this->at07_atenditem == ""?@$GLOBALS["HTTP_POST_VARS"]["at07_atenditem"]:$this->at07_atenditem);
+       $this->at07_usuariolanc = ($this->at07_usuariolanc === 0 || $this->at07_usuariolanc === 0.0 || $this->at07_usuariolanc == ""?@$GLOBALS["HTTP_POST_VARS"]["at07_usuariolanc"]:$this->at07_usuariolanc);
        if($this->at07_datalanc == ""){
          $this->at07_datalanc_dia = ($this->at07_datalanc_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["at07_datalanc_dia"]:$this->at07_datalanc_dia);
          $this->at07_datalanc_mes = ($this->at07_datalanc_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["at07_datalanc_mes"]:$this->at07_datalanc_mes);
@@ -86,7 +86,7 @@ class cl_atenditemlanc {
        }
        $this->at07_horalanc = ($this->at07_horalanc == ""?@$GLOBALS["HTTP_POST_VARS"]["at07_horalanc"]:$this->at07_horalanc);
      }else{
-       $this->at07_atenditem = ($this->at07_atenditem == ""?@$GLOBALS["HTTP_POST_VARS"]["at07_atenditem"]:$this->at07_atenditem);
+       $this->at07_atenditem = ($this->at07_atenditem === 0 || $this->at07_atenditem === 0.0 || $this->at07_atenditem == ""?@$GLOBALS["HTTP_POST_VARS"]["at07_atenditem"]:$this->at07_atenditem);
      }
    }
    // funcao para inclusao
@@ -120,7 +120,7 @@ class cl_atenditemlanc {
        return false;
      }
        $this->at07_atenditem = $at07_atenditem;
-     if(($this->at07_atenditem == null) || ($this->at07_atenditem == "") ){
+     if(($this->at07_atenditem == null) || ($this->at07_atenditem === 0 || $this->at07_atenditem === 0.0 || $this->at07_atenditem == "") ){
        $this->erro_sql = " Campo at07_atenditem nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

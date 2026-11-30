@@ -49,12 +49,12 @@ class cl_fis_grupotaxadiversos
     public function atualizacampos($exclusao = false)
     {
         if (!$exclusao) {
-            $this->y118_sequencial = ($this->y118_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y118_sequencial"]:$this->y118_sequencial);
+            $this->y118_sequencial = ($this->y118_sequencial === 0 || $this->y118_sequencial === 0.0 || $this->y118_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y118_sequencial"]:$this->y118_sequencial);
             $this->y118_descricao = ($this->y118_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["y118_descricao"]:$this->y118_descricao);
             $this->y118_inflator = ($this->y118_inflator == ""?@$GLOBALS["HTTP_POST_VARS"]["y118_inflator"]:$this->y118_inflator);
-            $this->y118_procedencia = ($this->y118_procedencia == ""?@$GLOBALS["HTTP_POST_VARS"]["y118_procedencia"]:$this->y118_procedencia);
+            $this->y118_procedencia = ($this->y118_procedencia === 0 || $this->y118_procedencia === 0.0 || $this->y118_procedencia == ""?@$GLOBALS["HTTP_POST_VARS"]["y118_procedencia"]:$this->y118_procedencia);
         } else {
-            $this->y118_sequencial = ($this->y118_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y118_sequencial"]:$this->y118_sequencial);
+            $this->y118_sequencial = ($this->y118_sequencial === 0 || $this->y118_sequencial === 0.0 || $this->y118_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["y118_sequencial"]:$this->y118_sequencial);
         }
     }
    // funcao para Inclusão

@@ -67,10 +67,10 @@ class cl_tarefalido {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at59_sequencial = ($this->at59_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at59_sequencial"]:$this->at59_sequencial);
-       $this->at59_tarefalanc = ($this->at59_tarefalanc == ""?@$GLOBALS["HTTP_POST_VARS"]["at59_tarefalanc"]:$this->at59_tarefalanc);
+       $this->at59_sequencial = ($this->at59_sequencial === 0 || $this->at59_sequencial === 0.0 || $this->at59_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at59_sequencial"]:$this->at59_sequencial);
+       $this->at59_tarefalanc = ($this->at59_tarefalanc === 0 || $this->at59_tarefalanc === 0.0 || $this->at59_tarefalanc == ""?@$GLOBALS["HTTP_POST_VARS"]["at59_tarefalanc"]:$this->at59_tarefalanc);
      }else{
-       $this->at59_sequencial = ($this->at59_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at59_sequencial"]:$this->at59_sequencial);
+       $this->at59_sequencial = ($this->at59_sequencial === 0 || $this->at59_sequencial === 0.0 || $this->at59_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at59_sequencial"]:$this->at59_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_tarefalido {
          $this->at59_sequencial = $at59_sequencial;
        }
      }
-     if(($this->at59_sequencial == null) || ($this->at59_sequencial == "") ){
+     if(($this->at59_sequencial == null) || ($this->at59_sequencial === 0 || $this->at59_sequencial === 0.0 || $this->at59_sequencial == "") ){
        $this->erro_sql = " Campo at59_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

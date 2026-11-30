@@ -81,12 +81,10 @@ class cl_rhdirfgeracao
 
     public function atualizacampos($exclusao=false)
     {
-        $this->rh95_sequencial = ($this->rh95_sequencial ==
-        "" ? @$GLOBALS["HTTP_POST_VARS"]["rh95_sequencial"] : $this->rh95_sequencial);
+        $this->rh95_sequencial = ($this->rh95_sequencial === 0 || $this->rh95_sequencial === 0.0 || $this->rh95_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["rh95_sequencial"] : $this->rh95_sequencial);
         if (!$exclusao) {
-            $this->rh95_id_usuario = ($this->rh95_id_usuario ==
-            "" ? @$GLOBALS["HTTP_POST_VARS"]["rh95_id_usuario"] : $this->rh95_id_usuario);
-            $this->rh95_ano = ($this->rh95_ano == "" ? @$GLOBALS["HTTP_POST_VARS"]["rh95_ano"] : $this->rh95_ano);
+            $this->rh95_id_usuario = ($this->rh95_id_usuario === 0 || $this->rh95_id_usuario === 0.0 || $this->rh95_id_usuario == "" ? @$GLOBALS["HTTP_POST_VARS"]["rh95_id_usuario"] : $this->rh95_id_usuario);
+            $this->rh95_ano = ($this->rh95_ano === 0 || $this->rh95_ano === 0.0 || $this->rh95_ano == "" ? @$GLOBALS["HTTP_POST_VARS"]["rh95_ano"] : $this->rh95_ano);
             if ($this->rh95_datageracao == "") {
                 $this->rh95_datageracao_dia = ($this->rh95_datageracao_dia ==
                 "" ? @$GLOBALS["HTTP_POST_VARS"]["rh95_datageracao_dia"] : $this->rh95_datageracao_dia);
@@ -101,8 +99,7 @@ class cl_rhdirfgeracao
             }
             $this->rh95_fontepagadora = ($this->rh95_fontepagadora ==
             "" ? @$GLOBALS["HTTP_POST_VARS"]["rh95_fontepagadora"] : $this->rh95_fontepagadora);
-            $this->rh95_instit = ($this->rh95_instit ==
-            "" ? @$GLOBALS["HTTP_POST_VARS"]["rh95_instit"] : $this->rh95_instit);
+            $this->rh95_instit = ($this->rh95_instit === 0 || $this->rh95_instit === 0.0 || $this->rh95_instit == "" ? @$GLOBALS["HTTP_POST_VARS"]["rh95_instit"] : $this->rh95_instit);
         }
     }
 
@@ -197,7 +194,7 @@ class cl_rhdirfgeracao
                 $this->rh95_sequencial = $rh95_sequencial;
             }
         }
-        if (($this->rh95_sequencial == null) || ($this->rh95_sequencial == "")) {
+        if (($this->rh95_sequencial == null) || ($this->rh95_sequencial === 0 || $this->rh95_sequencial === 0.0 || $this->rh95_sequencial == "")) {
             $this->erro_sql = " Campo rh95_sequencial não declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
@@ -779,7 +776,7 @@ class cl_rhdirfgeracao
         DBCompetencia $competencia,
         $where = null,
         $orderBy = null,
-        $instituicao
+        $instituicao = null
     ) {
 
         $instituicao = !empty($instituicao) ? $instituicao : db_getsession("DB_instit");
@@ -1022,8 +1019,8 @@ class cl_rhdirfgeracao
         DBCompetencia $competencia,
         $where = null,
         $orderBy = null,
-        $matricula,
-        $rubricas
+        $matricula = null,
+        $rubricas = null
     ) {
 
         $iInstit = db_getsession("DB_instit");

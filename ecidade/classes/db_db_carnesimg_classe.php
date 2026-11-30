@@ -71,9 +71,9 @@ class cl_db_carnesimg {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->codmodelo = ($this->codmodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["codmodelo"]:$this->codmodelo);
+       $this->codmodelo = ($this->codmodelo === 0 || $this->codmodelo === 0.0 || $this->codmodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["codmodelo"]:$this->codmodelo);
        $this->nomemodelo = ($this->nomemodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["nomemodelo"]:$this->nomemodelo);
-       $this->imgmodelo = ($this->imgmodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["imgmodelo"]:$this->imgmodelo);
+       $this->imgmodelo = ($this->imgmodelo === 0 || $this->imgmodelo === 0.0 || $this->imgmodelo == ""?@$GLOBALS["HTTP_POST_VARS"]["imgmodelo"]:$this->imgmodelo);
        $this->orientacao = ($this->orientacao == ""?@$GLOBALS["HTTP_POST_VARS"]["orientacao"]:$this->orientacao);
      }else{
      }

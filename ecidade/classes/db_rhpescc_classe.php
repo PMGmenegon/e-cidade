@@ -67,10 +67,10 @@ class cl_rhpescc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh17_regist = ($this->rh17_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh17_regist"]:$this->rh17_regist);
+       $this->rh17_regist = ($this->rh17_regist === 0 || $this->rh17_regist === 0.0 || $this->rh17_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh17_regist"]:$this->rh17_regist);
        $this->rh17_cc = ($this->rh17_cc == ""?@$GLOBALS["HTTP_POST_VARS"]["rh17_cc"]:$this->rh17_cc);
      }else{
-       $this->rh17_regist = ($this->rh17_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh17_regist"]:$this->rh17_regist);
+       $this->rh17_regist = ($this->rh17_regist === 0 || $this->rh17_regist === 0.0 || $this->rh17_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["rh17_regist"]:$this->rh17_regist);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_rhpescc {
        return false;
      }
        $this->rh17_regist = $rh17_regist;
-     if(($this->rh17_regist == null) || ($this->rh17_regist == "") ){
+     if(($this->rh17_regist == null) || ($this->rh17_regist === 0 || $this->rh17_regist === 0.0 || $this->rh17_regist == "") ){
        $this->erro_sql = " Campo rh17_regist nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

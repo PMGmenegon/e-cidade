@@ -67,7 +67,7 @@ class cl_tipveic {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->u02_codtip = ($this->u02_codtip == ""?@$GLOBALS["HTTP_POST_VARS"]["u02_codtip"]:$this->u02_codtip);
+       $this->u02_codtip = ($this->u02_codtip === 0 || $this->u02_codtip === 0.0 || $this->u02_codtip == ""?@$GLOBALS["HTTP_POST_VARS"]["u02_codtip"]:$this->u02_codtip);
        $this->u02_descr = ($this->u02_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["u02_descr"]:$this->u02_descr);
      }else{
      }

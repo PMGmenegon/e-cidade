@@ -134,45 +134,45 @@ class cl_plano {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->c01_anousu = ($this->c01_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_anousu"]:$this->c01_anousu);
+       $this->c01_anousu = ($this->c01_anousu === 0 || $this->c01_anousu === 0.0 || $this->c01_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_anousu"]:$this->c01_anousu);
        $this->c01_estrut = ($this->c01_estrut == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_estrut"]:$this->c01_estrut);
-       $this->c01_reduz = ($this->c01_reduz == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_reduz"]:$this->c01_reduz);
+       $this->c01_reduz = ($this->c01_reduz === 0 || $this->c01_reduz === 0.0 || $this->c01_reduz == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_reduz"]:$this->c01_reduz);
        $this->c01_descr = ($this->c01_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_descr"]:$this->c01_descr);
-       $this->c01_dbabre = ($this->c01_dbabre == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_dbabre"]:$this->c01_dbabre);
-       $this->c01_crabre = ($this->c01_crabre == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_crabre"]:$this->c01_crabre);
-       $this->c01_db01 = ($this->c01_db01 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db01"]:$this->c01_db01);
-       $this->c01_cr01 = ($this->c01_cr01 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr01"]:$this->c01_cr01);
-       $this->c01_db02 = ($this->c01_db02 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db02"]:$this->c01_db02);
-       $this->c01_cr02 = ($this->c01_cr02 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr02"]:$this->c01_cr02);
-       $this->c01_db03 = ($this->c01_db03 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db03"]:$this->c01_db03);
-       $this->c01_cr03 = ($this->c01_cr03 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr03"]:$this->c01_cr03);
-       $this->c01_db04 = ($this->c01_db04 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db04"]:$this->c01_db04);
-       $this->c01_cr04 = ($this->c01_cr04 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr04"]:$this->c01_cr04);
-       $this->c01_db05 = ($this->c01_db05 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db05"]:$this->c01_db05);
-       $this->c01_cr05 = ($this->c01_cr05 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr05"]:$this->c01_cr05);
-       $this->c01_db06 = ($this->c01_db06 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db06"]:$this->c01_db06);
-       $this->c01_cr06 = ($this->c01_cr06 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr06"]:$this->c01_cr06);
-       $this->c01_db07 = ($this->c01_db07 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db07"]:$this->c01_db07);
-       $this->c01_cr07 = ($this->c01_cr07 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr07"]:$this->c01_cr07);
-       $this->c01_db08 = ($this->c01_db08 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db08"]:$this->c01_db08);
-       $this->c01_cr08 = ($this->c01_cr08 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr08"]:$this->c01_cr08);
-       $this->c01_db09 = ($this->c01_db09 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db09"]:$this->c01_db09);
-       $this->c01_cr09 = ($this->c01_cr09 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr09"]:$this->c01_cr09);
-       $this->c01_db10 = ($this->c01_db10 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db10"]:$this->c01_db10);
-       $this->c01_cr10 = ($this->c01_cr10 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr10"]:$this->c01_cr10);
-       $this->c01_db11 = ($this->c01_db11 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db11"]:$this->c01_db11);
-       $this->c01_cr11 = ($this->c01_cr11 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr11"]:$this->c01_cr11);
-       $this->c01_db12 = ($this->c01_db12 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db12"]:$this->c01_db12);
-       $this->c01_cr12 = ($this->c01_cr12 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr12"]:$this->c01_cr12);
+       $this->c01_dbabre = ($this->c01_dbabre === 0 || $this->c01_dbabre === 0.0 || $this->c01_dbabre == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_dbabre"]:$this->c01_dbabre);
+       $this->c01_crabre = ($this->c01_crabre === 0 || $this->c01_crabre === 0.0 || $this->c01_crabre == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_crabre"]:$this->c01_crabre);
+       $this->c01_db01 = ($this->c01_db01 === 0 || $this->c01_db01 === 0.0 || $this->c01_db01 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db01"]:$this->c01_db01);
+       $this->c01_cr01 = ($this->c01_cr01 === 0 || $this->c01_cr01 === 0.0 || $this->c01_cr01 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr01"]:$this->c01_cr01);
+       $this->c01_db02 = ($this->c01_db02 === 0 || $this->c01_db02 === 0.0 || $this->c01_db02 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db02"]:$this->c01_db02);
+       $this->c01_cr02 = ($this->c01_cr02 === 0 || $this->c01_cr02 === 0.0 || $this->c01_cr02 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr02"]:$this->c01_cr02);
+       $this->c01_db03 = ($this->c01_db03 === 0 || $this->c01_db03 === 0.0 || $this->c01_db03 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db03"]:$this->c01_db03);
+       $this->c01_cr03 = ($this->c01_cr03 === 0 || $this->c01_cr03 === 0.0 || $this->c01_cr03 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr03"]:$this->c01_cr03);
+       $this->c01_db04 = ($this->c01_db04 === 0 || $this->c01_db04 === 0.0 || $this->c01_db04 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db04"]:$this->c01_db04);
+       $this->c01_cr04 = ($this->c01_cr04 === 0 || $this->c01_cr04 === 0.0 || $this->c01_cr04 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr04"]:$this->c01_cr04);
+       $this->c01_db05 = ($this->c01_db05 === 0 || $this->c01_db05 === 0.0 || $this->c01_db05 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db05"]:$this->c01_db05);
+       $this->c01_cr05 = ($this->c01_cr05 === 0 || $this->c01_cr05 === 0.0 || $this->c01_cr05 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr05"]:$this->c01_cr05);
+       $this->c01_db06 = ($this->c01_db06 === 0 || $this->c01_db06 === 0.0 || $this->c01_db06 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db06"]:$this->c01_db06);
+       $this->c01_cr06 = ($this->c01_cr06 === 0 || $this->c01_cr06 === 0.0 || $this->c01_cr06 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr06"]:$this->c01_cr06);
+       $this->c01_db07 = ($this->c01_db07 === 0 || $this->c01_db07 === 0.0 || $this->c01_db07 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db07"]:$this->c01_db07);
+       $this->c01_cr07 = ($this->c01_cr07 === 0 || $this->c01_cr07 === 0.0 || $this->c01_cr07 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr07"]:$this->c01_cr07);
+       $this->c01_db08 = ($this->c01_db08 === 0 || $this->c01_db08 === 0.0 || $this->c01_db08 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db08"]:$this->c01_db08);
+       $this->c01_cr08 = ($this->c01_cr08 === 0 || $this->c01_cr08 === 0.0 || $this->c01_cr08 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr08"]:$this->c01_cr08);
+       $this->c01_db09 = ($this->c01_db09 === 0 || $this->c01_db09 === 0.0 || $this->c01_db09 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db09"]:$this->c01_db09);
+       $this->c01_cr09 = ($this->c01_cr09 === 0 || $this->c01_cr09 === 0.0 || $this->c01_cr09 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr09"]:$this->c01_cr09);
+       $this->c01_db10 = ($this->c01_db10 === 0 || $this->c01_db10 === 0.0 || $this->c01_db10 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db10"]:$this->c01_db10);
+       $this->c01_cr10 = ($this->c01_cr10 === 0 || $this->c01_cr10 === 0.0 || $this->c01_cr10 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr10"]:$this->c01_cr10);
+       $this->c01_db11 = ($this->c01_db11 === 0 || $this->c01_db11 === 0.0 || $this->c01_db11 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db11"]:$this->c01_db11);
+       $this->c01_cr11 = ($this->c01_cr11 === 0 || $this->c01_cr11 === 0.0 || $this->c01_cr11 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr11"]:$this->c01_cr11);
+       $this->c01_db12 = ($this->c01_db12 === 0 || $this->c01_db12 === 0.0 || $this->c01_db12 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_db12"]:$this->c01_db12);
+       $this->c01_cr12 = ($this->c01_cr12 === 0 || $this->c01_cr12 === 0.0 || $this->c01_cr12 == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_cr12"]:$this->c01_cr12);
        $this->c01_codtce = ($this->c01_codtce == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_codtce"]:$this->c01_codtce);
        $this->c01_recurs = ($this->c01_recurs == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_recurs"]:$this->c01_recurs);
        $this->c01_codbco = ($this->c01_codbco == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_codbco"]:$this->c01_codbco);
        $this->c01_codage = ($this->c01_codage == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_codage"]:$this->c01_codage);
        $this->c01_codcta = ($this->c01_codcta == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_codcta"]:$this->c01_codcta);
        $this->c01_tpcont = ($this->c01_tpcont == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_tpcont"]:$this->c01_tpcont);
-       $this->c01_clarec = ($this->c01_clarec == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_clarec"]:$this->c01_clarec);
+       $this->c01_clarec = ($this->c01_clarec === 0 || $this->c01_clarec === 0.0 || $this->c01_clarec == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_clarec"]:$this->c01_clarec);
      }else{
-       $this->c01_anousu = ($this->c01_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_anousu"]:$this->c01_anousu);
+       $this->c01_anousu = ($this->c01_anousu === 0 || $this->c01_anousu === 0.0 || $this->c01_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_anousu"]:$this->c01_anousu);
        $this->c01_estrut = ($this->c01_estrut == ""?@$GLOBALS["HTTP_POST_VARS"]["c01_estrut"]:$this->c01_estrut);
      }
    }
@@ -496,7 +496,7 @@ class cl_plano {
      }
        $this->c01_anousu = $c01_anousu;
        $this->c01_estrut = $c01_estrut;
-     if(($this->c01_anousu == null) || ($this->c01_anousu == "") ){
+     if(($this->c01_anousu == null) || ($this->c01_anousu === 0 || $this->c01_anousu === 0.0 || $this->c01_anousu == "") ){
        $this->erro_sql = " Campo c01_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

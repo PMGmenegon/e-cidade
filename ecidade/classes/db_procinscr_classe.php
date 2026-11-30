@@ -67,8 +67,8 @@ class cl_procinscr {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->p60_codproc = ($this->p60_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["p60_codproc"]:$this->p60_codproc);
-       $this->p60_inscr = ($this->p60_inscr == ""?@$GLOBALS["HTTP_POST_VARS"]["p60_inscr"]:$this->p60_inscr);
+       $this->p60_codproc = ($this->p60_codproc === 0 || $this->p60_codproc === 0.0 || $this->p60_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["p60_codproc"]:$this->p60_codproc);
+       $this->p60_inscr = ($this->p60_inscr === 0 || $this->p60_inscr === 0.0 || $this->p60_inscr == ""?@$GLOBALS["HTTP_POST_VARS"]["p60_inscr"]:$this->p60_inscr);
      }else{
      }
    }

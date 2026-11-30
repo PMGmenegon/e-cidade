@@ -69,11 +69,11 @@ class cl_clientesmodulosprocusu {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at76_sequen = ($this->at76_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["at76_sequen"]:$this->at76_sequen);
-       $this->at76_seqproc = ($this->at76_seqproc == ""?@$GLOBALS["HTTP_POST_VARS"]["at76_seqproc"]:$this->at76_seqproc);
-       $this->at76_usuario = ($this->at76_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at76_usuario"]:$this->at76_usuario);
+       $this->at76_sequen = ($this->at76_sequen === 0 || $this->at76_sequen === 0.0 || $this->at76_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["at76_sequen"]:$this->at76_sequen);
+       $this->at76_seqproc = ($this->at76_seqproc === 0 || $this->at76_seqproc === 0.0 || $this->at76_seqproc == ""?@$GLOBALS["HTTP_POST_VARS"]["at76_seqproc"]:$this->at76_seqproc);
+       $this->at76_usuario = ($this->at76_usuario === 0 || $this->at76_usuario === 0.0 || $this->at76_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at76_usuario"]:$this->at76_usuario);
      }else{
-       $this->at76_sequen = ($this->at76_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["at76_sequen"]:$this->at76_sequen);
+       $this->at76_sequen = ($this->at76_sequen === 0 || $this->at76_sequen === 0.0 || $this->at76_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["at76_sequen"]:$this->at76_sequen);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_clientesmodulosprocusu {
          $this->at76_sequen = $at76_sequen;
        }
      }
-     if(($this->at76_sequen == null) || ($this->at76_sequen == "") ){
+     if(($this->at76_sequen == null) || ($this->at76_sequen === 0 || $this->at76_sequen === 0.0 || $this->at76_sequen == "") ){
        $this->erro_sql = " Campo at76_sequen nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

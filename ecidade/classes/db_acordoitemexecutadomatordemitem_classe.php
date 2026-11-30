@@ -69,11 +69,11 @@ class cl_acordoitemexecutadomatordemitem {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->ac30_sequencial = ($this->ac30_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac30_sequencial"]:$this->ac30_sequencial);
-       $this->ac30_acordoitemexecutado = ($this->ac30_acordoitemexecutado == ""?@$GLOBALS["HTTP_POST_VARS"]["ac30_acordoitemexecutado"]:$this->ac30_acordoitemexecutado);
-       $this->ac30_matordemitem = ($this->ac30_matordemitem == ""?@$GLOBALS["HTTP_POST_VARS"]["ac30_matordemitem"]:$this->ac30_matordemitem);
+       $this->ac30_sequencial = ($this->ac30_sequencial === 0 || $this->ac30_sequencial === 0.0 || $this->ac30_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac30_sequencial"]:$this->ac30_sequencial);
+       $this->ac30_acordoitemexecutado = ($this->ac30_acordoitemexecutado === 0 || $this->ac30_acordoitemexecutado === 0.0 || $this->ac30_acordoitemexecutado == ""?@$GLOBALS["HTTP_POST_VARS"]["ac30_acordoitemexecutado"]:$this->ac30_acordoitemexecutado);
+       $this->ac30_matordemitem = ($this->ac30_matordemitem === 0 || $this->ac30_matordemitem === 0.0 || $this->ac30_matordemitem == ""?@$GLOBALS["HTTP_POST_VARS"]["ac30_matordemitem"]:$this->ac30_matordemitem);
      }else{
-       $this->ac30_acordoitemexecutado = ($this->ac30_acordoitemexecutado == ""?@$GLOBALS["HTTP_POST_VARS"]["ac30_acordoitemexecutado"]:$this->ac30_acordoitemexecutado);
+       $this->ac30_acordoitemexecutado = ($this->ac30_acordoitemexecutado === 0 || $this->ac30_acordoitemexecutado === 0.0 || $this->ac30_acordoitemexecutado == ""?@$GLOBALS["HTTP_POST_VARS"]["ac30_acordoitemexecutado"]:$this->ac30_acordoitemexecutado);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_acordoitemexecutadomatordemitem {
          $this->ac30_sequencial = $ac30_sequencial;
        }
      }
-     if(($this->ac30_acordoitemexecutado == null) || ($this->ac30_acordoitemexecutado == "") ){
+     if(($this->ac30_acordoitemexecutado == null) || ($this->ac30_acordoitemexecutado === 0 || $this->ac30_acordoitemexecutado === 0.0 || $this->ac30_acordoitemexecutado == "") ){
        $this->erro_sql = " Campo ac30_acordoitemexecutado nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

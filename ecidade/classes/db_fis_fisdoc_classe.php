@@ -66,7 +66,7 @@ class cl_fis_fisdoc{
    // funcao para Inclusão
   public function incluir (){
 
-    if($this->fd01_doc == ''){
+    if($this->fd01_doc === 0 || $this->fd01_doc === 0.0 || $this->fd01_doc == ''){
       $this->erro_sql    = " Campo Documento Template não Informado.";
       $this->erro_campo  = "fd01_doc";
       $this->erro_banco  = "";
@@ -114,7 +114,7 @@ class cl_fis_fisdoc{
    // funcao para alteracao
   public function alterar () {
 
-    if($this->fd01_doc == ''){
+    if($this->fd01_doc === 0 || $this->fd01_doc === 0.0 || $this->fd01_doc == ''){
       $this->erro_sql    = " Campo Documento Template não Informado.";
       $this->erro_campo  = "fd01_doc";
       $this->erro_banco  = "";

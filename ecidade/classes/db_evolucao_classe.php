@@ -71,12 +71,12 @@ class cl_evolucao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->anousu = ($this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
+       $this->anousu = ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
        $this->cgcter = ($this->cgcter == ""?@$GLOBALS["HTTP_POST_VARS"]["cgcter"]:$this->cgcter);
-       $this->indice = ($this->indice == ""?@$GLOBALS["HTTP_POST_VARS"]["indice"]:$this->indice);
-       $this->ranking = ($this->ranking == ""?@$GLOBALS["HTTP_POST_VARS"]["ranking"]:$this->ranking);
+       $this->indice = ($this->indice === 0 || $this->indice === 0.0 || $this->indice == ""?@$GLOBALS["HTTP_POST_VARS"]["indice"]:$this->indice);
+       $this->ranking = ($this->ranking === 0 || $this->ranking === 0.0 || $this->ranking == ""?@$GLOBALS["HTTP_POST_VARS"]["ranking"]:$this->ranking);
      }else{
-       $this->anousu = ($this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
+       $this->anousu = ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
        $this->cgcter = ($this->cgcter == ""?@$GLOBALS["HTTP_POST_VARS"]["cgcter"]:$this->cgcter);
      }
    }
@@ -103,7 +103,7 @@ class cl_evolucao {
      }
        $this->anousu = $anousu; 
        $this->cgcter = $cgcter; 
-     if(($this->anousu == null) || ($this->anousu == "") ){ 
+     if(($this->anousu == null) || ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == "") ){ 
        $this->erro_sql = " Campo anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

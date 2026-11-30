@@ -76,8 +76,8 @@ class cl_condutores {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr11_id = ($this->tr11_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_id"]:$this->tr11_id);
-       $this->tr11_idveiculo = ($this->tr11_idveiculo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_idveiculo"]:$this->tr11_idveiculo);
+       $this->tr11_id = ($this->tr11_id === 0 || $this->tr11_id === 0.0 || $this->tr11_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_id"]:$this->tr11_id);
+       $this->tr11_idveiculo = ($this->tr11_idveiculo === 0 || $this->tr11_idveiculo === 0.0 || $this->tr11_idveiculo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_idveiculo"]:$this->tr11_idveiculo);
        if($this->tr11_dtnasc == ""){
          $this->tr11_dtnasc_dia = ($this->tr11_dtnasc_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_dtnasc_dia"]:$this->tr11_dtnasc_dia);
          $this->tr11_dtnasc_mes = ($this->tr11_dtnasc_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_dtnasc_mes"]:$this->tr11_dtnasc_mes);
@@ -86,10 +86,10 @@ class cl_condutores {
             $this->tr11_dtnasc = $this->tr11_dtnasc_ano."-".$this->tr11_dtnasc_mes."-".$this->tr11_dtnasc_dia;
          }
        }
-       $this->tr11_idhabilitacao = ($this->tr11_idhabilitacao == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_idhabilitacao"]:$this->tr11_idhabilitacao);
+       $this->tr11_idhabilitacao = ($this->tr11_idhabilitacao === 0 || $this->tr11_idhabilitacao === 0.0 || $this->tr11_idhabilitacao == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_idhabilitacao"]:$this->tr11_idhabilitacao);
        $this->tr11_sexo = ($this->tr11_sexo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_sexo"]:$this->tr11_sexo);
      }else{
-       $this->tr11_id = ($this->tr11_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_id"]:$this->tr11_id);
+       $this->tr11_id = ($this->tr11_id === 0 || $this->tr11_id === 0.0 || $this->tr11_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr11_id"]:$this->tr11_id);
      }
    }
    // funcao para inclusao
@@ -155,7 +155,7 @@ class cl_condutores {
          $this->tr11_id = $tr11_id;
        }
      }
-     if(($this->tr11_id == null) || ($this->tr11_id == "") ){
+     if(($this->tr11_id == null) || ($this->tr11_id === 0 || $this->tr11_id === 0.0 || $this->tr11_id == "") ){
        $this->erro_sql = " Campo tr11_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

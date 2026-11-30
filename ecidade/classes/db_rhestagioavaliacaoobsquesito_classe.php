@@ -69,11 +69,11 @@ class cl_rhestagioavaliacaoobsquesito {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->h63_sequencial = ($this->h63_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h63_sequencial"]:$this->h63_sequencial);
-       $this->h63_rhestagioquesito = ($this->h63_rhestagioquesito == ""?@$GLOBALS["HTTP_POST_VARS"]["h63_rhestagioquesito"]:$this->h63_rhestagioquesito);
-       $this->h63_rhestagioavaliacaoobs = ($this->h63_rhestagioavaliacaoobs == ""?@$GLOBALS["HTTP_POST_VARS"]["h63_rhestagioavaliacaoobs"]:$this->h63_rhestagioavaliacaoobs);
+       $this->h63_sequencial = ($this->h63_sequencial === 0 || $this->h63_sequencial === 0.0 || $this->h63_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h63_sequencial"]:$this->h63_sequencial);
+       $this->h63_rhestagioquesito = ($this->h63_rhestagioquesito === 0 || $this->h63_rhestagioquesito === 0.0 || $this->h63_rhestagioquesito == ""?@$GLOBALS["HTTP_POST_VARS"]["h63_rhestagioquesito"]:$this->h63_rhestagioquesito);
+       $this->h63_rhestagioavaliacaoobs = ($this->h63_rhestagioavaliacaoobs === 0 || $this->h63_rhestagioavaliacaoobs === 0.0 || $this->h63_rhestagioavaliacaoobs == ""?@$GLOBALS["HTTP_POST_VARS"]["h63_rhestagioavaliacaoobs"]:$this->h63_rhestagioavaliacaoobs);
      }else{
-       $this->h63_sequencial = ($this->h63_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h63_sequencial"]:$this->h63_sequencial);
+       $this->h63_sequencial = ($this->h63_sequencial === 0 || $this->h63_sequencial === 0.0 || $this->h63_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["h63_sequencial"]:$this->h63_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_rhestagioavaliacaoobsquesito {
          $this->h63_sequencial = $h63_sequencial;
        }
      }
-     if(($this->h63_sequencial == null) || ($this->h63_sequencial == "") ){
+     if(($this->h63_sequencial == null) || ($this->h63_sequencial === 0 || $this->h63_sequencial === 0.0 || $this->h63_sequencial == "") ){
        $this->erro_sql = " Campo h63_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

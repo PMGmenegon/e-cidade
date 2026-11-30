@@ -67,8 +67,8 @@ class cl_processomatric {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->p81_codigo = ($this->p81_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["p81_codigo"]:$this->p81_codigo);
-       $this->p81_matric = ($this->p81_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["p81_matric"]:$this->p81_matric);
+       $this->p81_codigo = ($this->p81_codigo === 0 || $this->p81_codigo === 0.0 || $this->p81_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["p81_codigo"]:$this->p81_codigo);
+       $this->p81_matric = ($this->p81_matric === 0 || $this->p81_matric === 0.0 || $this->p81_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["p81_matric"]:$this->p81_matric);
      }else{
      }
    }

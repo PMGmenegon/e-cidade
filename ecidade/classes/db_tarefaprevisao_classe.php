@@ -78,9 +78,9 @@ class cl_tarefaprevisao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at81_sequencial = ($this->at81_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_sequencial"]:$this->at81_sequencial);
-       $this->at81_tarefa = ($this->at81_tarefa == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_tarefa"]:$this->at81_tarefa);
-       $this->at81_usuario = ($this->at81_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_usuario"]:$this->at81_usuario);
+       $this->at81_sequencial = ($this->at81_sequencial === 0 || $this->at81_sequencial === 0.0 || $this->at81_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_sequencial"]:$this->at81_sequencial);
+       $this->at81_tarefa = ($this->at81_tarefa === 0 || $this->at81_tarefa === 0.0 || $this->at81_tarefa == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_tarefa"]:$this->at81_tarefa);
+       $this->at81_usuario = ($this->at81_usuario === 0 || $this->at81_usuario === 0.0 || $this->at81_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_usuario"]:$this->at81_usuario);
        if($this->at81_dtlanc == ""){
          $this->at81_dtlanc_dia = ($this->at81_dtlanc_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_dtlanc_dia"]:$this->at81_dtlanc_dia);
          $this->at81_dtlanc_mes = ($this->at81_dtlanc_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_dtlanc_mes"]:$this->at81_dtlanc_mes);
@@ -90,9 +90,9 @@ class cl_tarefaprevisao {
          }
        }
        $this->at81_hora = ($this->at81_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_hora"]:$this->at81_hora);
-       $this->at81_ordem = ($this->at81_ordem == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_ordem"]:$this->at81_ordem);
+       $this->at81_ordem = ($this->at81_ordem === 0 || $this->at81_ordem === 0.0 || $this->at81_ordem == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_ordem"]:$this->at81_ordem);
      }else{
-       $this->at81_sequencial = ($this->at81_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_sequencial"]:$this->at81_sequencial);
+       $this->at81_sequencial = ($this->at81_sequencial === 0 || $this->at81_sequencial === 0.0 || $this->at81_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at81_sequencial"]:$this->at81_sequencial);
      }
    }
    // funcao para inclusao
@@ -167,7 +167,7 @@ class cl_tarefaprevisao {
          $this->at81_sequencial = $at81_sequencial;
        }
      }
-     if(($this->at81_sequencial == null) || ($this->at81_sequencial == "") ){
+     if(($this->at81_sequencial == null) || ($this->at81_sequencial === 0 || $this->at81_sequencial === 0.0 || $this->at81_sequencial == "") ){
        $this->erro_sql = " Campo at81_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

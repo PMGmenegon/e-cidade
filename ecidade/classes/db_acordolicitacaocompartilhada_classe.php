@@ -53,15 +53,15 @@ class cl_acordolicitacaocompartilhada
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->ac63_numcgm = ($this->ac63_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_numcgm"]:$this->ac63_numcgm);
-       $this->ac63_licitacaocompartilhada = ($this->ac63_licitacaocompartilhada == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_licitacaocompartilhada"]:$this->ac63_licitacaocompartilhada);
-       $this->ac63_acordo = ($this->ac63_acordo == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_acordo"]:$this->ac63_acordo);
-       $this->ac63_sequencial = ($this->ac63_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_sequencial"]:$this->ac63_sequencial);
-       $this->ac63_numero = ($this->ac63_numero == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_numero"]:$this->ac63_numero);
-       $this->ac63_ano = ($this->ac63_ano == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_ano"]:$this->ac63_ano);
-       $this->ac63_modalidade = ($this->ac63_modalidade == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_modalidade"]:$this->ac63_modalidade);
+       $this->ac63_numcgm = ($this->ac63_numcgm === 0 || $this->ac63_numcgm === 0.0 || $this->ac63_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_numcgm"]:$this->ac63_numcgm);
+       $this->ac63_licitacaocompartilhada = ($this->ac63_licitacaocompartilhada === 0 || $this->ac63_licitacaocompartilhada === 0.0 || $this->ac63_licitacaocompartilhada == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_licitacaocompartilhada"]:$this->ac63_licitacaocompartilhada);
+       $this->ac63_acordo = ($this->ac63_acordo === 0 || $this->ac63_acordo === 0.0 || $this->ac63_acordo == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_acordo"]:$this->ac63_acordo);
+       $this->ac63_sequencial = ($this->ac63_sequencial === 0 || $this->ac63_sequencial === 0.0 || $this->ac63_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_sequencial"]:$this->ac63_sequencial);
+       $this->ac63_numero = ($this->ac63_numero === 0 || $this->ac63_numero === 0.0 || $this->ac63_numero == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_numero"]:$this->ac63_numero);
+       $this->ac63_ano = ($this->ac63_ano === 0 || $this->ac63_ano === 0.0 || $this->ac63_ano == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_ano"]:$this->ac63_ano);
+       $this->ac63_modalidade = ($this->ac63_modalidade === 0 || $this->ac63_modalidade === 0.0 || $this->ac63_modalidade == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_modalidade"]:$this->ac63_modalidade);
      }else{
-       $this->ac63_sequencial = ($this->ac63_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_sequencial"]:$this->ac63_sequencial);
+       $this->ac63_sequencial = ($this->ac63_sequencial === 0 || $this->ac63_sequencial === 0.0 || $this->ac63_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac63_sequencial"]:$this->ac63_sequencial);
      }
    }
 
@@ -146,7 +146,7 @@ class cl_acordolicitacaocompartilhada
          $this->ac63_sequencial = $ac63_sequencial;
        }
      }
-     if(($this->ac63_sequencial == null) || ($this->ac63_sequencial == "") ){
+     if(($this->ac63_sequencial == null) || ($this->ac63_sequencial === 0 || $this->ac63_sequencial === 0.0 || $this->ac63_sequencial == "") ){
        $this->erro_sql = " Campo ac63_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

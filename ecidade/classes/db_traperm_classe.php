@@ -84,7 +84,7 @@ class cl_traperm {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr20_id = ($this->tr20_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_id"]:$this->tr20_id);
+       $this->tr20_id = ($this->tr20_id === 0 || $this->tr20_id === 0.0 || $this->tr20_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_id"]:$this->tr20_id);
        if($this->tr20_dtalvara == ""){
          $this->tr20_dtalvara_dia = ($this->tr20_dtalvara_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_dtalvara_dia"]:$this->tr20_dtalvara_dia);
          $this->tr20_dtalvara_mes = ($this->tr20_dtalvara_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_dtalvara_mes"]:$this->tr20_dtalvara_mes);
@@ -93,15 +93,15 @@ class cl_traperm {
             $this->tr20_dtalvara = $this->tr20_dtalvara_ano."-".$this->tr20_dtalvara_mes."-".$this->tr20_dtalvara_dia;
          }
        }
-       $this->tr20_numcgm = ($this->tr20_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_numcgm"]:$this->tr20_numcgm);
-       $this->tr20_ruaid = ($this->tr20_ruaid == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_ruaid"]:$this->tr20_ruaid);
+       $this->tr20_numcgm = ($this->tr20_numcgm === 0 || $this->tr20_numcgm === 0.0 || $this->tr20_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_numcgm"]:$this->tr20_numcgm);
+       $this->tr20_ruaid = ($this->tr20_ruaid === 0 || $this->tr20_ruaid === 0.0 || $this->tr20_ruaid == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_ruaid"]:$this->tr20_ruaid);
        $this->tr20_nro = ($this->tr20_nro == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_nro"]:$this->tr20_nro);
-       $this->tr20_bairroid = ($this->tr20_bairroid == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_bairroid"]:$this->tr20_bairroid);
+       $this->tr20_bairroid = ($this->tr20_bairroid === 0 || $this->tr20_bairroid === 0.0 || $this->tr20_bairroid == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_bairroid"]:$this->tr20_bairroid);
        $this->tr20_complem = ($this->tr20_complem == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_complem"]:$this->tr20_complem);
        $this->tr20_fone = ($this->tr20_fone == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_fone"]:$this->tr20_fone);
        $this->tr20_prefixo = ($this->tr20_prefixo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_prefixo"]:$this->tr20_prefixo);
      }else{
-       $this->tr20_id = ($this->tr20_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_id"]:$this->tr20_id);
+       $this->tr20_id = ($this->tr20_id === 0 || $this->tr20_id === 0.0 || $this->tr20_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr20_id"]:$this->tr20_id);
      }
    }
    // funcao para inclusao
@@ -153,7 +153,7 @@ class cl_traperm {
        return false;
      }
        $this->tr20_id = $tr20_id; 
-     if(($this->tr20_id == null) || ($this->tr20_id == "") ){ 
+     if(($this->tr20_id == null) || ($this->tr20_id === 0 || $this->tr20_id === 0.0 || $this->tr20_id == "") ){ 
        $this->erro_sql = " Campo tr20_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

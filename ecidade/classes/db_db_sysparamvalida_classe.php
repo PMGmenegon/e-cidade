@@ -73,13 +73,13 @@ class cl_db_sysparamvalida {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db25_codigo = ($this->db25_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db25_codigo"]:$this->db25_codigo);
-       $this->db25_param = ($this->db25_param == ""?@$GLOBALS["HTTP_POST_VARS"]["db25_param"]:$this->db25_param);
-       $this->db25_ordem = ($this->db25_ordem == ""?@$GLOBALS["HTTP_POST_VARS"]["db25_ordem"]:$this->db25_ordem);
+       $this->db25_codigo = ($this->db25_codigo === 0 || $this->db25_codigo === 0.0 || $this->db25_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db25_codigo"]:$this->db25_codigo);
+       $this->db25_param = ($this->db25_param === 0 || $this->db25_param === 0.0 || $this->db25_param == ""?@$GLOBALS["HTTP_POST_VARS"]["db25_param"]:$this->db25_param);
+       $this->db25_ordem = ($this->db25_ordem === 0 || $this->db25_ordem === 0.0 || $this->db25_ordem == ""?@$GLOBALS["HTTP_POST_VARS"]["db25_ordem"]:$this->db25_ordem);
        $this->db25_descr = ($this->db25_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["db25_descr"]:$this->db25_descr);
        $this->db25_expressao = ($this->db25_expressao == ""?@$GLOBALS["HTTP_POST_VARS"]["db25_expressao"]:$this->db25_expressao);
      }else{
-       $this->db25_codigo = ($this->db25_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db25_codigo"]:$this->db25_codigo);
+       $this->db25_codigo = ($this->db25_codigo === 0 || $this->db25_codigo === 0.0 || $this->db25_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["db25_codigo"]:$this->db25_codigo);
      }
    }
    // funcao para inclusao
@@ -145,7 +145,7 @@ class cl_db_sysparamvalida {
          $this->db25_codigo = $db25_codigo; 
        }
      }
-     if(($this->db25_codigo == null) || ($this->db25_codigo == "") ){ 
+     if(($this->db25_codigo == null) || ($this->db25_codigo === 0 || $this->db25_codigo === 0.0 || $this->db25_codigo == "") ){ 
        $this->erro_sql = " Campo db25_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

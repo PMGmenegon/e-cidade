@@ -93,8 +93,8 @@ class cl_manutenc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->u06_manut = ($this->u06_manut == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_manut"]:$this->u06_manut);
-       $this->u06_codvei = ($this->u06_codvei == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_codvei"]:$this->u06_codvei);
+       $this->u06_manut = ($this->u06_manut === 0 || $this->u06_manut === 0.0 || $this->u06_manut == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_manut"]:$this->u06_manut);
+       $this->u06_codvei = ($this->u06_codvei === 0 || $this->u06_codvei === 0.0 || $this->u06_codvei == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_codvei"]:$this->u06_codvei);
        if($this->u06_data == ""){
          $this->u06_data_dia = ($this->u06_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_data_dia"]:$this->u06_data_dia);
          $this->u06_data_mes = ($this->u06_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_data_mes"]:$this->u06_data_mes);
@@ -103,13 +103,13 @@ class cl_manutenc {
             $this->u06_data = $this->u06_data_ano."-".$this->u06_data_mes."-".$this->u06_data_dia;
          }
        }
-       $this->u06_numcgm = ($this->u06_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_numcgm"]:$this->u06_numcgm);
-       $this->u06_mobra = ($this->u06_mobra == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_mobra"]:$this->u06_mobra);
-       $this->u06_pecas = ($this->u06_pecas == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_pecas"]:$this->u06_pecas);
+       $this->u06_numcgm = ($this->u06_numcgm === 0 || $this->u06_numcgm === 0.0 || $this->u06_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_numcgm"]:$this->u06_numcgm);
+       $this->u06_mobra = ($this->u06_mobra === 0 || $this->u06_mobra === 0.0 || $this->u06_mobra == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_mobra"]:$this->u06_mobra);
+       $this->u06_pecas = ($this->u06_pecas === 0 || $this->u06_pecas === 0.0 || $this->u06_pecas == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_pecas"]:$this->u06_pecas);
        $this->u06_descr = ($this->u06_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_descr"]:$this->u06_descr);
        $this->u06_nfisc = ($this->u06_nfisc == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_nfisc"]:$this->u06_nfisc);
-       $this->u06_km = ($this->u06_km == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_km"]:$this->u06_km);
-       $this->u06_claser = ($this->u06_claser == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_claser"]:$this->u06_claser);
+       $this->u06_km = ($this->u06_km === 0 || $this->u06_km === 0.0 || $this->u06_km == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_km"]:$this->u06_km);
+       $this->u06_claser = ($this->u06_claser === 0 || $this->u06_claser === 0.0 || $this->u06_claser == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_claser"]:$this->u06_claser);
        $this->u06_login = ($this->u06_login == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_login"]:$this->u06_login);
        if($this->u06_dtalt == ""){
          $this->u06_dtalt_dia = ($this->u06_dtalt_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["u06_dtalt_dia"]:$this->u06_dtalt_dia);

@@ -88,10 +88,10 @@ class cl_afastamento {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r69_anousu = ($this->r69_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r69_anousu"]:$this->r69_anousu);
-       $this->r69_mesusu = ($this->r69_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r69_mesusu"]:$this->r69_mesusu);
-       $this->r69_regist = ($this->r69_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r69_regist"]:$this->r69_regist);
-       $this->r69_codigo = ($this->r69_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r69_codigo"]:$this->r69_codigo);
+       $this->r69_anousu = ($this->r69_anousu === 0 || $this->r69_anousu === 0.0 || $this->r69_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r69_anousu"]:$this->r69_anousu);
+       $this->r69_mesusu = ($this->r69_mesusu === 0 || $this->r69_mesusu === 0.0 || $this->r69_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r69_mesusu"]:$this->r69_mesusu);
+       $this->r69_regist = ($this->r69_regist === 0 || $this->r69_regist === 0.0 || $this->r69_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r69_regist"]:$this->r69_regist);
+       $this->r69_codigo = ($this->r69_codigo === 0 || $this->r69_codigo === 0.0 || $this->r69_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r69_codigo"]:$this->r69_codigo);
        if($this->r69_dtafast == ""){
          $this->r69_dtafast_dia = ($this->r69_dtafast_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["r69_dtafast_dia"]:$this->r69_dtafast_dia);
          $this->r69_dtafast_mes = ($this->r69_dtafast_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["r69_dtafast_mes"]:$this->r69_dtafast_mes);

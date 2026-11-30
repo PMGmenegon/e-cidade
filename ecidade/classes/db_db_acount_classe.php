@@ -77,13 +77,13 @@ class cl_db_acount {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->id_acount = ($this->id_acount == ""?@$GLOBALS["HTTP_POST_VARS"]["id_acount"]:$this->id_acount);
-       $this->codarq = ($this->codarq == ""?@$GLOBALS["HTTP_POST_VARS"]["codarq"]:$this->codarq);
-       $this->codcam = ($this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
+       $this->id_acount = ($this->id_acount === 0 || $this->id_acount === 0.0 || $this->id_acount == ""?@$GLOBALS["HTTP_POST_VARS"]["id_acount"]:$this->id_acount);
+       $this->codarq = ($this->codarq === 0 || $this->codarq === 0.0 || $this->codarq == ""?@$GLOBALS["HTTP_POST_VARS"]["codarq"]:$this->codarq);
+       $this->codcam = ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
        $this->contant = ($this->contant == ""?@$GLOBALS["HTTP_POST_VARS"]["contant"]:$this->contant);
        $this->contatu = ($this->contatu == ""?@$GLOBALS["HTTP_POST_VARS"]["contatu"]:$this->contatu);
-       $this->datahr = ($this->datahr == ""?@$GLOBALS["HTTP_POST_VARS"]["datahr"]:$this->datahr);
-       $this->id_usuario = ($this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
+       $this->datahr = ($this->datahr === 0 || $this->datahr === 0.0 || $this->datahr == ""?@$GLOBALS["HTTP_POST_VARS"]["datahr"]:$this->datahr);
+       $this->id_usuario = ($this->id_usuario === 0 || $this->id_usuario === 0.0 || $this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
      }else{
      }
    }

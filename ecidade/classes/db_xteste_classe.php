@@ -67,10 +67,10 @@ class cl_xteste {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->san_cgm = ($this->san_cgm == ""?@$GLOBALS["HTTP_POST_VARS"]["san_cgm"]:$this->san_cgm);
+       $this->san_cgm = ($this->san_cgm === 0 || $this->san_cgm === 0.0 || $this->san_cgm == ""?@$GLOBALS["HTTP_POST_VARS"]["san_cgm"]:$this->san_cgm);
        $this->xnome = ($this->xnome == ""?@$GLOBALS["HTTP_POST_VARS"]["xnome"]:$this->xnome);
      }else{
-       $this->san_cgm = ($this->san_cgm == ""?@$GLOBALS["HTTP_POST_VARS"]["san_cgm"]:$this->san_cgm);
+       $this->san_cgm = ($this->san_cgm === 0 || $this->san_cgm === 0.0 || $this->san_cgm == ""?@$GLOBALS["HTTP_POST_VARS"]["san_cgm"]:$this->san_cgm);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_xteste {
        return false;
      }
        $this->san_cgm = $san_cgm;
-     if(($this->san_cgm == null) || ($this->san_cgm == "") ){
+     if(($this->san_cgm == null) || ($this->san_cgm === 0 || $this->san_cgm === 0.0 || $this->san_cgm == "") ){
        $this->erro_sql = " Campo san_cgm nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -69,11 +69,11 @@ class cl_tipoidentificacao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->ov05_sequencial = ($this->ov05_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ov05_sequencial"]:$this->ov05_sequencial);
+       $this->ov05_sequencial = ($this->ov05_sequencial === 0 || $this->ov05_sequencial === 0.0 || $this->ov05_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ov05_sequencial"]:$this->ov05_sequencial);
        $this->ov05_descricao = ($this->ov05_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["ov05_descricao"]:$this->ov05_descricao);
        $this->ov05_anonimo = ($this->ov05_anonimo == "f"?@$GLOBALS["HTTP_POST_VARS"]["ov05_anonimo"]:$this->ov05_anonimo);
      }else{
-       $this->ov05_sequencial = ($this->ov05_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ov05_sequencial"]:$this->ov05_sequencial);
+       $this->ov05_sequencial = ($this->ov05_sequencial === 0 || $this->ov05_sequencial === 0.0 || $this->ov05_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ov05_sequencial"]:$this->ov05_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_tipoidentificacao {
          $this->ov05_sequencial = $ov05_sequencial;
        }
      }
-     if(($this->ov05_sequencial == null) || ($this->ov05_sequencial == "") ){
+     if(($this->ov05_sequencial == null) || ($this->ov05_sequencial === 0 || $this->ov05_sequencial === 0.0 || $this->ov05_sequencial == "") ){
        $this->erro_sql = " Campo ov05_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

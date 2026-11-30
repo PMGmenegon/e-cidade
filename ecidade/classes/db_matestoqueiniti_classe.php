@@ -71,12 +71,12 @@ class cl_matestoqueiniti {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->m85_codigo = ($this->m85_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["m85_codigo"]:$this->m85_codigo);
-       $this->m85_matestoqueini = ($this->m85_matestoqueini == ""?@$GLOBALS["HTTP_POST_VARS"]["m85_matestoqueini"]:$this->m85_matestoqueini);
-       $this->m85_codmatmater = ($this->m85_codmatmater == ""?@$GLOBALS["HTTP_POST_VARS"]["m85_codmatmater"]:$this->m85_codmatmater);
-       $this->m85_quant = ($this->m85_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["m85_quant"]:$this->m85_quant);
+       $this->m85_codigo = ($this->m85_codigo === 0 || $this->m85_codigo === 0.0 || $this->m85_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["m85_codigo"]:$this->m85_codigo);
+       $this->m85_matestoqueini = ($this->m85_matestoqueini === 0 || $this->m85_matestoqueini === 0.0 || $this->m85_matestoqueini == ""?@$GLOBALS["HTTP_POST_VARS"]["m85_matestoqueini"]:$this->m85_matestoqueini);
+       $this->m85_codmatmater = ($this->m85_codmatmater === 0 || $this->m85_codmatmater === 0.0 || $this->m85_codmatmater == ""?@$GLOBALS["HTTP_POST_VARS"]["m85_codmatmater"]:$this->m85_codmatmater);
+       $this->m85_quant = ($this->m85_quant === 0 || $this->m85_quant === 0.0 || $this->m85_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["m85_quant"]:$this->m85_quant);
      }else{
-       $this->m85_codigo = ($this->m85_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["m85_codigo"]:$this->m85_codigo);
+       $this->m85_codigo = ($this->m85_codigo === 0 || $this->m85_codigo === 0.0 || $this->m85_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["m85_codigo"]:$this->m85_codigo);
      }
    }
    // funcao para inclusao
@@ -133,7 +133,7 @@ class cl_matestoqueiniti {
          $this->m85_codigo = $m85_codigo;
        }
      }
-     if(($this->m85_codigo == null) || ($this->m85_codigo == "") ){
+     if(($this->m85_codigo == null) || ($this->m85_codigo === 0 || $this->m85_codigo === 0.0 || $this->m85_codigo == "") ){
        $this->erro_sql = " Campo m85_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

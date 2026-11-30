@@ -77,15 +77,15 @@ class cl_rhdirfgeracaodadospessoalvalor {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh98_sequencial = ($this->rh98_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_sequencial"]:$this->rh98_sequencial);
-       $this->rh98_rhdirfgeracaodadospessoal = ($this->rh98_rhdirfgeracaodadospessoal == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_rhdirfgeracaodadospessoal"]:$this->rh98_rhdirfgeracaodadospessoal);
-       $this->rh98_rhdirftipovalor = ($this->rh98_rhdirftipovalor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_rhdirftipovalor"]:$this->rh98_rhdirftipovalor);
+       $this->rh98_sequencial = ($this->rh98_sequencial === 0 || $this->rh98_sequencial === 0.0 || $this->rh98_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_sequencial"]:$this->rh98_sequencial);
+       $this->rh98_rhdirfgeracaodadospessoal = ($this->rh98_rhdirfgeracaodadospessoal === 0 || $this->rh98_rhdirfgeracaodadospessoal === 0.0 || $this->rh98_rhdirfgeracaodadospessoal == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_rhdirfgeracaodadospessoal"]:$this->rh98_rhdirfgeracaodadospessoal);
+       $this->rh98_rhdirftipovalor = ($this->rh98_rhdirftipovalor === 0 || $this->rh98_rhdirftipovalor === 0.0 || $this->rh98_rhdirftipovalor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_rhdirftipovalor"]:$this->rh98_rhdirftipovalor);
        $this->rh98_tipoirrf = ($this->rh98_tipoirrf == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_tipoirrf"]:$this->rh98_tipoirrf);
-       $this->rh98_mes = ($this->rh98_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_mes"]:$this->rh98_mes);
-       $this->rh98_valor = ($this->rh98_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_valor"]:$this->rh98_valor);
-       $this->rh98_instit = ($this->rh98_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_instit"]:$this->rh98_instit);
+       $this->rh98_mes = ($this->rh98_mes === 0 || $this->rh98_mes === 0.0 || $this->rh98_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_mes"]:$this->rh98_mes);
+       $this->rh98_valor = ($this->rh98_valor === 0 || $this->rh98_valor === 0.0 || $this->rh98_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_valor"]:$this->rh98_valor);
+       $this->rh98_instit = ($this->rh98_instit === 0 || $this->rh98_instit === 0.0 || $this->rh98_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_instit"]:$this->rh98_instit);
      }else{
-       $this->rh98_sequencial = ($this->rh98_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_sequencial"]:$this->rh98_sequencial);
+       $this->rh98_sequencial = ($this->rh98_sequencial === 0 || $this->rh98_sequencial === 0.0 || $this->rh98_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh98_sequencial"]:$this->rh98_sequencial);
      }
    }
    // funcao para inclusao
@@ -169,7 +169,7 @@ class cl_rhdirfgeracaodadospessoalvalor {
          $this->rh98_sequencial = $rh98_sequencial;
        }
      }
-     if(($this->rh98_sequencial == null) || ($this->rh98_sequencial == "") ){
+     if(($this->rh98_sequencial == null) || ($this->rh98_sequencial === 0 || $this->rh98_sequencial === 0.0 || $this->rh98_sequencial == "") ){
        $this->erro_sql = " Campo rh98_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
