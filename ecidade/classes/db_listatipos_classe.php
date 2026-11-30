@@ -107,12 +107,12 @@ class cl_listatipos {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Tipos de débitos da lista ($this->k62_lista."-".$this->k62_tipodeb) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Tipos de débitos da lista ($this->k62_lista."-(float)".$this->k62_tipodeb) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Tipos de débitos da lista já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Tipos de débitos da lista ($this->k62_lista."-".$this->k62_tipodeb) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Tipos de débitos da lista ($this->k62_lista."-(float)".$this->k62_tipodeb) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

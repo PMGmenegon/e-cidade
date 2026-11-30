@@ -165,12 +165,12 @@ class cl_conplanoconsaldo {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "conplanoconsaldo ($this->c59_anoexe."-".$this->c59_codcon."-".$this->c59_instit."-".$this->c59_mes) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"conplanoconsaldo ($this->c59_anoexe."-(float)".$this->c59_codcon."-(float)".$this->c59_instit."-(float)".$this->c59_mes) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "conplanoconsaldo já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "conplanoconsaldo ($this->c59_anoexe."-".$this->c59_codcon."-".$this->c59_instit."-".$this->c59_mes) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"conplanoconsaldo ($this->c59_anoexe."-(float)".$this->c59_codcon."-(float)".$this->c59_instit."-(float)".$this->c59_mes) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

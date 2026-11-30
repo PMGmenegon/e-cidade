@@ -163,12 +163,12 @@ class cl_consiste {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Consistencia de digitacao no ponto                 ($this->r46_rubdig."-".$this->r46_rubcon) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Consistencia de digitacao no ponto                 ($this->r46_rubdig."-(float)".$this->r46_rubcon) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Consistencia de digitacao no ponto                 já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Consistencia de digitacao no ponto                 ($this->r46_rubdig."-".$this->r46_rubcon) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Consistencia de digitacao no ponto                 ($this->r46_rubdig."-(float)".$this->r46_rubcon) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

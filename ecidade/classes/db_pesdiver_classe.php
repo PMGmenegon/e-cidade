@@ -165,12 +165,12 @@ class cl_pesdiver {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Cadastro de Diversos ($this->r07_anousu."-".$this->r07_mesusu."-".$this->r07_codigo."-".$this->r07_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastro de Diversos ($this->r07_anousu."-(float)".$this->r07_mesusu."-(float)".$this->r07_codigo."-(float)".$this->r07_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Cadastro de Diversos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Cadastro de Diversos ($this->r07_anousu."-".$this->r07_mesusu."-".$this->r07_codigo."-".$this->r07_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastro de Diversos ($this->r07_anousu."-(float)".$this->r07_mesusu."-(float)".$this->r07_codigo."-(float)".$this->r07_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

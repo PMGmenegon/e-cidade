@@ -135,12 +135,12 @@ class cl_vistoriarec {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "vistoriarec ($this->y76_codvist."-".$this->y76_receita) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"vistoriarec ($this->y76_codvist."-(float)".$this->y76_receita) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "vistoriarec já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "vistoriarec ($this->y76_codvist."-".$this->y76_receita) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"vistoriarec ($this->y76_codvist."-(float)".$this->y76_receita) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

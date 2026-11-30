@@ -135,12 +135,12 @@ class cl_sau_tpmodvinculo {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "tpmodvinculo ($this->sd53_i_vinculacao."-".$this->sd53_i_tpvinculo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"tpmodvinculo ($this->sd53_i_vinculacao."-(float)".$this->sd53_i_tpvinculo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "tpmodvinculo já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "tpmodvinculo ($this->sd53_i_vinculacao."-".$this->sd53_i_tpvinculo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"tpmodvinculo ($this->sd53_i_vinculacao."-(float)".$this->sd53_i_tpvinculo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

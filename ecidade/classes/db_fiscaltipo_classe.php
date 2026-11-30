@@ -107,12 +107,12 @@ class cl_fiscaltipo {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "fiscaltipo ($this->y31_codnoti."-".$this->y31_codtipo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"fiscaltipo ($this->y31_codnoti."-(float)".$this->y31_codtipo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "fiscaltipo já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "fiscaltipo ($this->y31_codnoti."-".$this->y31_codtipo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"fiscaltipo ($this->y31_codnoti."-(float)".$this->y31_codtipo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -135,12 +135,12 @@ class cl_itbiruralcaract {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "características do itbi rural ($this->it19_guia."-".$this->it19_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"características do itbi rural ($this->it19_guia."-(float)".$this->it19_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "características do itbi rural já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "características do itbi rural ($this->it19_guia."-".$this->it19_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"características do itbi rural ($this->it19_guia."-(float)".$this->it19_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

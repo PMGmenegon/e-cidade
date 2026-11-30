@@ -354,12 +354,12 @@ class cl_guiabc {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Guiabc ($this->anousu."-".$this->tr."-".$this->cgcter."-".$this->cgcte) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Guiabc ($this->anousu."-(float)".$this->tr."-(float)".$this->cgcter."-(float)".$this->cgcte) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Guiabc já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Guiabc ($this->anousu."-".$this->tr."-".$this->cgcter."-".$this->cgcte) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Guiabc ($this->anousu."-(float)".$this->tr."-(float)".$this->cgcter."-(float)".$this->cgcte) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

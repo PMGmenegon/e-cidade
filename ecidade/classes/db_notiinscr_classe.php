@@ -107,12 +107,12 @@ class cl_notiinscr {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Notificação com Inscrições ($this->k56_notifica."-".$this->k56_inscr) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Notificação com Inscrições ($this->k56_notifica."-(float)".$this->k56_inscr) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Notificação com Inscrições já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Notificação com Inscrições ($this->k56_notifica."-".$this->k56_inscr) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Notificação com Inscrições ($this->k56_notifica."-(float)".$this->k56_inscr) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -126,12 +126,12 @@ class cl_fis_lancrespons
         if ($result==false) {
             $this->erro_banco = str_replace("\n", "", @pg_last_error());
             if (strpos(strtolower($this->erro_banco), "duplicate key") != 0) {
-                $this->erro_sql   = "Responsável da Notificação de Lançamento ($this->nl12_codlanc."-".$this->nl12_numcgm."-".$this->nl12_tipo) nao Incluído. Inclusao Abortada.";
+                $this->erro_sql   = (float)"Responsável da Notificação de Lançamento ($this->nl12_codlanc."-(float)".$this->nl12_numcgm."-(float)".$this->nl12_tipo) nao Incluído. Inclusao Abortada.";
                 $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
                 $this->erro_banco = "Responsavel da Notificação de Lançamento já Cadastrado";
                 $this->erro_msg   .=  str_replace('"', "", str_replace("'", "", "Administrador: \\n\\n ".$this->erro_banco." \\n"));
             } else {
-                $this->erro_sql   = "Responsável da Notificação de Lançamento ($this->nl12_codlanc."-".$this->nl12_numcgm."-".$this->nl12_tipo) nao Incluído. Inclusao Abortada.";
+                $this->erro_sql   = (float)"Responsável da Notificação de Lançamento ($this->nl12_codlanc."-(float)".$this->nl12_numcgm."-(float)".$this->nl12_tipo) nao Incluído. Inclusao Abortada.";
                 $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
                 $this->erro_msg   .=  str_replace('"', "", str_replace("'", "", "Administrador: \\n\\n ".$this->erro_banco." \\n"));
             }

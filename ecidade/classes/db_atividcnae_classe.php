@@ -107,12 +107,12 @@ class cl_atividcnae {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "atividcnae ($this->q74_cnaeanalitica."-".$this->q74_ativid) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"atividcnae ($this->q74_cnaeanalitica."-(float)".$this->q74_ativid) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "atividcnae já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "atividcnae ($this->q74_cnaeanalitica."-".$this->q74_ativid) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"atividcnae ($this->q74_cnaeanalitica."-(float)".$this->q74_ativid) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

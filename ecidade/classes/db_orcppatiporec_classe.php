@@ -107,12 +107,12 @@ class cl_orcppatiporec {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "PPA recursos ($this->o26_codseqppa."-".$this->o26_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"PPA recursos ($this->o26_codseqppa."-(float)".$this->o26_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "PPA recursos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "PPA recursos ($this->o26_codseqppa."-".$this->o26_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"PPA recursos ($this->o26_codseqppa."-(float)".$this->o26_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

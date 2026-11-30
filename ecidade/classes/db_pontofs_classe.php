@@ -223,13 +223,13 @@ class cl_pontofs
         if ($result == false) {
             $this->erro_banco = str_replace("\n", "", @pg_last_error());
             if (strpos(strtolower($this->erro_banco), "duplicate key") != 0) {
-                $this->erro_sql = "Ponto de Salario ($this->r10_anousu." - ".$this->r10_mesusu." - ".$this->r10_regist." - ".$this->r10_rubric) nao Incluído. Inclusao Abortada.";
+                $this->erro_sql = (float)"Ponto de Salario ($this->r10_anousu." - (float)".$this->r10_mesusu." - (float)".$this->r10_regist." - (float)".$this->r10_rubric) nao Incluído. Inclusao Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_banco = "Ponto de Salario já Cadastrado";
                 $this->erro_msg .= str_replace('"', "",
                   str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n"));
             } else {
-                $this->erro_sql = "Ponto de Salario ($this->r10_anousu." - ".$this->r10_mesusu." - ".$this->r10_regist." - ".$this->r10_rubric) nao Incluído. Inclusao Abortada.";
+                $this->erro_sql = (float)"Ponto de Salario ($this->r10_anousu." - (float)".$this->r10_mesusu." - (float)".$this->r10_regist." - (float)".$this->r10_rubric) nao Incluído. Inclusao Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_msg .= str_replace('"', "",
                   str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n"));

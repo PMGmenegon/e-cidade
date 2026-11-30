@@ -162,12 +162,12 @@ class cl_projmelhoriasmatric {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Matrículas da lista de projeto ($this->d41_codigo."-".$this->d41_matric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Matrículas da lista de projeto ($this->d41_codigo."-(float)".$this->d41_matric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Matrículas da lista de projeto já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Matrículas da lista de projeto ($this->d41_codigo."-".$this->d41_matric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Matrículas da lista de projeto ($this->d41_codigo."-(float)".$this->d41_matric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

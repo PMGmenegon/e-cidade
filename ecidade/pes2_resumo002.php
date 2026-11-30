@@ -931,9 +931,9 @@ if ($tipo == "l" || $tipo == "o" || $tipo == "s" || $tipo == "t"){
 		                                 and rh56_princ = 't'
                    left join rhlocaltrab on rh55_codigo = rh56_localtrab ";
         $dbwherelta = " 1=1 ";
-	if($lotaini != "" && $lotafin != ""){
+	if(($lotaini != "" && $lotaini !== 0 && $lotaini !== 0.0) && ($lotafin != "" && $lotafin !== 0 && $lotafin !== 0.0)){
 	$dbwherelta = " rh55_estrut >= '$lotaini' and rh55_estrut <= '$lotafin' ";
-	 }else if($lotaini != ""){
+	 }else if(($lotaini != "" && $lotaini !== 0 && $lotaini !== 0.0)){
 	$dbwherelta = " rh55_estrut >= '$lotaini' ";
 	 }else if($lotafin != ""){
 	$dbwherelta = " rh55_estrut >= '$lotafin' ";

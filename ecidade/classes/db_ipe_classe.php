@@ -247,12 +247,12 @@ class cl_ipe {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Dados para I.P.E. ($this->r36_anousu."-".$this->r36_mesusu."-".$this->r36_sequencia."-".$this->r36_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Dados para I.P.E. ($this->r36_anousu."-(float)".$this->r36_mesusu."-(float)".$this->r36_sequencia."-(float)".$this->r36_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Dados para I.P.E. já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Dados para I.P.E. ($this->r36_anousu."-".$this->r36_mesusu."-".$this->r36_sequencia."-".$this->r36_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Dados para I.P.E. ($this->r36_anousu."-(float)".$this->r36_mesusu."-(float)".$this->r36_sequencia."-(float)".$this->r36_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -112,12 +112,12 @@ class cl_db_textos {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "textos utilizados em relatorios ($this->id_instit."-".$this->descrtexto) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"textos utilizados em relatorios ($this->id_instit."-(float)".$this->descrtexto) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "textos utilizados em relatorios já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "textos utilizados em relatorios ($this->id_instit."-".$this->descrtexto) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"textos utilizados em relatorios ($this->id_instit."-(float)".$this->descrtexto) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

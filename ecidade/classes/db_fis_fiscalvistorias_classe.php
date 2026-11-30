@@ -107,12 +107,12 @@ public function incluir ($y21_codnoti,$y21_codvist){
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "notificações por vistorias ($this->y21_codnoti."-".$this->y21_codvist) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"notificações por vistorias ($this->y21_codnoti."-(float)".$this->y21_codvist) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "notificações por vistorias já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "notificações por vistorias ($this->y21_codnoti."-".$this->y21_codvist) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"notificações por vistorias ($this->y21_codnoti."-(float)".$this->y21_codvist) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

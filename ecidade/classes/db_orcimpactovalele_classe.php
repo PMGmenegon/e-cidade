@@ -107,12 +107,12 @@ class cl_orcimpactovalele {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Valores dos elementos ($this->o94_codseqimp."-".$this->o94_codele) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Valores dos elementos ($this->o94_codseqimp."-(float)".$this->o94_codele) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Valores dos elementos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Valores dos elementos ($this->o94_codseqimp."-".$this->o94_codele) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Valores dos elementos ($this->o94_codseqimp."-(float)".$this->o94_codele) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

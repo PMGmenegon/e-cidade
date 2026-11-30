@@ -196,7 +196,7 @@ class cl_orcparamrelnota {
 
        if(pg_numrows($rsNotas) > 0 ) {
 
-          $this->erro_sql = " ($this->o42_codparrel."-".$this->o42_anousu."-".$this->o42_instit."-".$this->o42_periodo) nao Incluído. Inclusao Abortada.";
+          $this->erro_sql = (float)" ($this->o42_codparrel."-(float)".$this->o42_anousu."-(float)".$this->o42_instit."-(float)".$this->o42_periodo) nao Incluído. Inclusao Abortada.";
           $this->erro_msg = "Notas Explicativas/Fonte já estão cadastradas.";
           return false;
        }
@@ -229,7 +229,7 @@ class cl_orcparamrelnota {
      if($result==false){
 
        $this->erro_banco      = str_replace("\n","",@pg_last_error());
-       $this->erro_sql        = " ($this->o42_codparrel."-".$this->o42_anousu."-".$this->o42_instit."-".$this->o42_periodo) nao Incluído. Inclusao Abortada.";
+       $this->erro_sql        = (float)" ($this->o42_codparrel."-(float)".$this->o42_anousu."-(float)".$this->o42_instit."-(float)".$this->o42_periodo) nao Incluído. Inclusao Abortada.";
        $this->erro_msg        = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
        $this->erro_msg       .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        $this->erro_status     = "0";

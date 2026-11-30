@@ -149,12 +149,12 @@ class cl_empnotaele {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Elementos com notas do empenho ($this->e70_codnota."-".$this->e70_codele) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Elementos com notas do empenho ($this->e70_codnota."-(float)".$this->e70_codele) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Elementos com notas do empenho já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Elementos com notas do empenho ($this->e70_codnota."-".$this->e70_codele) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Elementos com notas do empenho ($this->e70_codnota."-(float)".$this->e70_codele) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

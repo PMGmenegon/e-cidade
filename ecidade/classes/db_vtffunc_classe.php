@@ -208,12 +208,12 @@ class cl_vtffunc {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Funcionarios c/ Vale Transporte ($this->r17_anousu."-".$this->r17_mesusu."-".$this->r17_regist."-".$this->r17_codigo."-".$this->r17_difere) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Funcionarios c/ Vale Transporte ($this->r17_anousu."-(float)".$this->r17_mesusu."-(float)".$this->r17_regist."-(float)".$this->r17_codigo."-(float)".$this->r17_difere) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Funcionarios c/ Vale Transporte já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Funcionarios c/ Vale Transporte ($this->r17_anousu."-".$this->r17_mesusu."-".$this->r17_regist."-".$this->r17_codigo."-".$this->r17_difere) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Funcionarios c/ Vale Transporte ($this->r17_anousu."-(float)".$this->r17_mesusu."-(float)".$this->r17_regist."-(float)".$this->r17_codigo."-(float)".$this->r17_difere) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

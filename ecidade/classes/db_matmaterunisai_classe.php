@@ -107,12 +107,12 @@ class cl_matmaterunisai {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Unidades de saida dos materiais ($this->m62_codmater."-".$this->m62_codmatunid) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Unidades de saida dos materiais ($this->m62_codmater."-(float)".$this->m62_codmatunid) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Unidades de saida dos materiais já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Unidades de saida dos materiais ($this->m62_codmater."-".$this->m62_codmatunid) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Unidades de saida dos materiais ($this->m62_codmater."-(float)".$this->m62_codmatunid) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

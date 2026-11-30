@@ -107,12 +107,12 @@ public function incluir ($y67_codlev,$y67_codandam){
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "levandam ($this->y67_codlev."-".$this->y67_codandam) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"levandam ($this->y67_codlev."-(float)".$this->y67_codandam) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "levandam já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "levandam ($this->y67_codlev."-".$this->y67_codandam) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"levandam ($this->y67_codlev."-(float)".$this->y67_codandam) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -481,7 +481,7 @@ if (isset($pc11_codigo) && $pc11_codigo != '') {
           $pc11_vlrun     = 0;
         }
 
-        if (isset ($pc11_vlrun) && $pc11_vlrun != "") {
+        if (isset ($pc11_vlrun) && ($pc11_vlrun != "" && $pc11_vlrun !== 0 && $pc11_vlrun !== 0.0)) {
           $pc11_vlrun = str_replace(",", ".", $pc11_vlrun);
           $pc11_vlrun = sprintf("%.4f",$pc11_vlrun);
           if (strpos($pc11_vlrun, ".") == "") {

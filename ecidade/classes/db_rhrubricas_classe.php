@@ -520,7 +520,7 @@ class cl_rhrubricas implements PesquisaRubricas
         if ($result == false) {
             $this->erro_banco = str_replace("\n", "", @pg_last_error());
             if (strpos(strtolower($this->erro_banco), "duplicate key") != 0) {
-                $this->erro_sql = "Tabela de rubricas ($this->rh27_rubric." - ".$this->rh27_instit) não Incluído. Inclusão Abortada.";
+                $this->erro_sql = (float)"Tabela de rubricas ($this->rh27_rubric." - (float)".$this->rh27_instit) não Incluído. Inclusão Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_banco = "Tabela de rubricas já Cadastrado";
                 $this->erro_msg .= str_replace(
@@ -529,7 +529,7 @@ class cl_rhrubricas implements PesquisaRubricas
                     str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n")
                 );
             } else {
-                $this->erro_sql = "Tabela de rubricas ($this->rh27_rubric." - ".$this->rh27_instit) não Incluído. Inclusão Abortada.";
+                $this->erro_sql = (float)"Tabela de rubricas ($this->rh27_rubric." - (float)".$this->rh27_instit) não Incluído. Inclusão Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_msg .= str_replace(
                     '"',

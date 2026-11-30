@@ -107,12 +107,12 @@ class cl_empautret {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Ligação das retenções com autorização ($this->e66_autori."-".$this->e66_seqretencao) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Ligação das retenções com autorização ($this->e66_autori."-(float)".$this->e66_seqretencao) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Ligação das retenções com autorização já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Ligação das retenções com autorização ($this->e66_autori."-".$this->e66_seqretencao) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Ligação das retenções com autorização ($this->e66_autori."-(float)".$this->e66_seqretencao) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

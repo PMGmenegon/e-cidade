@@ -369,12 +369,12 @@ class cl_receita {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Contem o valor da receita prevista e arrecadada    ($this->o08_anousu."-".$this->o08_codest) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Contem o valor da receita prevista e arrecadada    ($this->o08_anousu."-(float)".$this->o08_codest) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Contem o valor da receita prevista e arrecadada    já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Contem o valor da receita prevista e arrecadada    ($this->o08_anousu."-".$this->o08_codest) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Contem o valor da receita prevista e arrecadada    ($this->o08_anousu."-(float)".$this->o08_codest) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

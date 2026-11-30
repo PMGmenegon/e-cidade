@@ -209,12 +209,12 @@ class cl_pontofr {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Ponto de Rescisao ($this->r19_anousu."-".$this->r19_mesusu."-".$this->r19_regist."-".$this->r19_rubric."-".$this->r19_tpp) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Ponto de Rescisao ($this->r19_anousu."-(float)".$this->r19_mesusu."-(float)".$this->r19_regist."-(float)".$this->r19_rubric."-(float)".$this->r19_tpp) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Ponto de Rescisao já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Ponto de Rescisao ($this->r19_anousu."-".$this->r19_mesusu."-".$this->r19_regist."-".$this->r19_rubric."-".$this->r19_tpp) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Ponto de Rescisao ($this->r19_anousu."-(float)".$this->r19_mesusu."-(float)".$this->r19_regist."-(float)".$this->r19_rubric."-(float)".$this->r19_tpp) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

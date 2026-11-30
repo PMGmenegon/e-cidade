@@ -81,12 +81,12 @@ class cl_tipoassedb_cadattdinamico {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "tipoassedb_cadattdinamico ($this->h79_db_cadattdinamico."-".$this->h79_tipoasse) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"tipoassedb_cadattdinamico ($this->h79_db_cadattdinamico."-(float)".$this->h79_tipoasse) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "tipoassedb_cadattdinamico já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "tipoassedb_cadattdinamico ($this->h79_db_cadattdinamico."-".$this->h79_tipoasse) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"tipoassedb_cadattdinamico ($this->h79_db_cadattdinamico."-(float)".$this->h79_tipoasse) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

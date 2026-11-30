@@ -121,12 +121,12 @@ class cl_sau_cgserrado {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "cgserrado ($this->s128_i_codigo."-".$this->s128_i_numcgs) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"cgserrado ($this->s128_i_codigo."-(float)".$this->s128_i_numcgs) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "cgserrado já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "cgserrado ($this->s128_i_codigo."-".$this->s128_i_numcgs) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"cgserrado ($this->s128_i_codigo."-(float)".$this->s128_i_numcgs) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

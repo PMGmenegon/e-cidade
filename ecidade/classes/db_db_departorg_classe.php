@@ -152,13 +152,13 @@ class cl_db_departorg
         if ($result == false) {
             $this->erro_banco = str_replace("\n", "", @pg_last_error());
             if (strpos(strtolower($this->erro_banco), "duplicate key") != 0) {
-                $this->erro_sql = "Orgaos e unidades por departamento ($this->db01_coddepto." - ".$this->db01_anousu) nao Incluído. Inclusao Abortada.";
+                $this->erro_sql = (float)"Orgaos e unidades por departamento ($this->db01_coddepto." - (float)".$this->db01_anousu) nao Incluído. Inclusao Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_banco = "Orgaos e unidades por departamento já Cadastrado";
                 $this->erro_msg .= str_replace('"', "",
                   str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n"));
             } else {
-                $this->erro_sql = "Orgaos e unidades por departamento ($this->db01_coddepto." - ".$this->db01_anousu) nao Incluído. Inclusao Abortada.";
+                $this->erro_sql = (float)"Orgaos e unidades por departamento ($this->db01_coddepto." - (float)".$this->db01_anousu) nao Incluído. Inclusao Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_msg .= str_replace('"', "",
                   str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n"));

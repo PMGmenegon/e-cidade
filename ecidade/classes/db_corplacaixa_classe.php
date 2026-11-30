@@ -146,12 +146,12 @@ class cl_corplacaixa {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Autenticacao da planilha ($this->k82_id."-".$this->k82_data."-".$this->k82_autent) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Autenticacao da planilha ($this->k82_id."-(float)".$this->k82_data."-(float)".$this->k82_autent) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Autenticacao da planilha já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Autenticacao da planilha ($this->k82_id."-".$this->k82_data."-".$this->k82_autent) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Autenticacao da planilha ($this->k82_id."-(float)".$this->k82_data."-(float)".$this->k82_autent) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

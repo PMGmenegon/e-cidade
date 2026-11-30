@@ -122,12 +122,12 @@ class cl_orcparamfontes {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Parametros para Relatórios - Fontes Receita ($this->o43_anousu."-".$this->o43_codparrel."-".$this->o43_codfon) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Parametros para Relatórios - Fontes Receita ($this->o43_anousu."-(float)".$this->o43_codparrel."-(float)".$this->o43_codfon) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Parametros para Relatórios - Fontes Receita já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Parametros para Relatórios - Fontes Receita ($this->o43_anousu."-".$this->o43_codparrel."-".$this->o43_codfon) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Parametros para Relatórios - Fontes Receita ($this->o43_anousu."-(float)".$this->o43_codparrel."-(float)".$this->o43_codfon) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

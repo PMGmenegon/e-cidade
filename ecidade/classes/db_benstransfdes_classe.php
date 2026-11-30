@@ -115,12 +115,12 @@ class cl_benstransfdes {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Departamento de destino da transferência ($this->t94_codtran."-".$this->t94_depart) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Departamento de destino da transferência ($this->t94_codtran."-(float)".$this->t94_depart) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Departamento de destino da transferência já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Departamento de destino da transferência ($this->t94_codtran."-".$this->t94_depart) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Departamento de destino da transferência ($this->t94_codtran."-(float)".$this->t94_depart) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

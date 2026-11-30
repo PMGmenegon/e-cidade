@@ -107,12 +107,12 @@ class cl_arrenumcgm {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Grava os numpres dos cgm´s. ($this->k00_numcgm."-".$this->k00_numpre) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Grava os numpres dos cgm´s. ($this->k00_numcgm."-(float)".$this->k00_numpre) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Grava os numpres dos cgm´s. já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Grava os numpres dos cgm´s. ($this->k00_numcgm."-".$this->k00_numpre) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Grava os numpres dos cgm´s. ($this->k00_numcgm."-(float)".$this->k00_numpre) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

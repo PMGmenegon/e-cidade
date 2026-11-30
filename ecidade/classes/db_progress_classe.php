@@ -229,12 +229,12 @@ class cl_progress {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Cadastro das Progressoes                           ($this->r24_anousu."-".$this->r24_mesusu."-".$this->r24_regime."-".$this->r24_padrao."-".$this->r24_meses."-".$this->r24_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastro das Progressoes                           ($this->r24_anousu."-(float)".$this->r24_mesusu."-(float)".$this->r24_regime."-(float)".$this->r24_padrao."-(float)".$this->r24_meses."-(float)".$this->r24_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Cadastro das Progressoes                           já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Cadastro das Progressoes                           ($this->r24_anousu."-".$this->r24_mesusu."-".$this->r24_regime."-".$this->r24_padrao."-".$this->r24_meses."-".$this->r24_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastro das Progressoes                           ($this->r24_anousu."-(float)".$this->r24_mesusu."-(float)".$this->r24_regime."-(float)".$this->r24_padrao."-(float)".$this->r24_meses."-(float)".$this->r24_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

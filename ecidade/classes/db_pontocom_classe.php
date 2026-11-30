@@ -193,12 +193,12 @@ class cl_pontocom {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Ponto complementar ($this->r47_anousu."-".$this->r47_mesusu."-".$this->r47_regist."-".$this->r47_rubric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Ponto complementar ($this->r47_anousu."-(float)".$this->r47_mesusu."-(float)".$this->r47_regist."-(float)".$this->r47_rubric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Ponto complementar já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Ponto complementar ($this->r47_anousu."-".$this->r47_mesusu."-".$this->r47_regist."-".$this->r47_rubric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Ponto complementar ($this->r47_anousu."-(float)".$this->r47_mesusu."-(float)".$this->r47_regist."-(float)".$this->r47_rubric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

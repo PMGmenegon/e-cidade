@@ -122,12 +122,12 @@ class cl_calfolha {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "arq.auxiliar do calculo da folha                   ($this->r51_anousu."-".$this->r51_mesusu."-".$this->r51_regist) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"arq.auxiliar do calculo da folha                   ($this->r51_anousu."-(float)".$this->r51_mesusu."-(float)".$this->r51_regist) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "arq.auxiliar do calculo da folha                   já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "arq.auxiliar do calculo da folha                   ($this->r51_anousu."-".$this->r51_mesusu."-".$this->r51_regist) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"arq.auxiliar do calculo da folha                   ($this->r51_anousu."-(float)".$this->r51_mesusu."-(float)".$this->r51_regist) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

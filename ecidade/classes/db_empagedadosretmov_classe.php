@@ -208,12 +208,12 @@ class cl_empagedadosretmov
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Dados dos movimentos do arquivo retorno ($this->e76_codret."-".$this->e76_codmov) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"Dados dos movimentos do arquivo retorno ($this->e76_codret."-(float)".$this->e76_codmov) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Dados dos movimentos do arquivo retorno já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Dados dos movimentos do arquivo retorno ($this->e76_codret."-".$this->e76_codmov) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"Dados dos movimentos do arquivo retorno ($this->e76_codret."-(float)".$this->e76_codmov) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

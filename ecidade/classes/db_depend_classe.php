@@ -245,12 +245,12 @@ class cl_depend {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Cadastra os Dependentes de cada Funcionario        ($this->r03_anousu."-".$this->r03_mesusu."-".$this->r03_regist."-".$this->r03_nome) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastra os Dependentes de cada Funcionario        ($this->r03_anousu."-(float)".$this->r03_mesusu."-(float)".$this->r03_regist."-(float)".$this->r03_nome) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Cadastra os Dependentes de cada Funcionario        já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Cadastra os Dependentes de cada Funcionario        ($this->r03_anousu."-".$this->r03_mesusu."-".$this->r03_regist."-".$this->r03_nome) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastra os Dependentes de cada Funcionario        ($this->r03_anousu."-(float)".$this->r03_mesusu."-(float)".$this->r03_regist."-(float)".$this->r03_nome) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

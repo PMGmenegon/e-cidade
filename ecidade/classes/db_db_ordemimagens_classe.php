@@ -135,12 +135,12 @@ class cl_db_ordemimagens {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Ordem imagens ($this->codordem."-".$this->codimg) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Ordem imagens ($this->codordem."-(float)".$this->codimg) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Ordem imagens já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Ordem imagens ($this->codordem."-".$this->codimg) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Ordem imagens ($this->codordem."-(float)".$this->codimg) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

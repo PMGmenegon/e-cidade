@@ -107,12 +107,12 @@ class cl_itbiconstrpadraoconstrutivo {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Padrão Construtivo ($this->it34_codigo."-".$this->it34_caract) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Padrão Construtivo ($this->it34_codigo."-(float)".$this->it34_caract) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Padrão Construtivo já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Padrão Construtivo ($this->it34_codigo."-".$this->it34_caract) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Padrão Construtivo ($this->it34_codigo."-(float)".$this->it34_caract) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

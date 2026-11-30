@@ -136,12 +136,12 @@ class cl_relac {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Arquivo de relacionamento ($this->r55_codeve."-".$this->r55_instit) não Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Arquivo de relacionamento ($this->r55_codeve."-(float)".$this->r55_instit) não Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Arquivo de relacionamento já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Arquivo de relacionamento ($this->r55_codeve."-".$this->r55_instit) não Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Arquivo de relacionamento ($this->r55_codeve."-(float)".$this->r55_instit) não Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

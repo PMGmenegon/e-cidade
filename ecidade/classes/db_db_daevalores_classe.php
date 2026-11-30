@@ -187,12 +187,12 @@ class cl_db_daevalores {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "tabela de valores do dae ($this->w07_codigo."-".$this->w07_item) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"tabela de valores do dae ($this->w07_codigo."-(float)".$this->w07_item) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "tabela de valores do dae já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "tabela de valores do dae ($this->w07_codigo."-".$this->w07_item) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"tabela de valores do dae ($this->w07_codigo."-(float)".$this->w07_item) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

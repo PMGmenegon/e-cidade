@@ -121,12 +121,12 @@ public function incluir ($y40_codandam,$y40_id_usuario){
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "fandamusu ($this->y40_codandam."-".$this->y40_id_usuario) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"fandamusu ($this->y40_codandam."-(float)".$this->y40_id_usuario) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "fandamusu já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "fandamusu ($this->y40_codandam."-".$this->y40_id_usuario) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"fandamusu ($this->y40_codandam."-(float)".$this->y40_id_usuario) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

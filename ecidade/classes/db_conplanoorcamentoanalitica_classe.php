@@ -181,12 +181,12 @@ class cl_conplanoorcamentoanalitica
         if ($result == false) {
             $this->erro_banco = str_replace("\n", "", @pg_last_error());
             if (strpos(strtolower($this->erro_banco), "duplicate key") != 0) {
-                $this->erro_sql = "conplanoorcamentoanalitica ($this->c61_reduz." - ".$this->c61_anousu) não Incluído. Inclusão Abortada.";
+                $this->erro_sql = (float)"conplanoorcamentoanalitica ($this->c61_reduz." - (float)".$this->c61_anousu) não Incluído. Inclusão Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_banco = "conplanoorcamentoanalitica já Cadastrado";
                 $this->erro_msg .= str_replace('"', "", str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n"));
             } else {
-                $this->erro_sql = "conplanoorcamentoanalitica ($this->c61_reduz." - ".$this->c61_anousu) não Incluído. Inclusão Abortada.";
+                $this->erro_sql = (float)"conplanoorcamentoanalitica ($this->c61_reduz." - (float)".$this->c61_anousu) não Incluído. Inclusão Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_msg .= str_replace('"', "", str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n"));
             }

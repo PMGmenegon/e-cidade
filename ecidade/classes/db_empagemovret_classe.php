@@ -139,12 +139,12 @@ class cl_empagemovret {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Retorno dos movimentos ($this->e77_codmov."-".$this->e77_codgera) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Retorno dos movimentos ($this->e77_codmov."-(float)".$this->e77_codgera) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Retorno dos movimentos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Retorno dos movimentos ($this->e77_codmov."-".$this->e77_codgera) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Retorno dos movimentos ($this->e77_codmov."-(float)".$this->e77_codgera) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

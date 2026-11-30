@@ -236,12 +236,12 @@ class cl_atenditem {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Tabela com os itens de cada atendimento ($this->at05_seq."-".$this->at05_codatend) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Tabela com os itens de cada atendimento ($this->at05_seq."-(float)".$this->at05_codatend) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Tabela com os itens de cada atendimento já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Tabela com os itens de cada atendimento ($this->at05_seq."-".$this->at05_codatend) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Tabela com os itens de cada atendimento ($this->at05_seq."-(float)".$this->at05_codatend) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

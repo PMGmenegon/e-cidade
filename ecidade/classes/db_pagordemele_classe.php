@@ -172,12 +172,12 @@ class cl_pagordemele {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Ordem de pagamento  ($this->e53_codord."-".$this->e53_codele) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Ordem de pagamento  ($this->e53_codord."-(float)".$this->e53_codele) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Ordem de pagamento  já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Ordem de pagamento  ($this->e53_codord."-".$this->e53_codele) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Ordem de pagamento  ($this->e53_codord."-(float)".$this->e53_codele) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -150,12 +150,12 @@ class cl_db_sysprikey {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Chaves Primárias ($this->codcam."-".$this->codarq."-".$this->sequen) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Chaves Primárias ($this->codcam."-(float)".$this->codarq."-(float)".$this->sequen) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Chaves Primárias já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Chaves Primárias ($this->codcam."-".$this->codarq."-".$this->sequen) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Chaves Primárias ($this->codcam."-(float)".$this->codarq."-(float)".$this->sequen) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

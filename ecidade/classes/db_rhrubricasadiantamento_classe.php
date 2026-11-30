@@ -93,12 +93,12 @@ class cl_rhrubricasadiantamento {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Rubrica de Adiantamento de 13º Salário ($this->rh262_rubrica_principal."-".$this->rh262_rubrica_adiantamento."-".$this->rh262_instituicao) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Rubrica de Adiantamento de 13º Salário ($this->rh262_rubrica_principal."-(float)".$this->rh262_rubrica_adiantamento."-(float)".$this->rh262_instituicao) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Rubrica de Adiantamento de 13º Salário já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Rubrica de Adiantamento de 13º Salário ($this->rh262_rubrica_principal."-".$this->rh262_rubrica_adiantamento."-".$this->rh262_instituicao) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Rubrica de Adiantamento de 13º Salário ($this->rh262_rubrica_principal."-(float)".$this->rh262_rubrica_adiantamento."-(float)".$this->rh262_instituicao) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

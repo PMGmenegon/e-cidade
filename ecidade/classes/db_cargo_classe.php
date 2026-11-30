@@ -136,12 +136,12 @@ class cl_cargo {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Cargos ($this->r65_anousu."-".$this->r65_mesusu."-".$this->r65_cargo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cargos ($this->r65_anousu."-(float)".$this->r65_mesusu."-(float)".$this->r65_cargo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Cargos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Cargos ($this->r65_anousu."-".$this->r65_mesusu."-".$this->r65_cargo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cargos ($this->r65_anousu."-(float)".$this->r65_mesusu."-(float)".$this->r65_cargo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

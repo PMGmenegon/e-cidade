@@ -105,12 +105,12 @@ class cl_db_userinst {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Instituição do usuário ($this->id_instit."-".$this->id_usuario) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Instituição do usuário ($this->id_instit."-(float)".$this->id_usuario) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Instituição do usuário já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Instituição do usuário ($this->id_instit."-".$this->id_usuario) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Instituição do usuário ($this->id_instit."-(float)".$this->id_usuario) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

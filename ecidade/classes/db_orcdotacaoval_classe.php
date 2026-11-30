@@ -151,12 +151,12 @@ class cl_orcdotacaoval {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Movimentação de dotações ($this->o59_anousu."-".$this->o59_coddoc."-".$this->o59_coddot."-".$this->o59_mes) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Movimentação de dotações ($this->o59_anousu."-(float)".$this->o59_coddoc."-(float)".$this->o59_coddot."-(float)".$this->o59_mes) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Movimentação de dotações já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Movimentação de dotações ($this->o59_anousu."-".$this->o59_coddoc."-".$this->o59_coddot."-".$this->o59_mes) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Movimentação de dotações ($this->o59_anousu."-(float)".$this->o59_coddoc."-(float)".$this->o59_coddot."-(float)".$this->o59_mes) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

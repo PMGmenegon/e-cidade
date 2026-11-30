@@ -276,12 +276,12 @@ class cl_lotacao {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Lotacao ($this->r13_anousu."-".$this->r13_mesusu."-".$this->r13_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Lotacao ($this->r13_anousu."-(float)".$this->r13_mesusu."-(float)".$this->r13_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Lotacao já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Lotacao ($this->r13_anousu."-".$this->r13_mesusu."-".$this->r13_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Lotacao ($this->r13_anousu."-(float)".$this->r13_mesusu."-(float)".$this->r13_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

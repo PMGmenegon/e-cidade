@@ -107,12 +107,12 @@ class cl_conlancamlr {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Lançamentos Automáticos - Previsão ($this->c81_sequen."-".$this->c81_seqtranslr) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Lançamentos Automáticos - Previsão ($this->c81_sequen."-(float)".$this->c81_seqtranslr) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Lançamentos Automáticos - Previsão já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Lançamentos Automáticos - Previsão ($this->c81_sequen."-".$this->c81_seqtranslr) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Lançamentos Automáticos - Previsão ($this->c81_sequen."-(float)".$this->c81_seqtranslr) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

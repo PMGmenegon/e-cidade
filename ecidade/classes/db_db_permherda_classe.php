@@ -107,12 +107,12 @@ class cl_db_permherda {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Herda permissões de usuários ($this->id_usuario."-".$this->id_perfil) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Herda permissões de usuários ($this->id_usuario."-(float)".$this->id_perfil) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Herda permissões de usuários já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Herda permissões de usuários ($this->id_usuario."-".$this->id_perfil) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Herda permissões de usuários ($this->id_usuario."-(float)".$this->id_perfil) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

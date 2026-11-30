@@ -105,12 +105,12 @@ class cl_empageslip {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Slips de agenda ($this->e89_codmov."-".$this->e89_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Slips de agenda ($this->e89_codmov."-(float)".$this->e89_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Slips de agenda já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Slips de agenda ($this->e89_codmov."-".$this->e89_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Slips de agenda ($this->e89_codmov."-(float)".$this->e89_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

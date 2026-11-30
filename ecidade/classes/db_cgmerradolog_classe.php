@@ -112,12 +112,12 @@ class cl_cgmerradolog {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Log do cgm errado ($this->z12_codigo."-".$this->z12_numcgm) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Log do cgm errado ($this->z12_codigo."-(float)".$this->z12_numcgm) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Log do cgm errado já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Log do cgm errado ($this->z12_codigo."-".$this->z12_numcgm) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Log do cgm errado ($this->z12_codigo."-(float)".$this->z12_numcgm) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

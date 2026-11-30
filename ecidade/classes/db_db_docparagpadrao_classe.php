@@ -121,12 +121,12 @@ class cl_db_docparagpadrao {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "ligação entre o documento e os paragrafos padrões ($this->db62_coddoc."-".$this->db62_codparag) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"ligação entre o documento e os paragrafos padrões ($this->db62_coddoc."-(float)".$this->db62_codparag) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "ligação entre o documento e os paragrafos padrões já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "ligação entre o documento e os paragrafos padrões ($this->db62_coddoc."-".$this->db62_codparag) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"ligação entre o documento e os paragrafos padrões ($this->db62_coddoc."-(float)".$this->db62_codparag) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

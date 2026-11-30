@@ -156,12 +156,12 @@ class cl_relrub {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Relatório configurável de rubricas ($this->rh45_codigo."-".$this->rh45_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Relatório configurável de rubricas ($this->rh45_codigo."-(float)".$this->rh45_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Relatório configurável de rubricas já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Relatório configurável de rubricas ($this->rh45_codigo."-".$this->rh45_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Relatório configurável de rubricas ($this->rh45_codigo."-(float)".$this->rh45_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

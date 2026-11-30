@@ -271,7 +271,7 @@ if ($formato == "pdf") {
             }
 
             if ($quebra != $rh25_recurso && $recurso == 's') {
-                if ($quebra != '') {
+                if (($quebra != '' && $quebra !== 0 && $quebra !== 0.0)) {
                     $pdf->ln(1);
                     $pdf->cell(156, $alt, 'Total do Recurso  :  ' . $func_c, "T", 0, "L", 0);
                     $pdf->cell(12, $alt, db_formatar($totq_c, 'f'), "T", 0, "R", 0);
