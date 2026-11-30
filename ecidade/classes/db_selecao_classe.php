@@ -157,12 +157,12 @@ class cl_selecao
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Seleções ($this->r44_selec."-".$this->r44_instit) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"Seleções ($this->r44_selec."-(float)".$this->r44_instit) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Seleções já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Seleções ($this->r44_selec."-".$this->r44_instit) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"Seleções ($this->r44_selec."-(float)".$this->r44_instit) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

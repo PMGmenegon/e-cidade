@@ -221,12 +221,12 @@ class cl_gerfs13 {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Arquivo do 13 salario ($this->r35_anousu."-".$this->r35_mesusu."-".$this->r35_regist."-".$this->r35_rubric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Arquivo do 13 salario ($this->r35_anousu."-(float)".$this->r35_mesusu."-(float)".$this->r35_regist."-(float)".$this->r35_rubric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Arquivo do 13 salario já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Arquivo do 13 salario ($this->r35_anousu."-".$this->r35_mesusu."-".$this->r35_regist."-".$this->r35_rubric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Arquivo do 13 salario ($this->r35_anousu."-(float)".$this->r35_mesusu."-(float)".$this->r35_regist."-(float)".$this->r35_rubric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

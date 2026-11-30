@@ -266,12 +266,12 @@ class cl_rubricas {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Cadastramento dos Codigos ($this->r06_anousu."-".$this->r06_mesusu."-".$this->r06_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastramento dos Codigos ($this->r06_anousu."-(float)".$this->r06_mesusu."-(float)".$this->r06_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Cadastramento dos Codigos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Cadastramento dos Codigos ($this->r06_anousu."-".$this->r06_mesusu."-".$this->r06_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastramento dos Codigos ($this->r06_anousu."-(float)".$this->r06_mesusu."-(float)".$this->r06_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

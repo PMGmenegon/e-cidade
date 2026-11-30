@@ -107,12 +107,12 @@ class cl_pcorcamsol {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Solicitação do orcamento ($this->pc27_codorc."-".$this->pc27_solic) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Solicitação do orcamento ($this->pc27_codorc."-(float)".$this->pc27_solic) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Solicitação do orcamento já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Solicitação do orcamento ($this->pc27_codorc."-".$this->pc27_solic) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Solicitação do orcamento ($this->pc27_codorc."-(float)".$this->pc27_solic) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

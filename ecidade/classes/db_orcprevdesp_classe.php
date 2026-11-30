@@ -165,12 +165,12 @@ class cl_orcprevdesp {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Previsão da despesa ($this->o35_anousu."-".$this->o35_projativ."-".$this->o35_codigo."-".$this->o35_mes) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Previsão da despesa ($this->o35_anousu."-(float)".$this->o35_projativ."-(float)".$this->o35_codigo."-(float)".$this->o35_mes) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Previsão da despesa já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Previsão da despesa ($this->o35_anousu."-".$this->o35_projativ."-".$this->o35_codigo."-".$this->o35_mes) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Previsão da despesa ($this->o35_anousu."-(float)".$this->o35_projativ."-(float)".$this->o35_codigo."-(float)".$this->o35_mes) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

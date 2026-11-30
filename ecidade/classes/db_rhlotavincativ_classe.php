@@ -150,12 +150,12 @@ class cl_rhlotavincativ {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Atividade secundária ($this->rh39_codlotavinc."-".$this->rh39_codelenov) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Atividade secundária ($this->rh39_codlotavinc."-(float)".$this->rh39_codelenov) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Atividade secundária já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Atividade secundária ($this->rh39_codlotavinc."-".$this->rh39_codelenov) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Atividade secundária ($this->rh39_codlotavinc."-(float)".$this->rh39_codelenov) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

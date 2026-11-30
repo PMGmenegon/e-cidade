@@ -221,12 +221,12 @@ class cl_gerfprovs13 {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Financeiro de Provisao de 13o. salario ($this->r94_anousu."-".$this->r94_mesusu."-".$this->r94_regist."-".$this->r94_rubric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Financeiro de Provisao de 13o. salario ($this->r94_anousu."-(float)".$this->r94_mesusu."-(float)".$this->r94_regist."-(float)".$this->r94_rubric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Financeiro de Provisao de 13o. salario já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Financeiro de Provisao de 13o. salario ($this->r94_anousu."-".$this->r94_mesusu."-".$this->r94_regist."-".$this->r94_rubric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Financeiro de Provisao de 13o. salario ($this->r94_anousu."-(float)".$this->r94_mesusu."-(float)".$this->r94_regist."-(float)".$this->r94_rubric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

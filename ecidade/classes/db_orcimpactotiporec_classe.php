@@ -107,12 +107,12 @@ class cl_orcimpactotiporec {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Recursos ($this->o93_codseqimp."-".$this->o93_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Recursos ($this->o93_codseqimp."-(float)".$this->o93_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Recursos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Recursos ($this->o93_codseqimp."-".$this->o93_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Recursos ($this->o93_codseqimp."-(float)".$this->o93_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

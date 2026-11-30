@@ -317,12 +317,12 @@ class cl_rhempfolha {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Arquivo para a geração dos empenhos ($this->rh40_anousu."-".$this->rh40_mesusu."-".$this->rh40_orgao."-".$this->rh40_unidade."-".$this->rh40_projativ."-".$this->rh40_recurso."-".$this->rh40_codele."-".$this->rh40_rubric."-".$this->rh40_siglaarq."-".$this->rh40_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Arquivo para a geração dos empenhos ($this->rh40_anousu."-(float)".$this->rh40_mesusu."-(float)".$this->rh40_orgao."-(float)".$this->rh40_unidade."-(float)".$this->rh40_projativ."-(float)".$this->rh40_recurso."-(float)".$this->rh40_codele."-(float)".$this->rh40_rubric."-(float)".$this->rh40_siglaarq."-(float)".$this->rh40_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Arquivo para a geração dos empenhos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Arquivo para a geração dos empenhos ($this->rh40_anousu."-".$this->rh40_mesusu."-".$this->rh40_orgao."-".$this->rh40_unidade."-".$this->rh40_projativ."-".$this->rh40_recurso."-".$this->rh40_codele."-".$this->rh40_rubric."-".$this->rh40_siglaarq."-".$this->rh40_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Arquivo para a geração dos empenhos ($this->rh40_anousu."-(float)".$this->rh40_mesusu."-(float)".$this->rh40_orgao."-(float)".$this->rh40_unidade."-(float)".$this->rh40_projativ."-(float)".$this->rh40_recurso."-(float)".$this->rh40_codele."-(float)".$this->rh40_rubric."-(float)".$this->rh40_siglaarq."-(float)".$this->rh40_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

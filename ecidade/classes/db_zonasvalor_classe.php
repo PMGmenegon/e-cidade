@@ -135,12 +135,12 @@ class cl_zonasvalor {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Valores por zona fiscal ($this->j51_zona."-".$this->j51_anousu) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Valores por zona fiscal ($this->j51_zona."-(float)".$this->j51_anousu) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Valores por zona fiscal já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Valores por zona fiscal ($this->j51_zona."-".$this->j51_anousu) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Valores por zona fiscal ($this->j51_zona."-(float)".$this->j51_anousu) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

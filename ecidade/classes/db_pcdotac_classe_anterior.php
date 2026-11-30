@@ -178,12 +178,12 @@ class cl_pcdotac {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "dotacoes por item de cada solicitacao ($this->pc13_codigo."-".$this->pc13_anousu."-".$this->pc13_coddot) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"dotacoes por item de cada solicitacao ($this->pc13_codigo."-(float)".$this->pc13_anousu."-(float)".$this->pc13_coddot) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "dotacoes por item de cada solicitacao já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "dotacoes por item de cada solicitacao ($this->pc13_codigo."-".$this->pc13_anousu."-".$this->pc13_coddot) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"dotacoes por item de cada solicitacao ($this->pc13_codigo."-(float)".$this->pc13_anousu."-(float)".$this->pc13_coddot) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

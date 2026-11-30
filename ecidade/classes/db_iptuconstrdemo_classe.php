@@ -226,12 +226,12 @@ class cl_iptuconstrdemo {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Demolição de construção ($this->j60_matric."-".$this->j60_idcons."-".$this->j60_seq) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Demolição de construção ($this->j60_matric."-(float)".$this->j60_idcons."-(float)".$this->j60_seq) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Demolição de construção já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Demolição de construção ($this->j60_matric."-".$this->j60_idcons."-".$this->j60_seq) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Demolição de construção ($this->j60_matric."-(float)".$this->j60_idcons."-(float)".$this->j60_seq) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

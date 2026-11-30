@@ -321,12 +321,12 @@ class cl_ajusteir {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "contem as bases de ir de funcionarios com mais de  ($this->r61_anousu."-".$this->r61_mesusu."-".$this->r61_numcgm."-".$this->r61_rubric."-".$this->r61_regist."-".$this->r61_folha) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"contem as bases de ir de funcionarios com mais de  ($this->r61_anousu."-(float)".$this->r61_mesusu."-(float)".$this->r61_numcgm."-(float)".$this->r61_rubric."-(float)".$this->r61_regist."-(float)".$this->r61_folha) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "contem as bases de ir de funcionarios com mais de  já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "contem as bases de ir de funcionarios com mais de  ($this->r61_anousu."-".$this->r61_mesusu."-".$this->r61_numcgm."-".$this->r61_rubric."-".$this->r61_regist."-".$this->r61_folha) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"contem as bases de ir de funcionarios com mais de  ($this->r61_anousu."-(float)".$this->r61_mesusu."-(float)".$this->r61_numcgm."-(float)".$this->r61_rubric."-(float)".$this->r61_regist."-(float)".$this->r61_folha) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -131,12 +131,12 @@ class cl_aguaconfvenc {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Vencimentos ($this->x33_exerc."-".$this->x33_parcela) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Vencimentos ($this->x33_exerc."-(float)".$this->x33_parcela) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Vencimentos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Vencimentos ($this->x33_exerc."-".$this->x33_parcela) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Vencimentos ($this->x33_exerc."-(float)".$this->x33_parcela) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

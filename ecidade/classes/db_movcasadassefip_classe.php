@@ -137,12 +137,12 @@ class cl_movcasadassefip {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Movimentações Casadas ($this->r67_anousu."-".$this->r67_mesusu."-".$this->r67_afast."-".$this->r67_reto) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Movimentações Casadas ($this->r67_anousu."-(float)".$this->r67_mesusu."-(float)".$this->r67_afast."-(float)".$this->r67_reto) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Movimentações Casadas já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Movimentações Casadas ($this->r67_anousu."-".$this->r67_mesusu."-".$this->r67_afast."-".$this->r67_reto) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Movimentações Casadas ($this->r67_anousu."-(float)".$this->r67_mesusu."-(float)".$this->r67_afast."-(float)".$this->r67_reto) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

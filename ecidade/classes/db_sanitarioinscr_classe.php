@@ -107,12 +107,12 @@ class cl_sanitarioinscr {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Inscricao do sanitario ($this->y18_codsani."-".$this->y18_inscr) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Inscricao do sanitario ($this->y18_codsani."-(float)".$this->y18_inscr) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Inscricao do sanitario já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Inscricao do sanitario ($this->y18_codsani."-".$this->y18_inscr) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Inscricao do sanitario ($this->y18_codsani."-(float)".$this->y18_inscr) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

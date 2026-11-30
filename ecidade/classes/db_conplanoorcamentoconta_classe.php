@@ -195,12 +195,12 @@ class cl_conplanoorcamentoconta {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Conta do Plano Orçamentário ($this->c63_codcon."-".$this->c63_anousu) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Conta do Plano Orçamentário ($this->c63_codcon."-(float)".$this->c63_anousu) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Conta do Plano Orçamentário já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Conta do Plano Orçamentário ($this->c63_codcon."-".$this->c63_anousu) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Conta do Plano Orçamentário ($this->c63_codcon."-(float)".$this->c63_anousu) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

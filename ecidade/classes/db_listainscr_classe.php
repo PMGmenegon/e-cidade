@@ -140,12 +140,12 @@ class cl_listainscr {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "lista das incrições dos escritórios ($this->p12_codigo."-".$this->p12_inscr) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"lista das incrições dos escritórios ($this->p12_codigo."-(float)".$this->p12_inscr) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "lista das incrições dos escritórios já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "lista das incrições dos escritórios ($this->p12_codigo."-".$this->p12_inscr) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"lista das incrições dos escritórios ($this->p12_codigo."-(float)".$this->p12_inscr) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

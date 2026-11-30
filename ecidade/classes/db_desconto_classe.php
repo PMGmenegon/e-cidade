@@ -150,12 +150,12 @@ class cl_desconto {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Cadastro dos Descontos ($this->r27_anousu."-".$this->r27_mesusu."-".$this->r27_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastro dos Descontos ($this->r27_anousu."-(float)".$this->r27_mesusu."-(float)".$this->r27_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Cadastro dos Descontos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Cadastro dos Descontos ($this->r27_anousu."-".$this->r27_mesusu."-".$this->r27_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastro dos Descontos ($this->r27_anousu."-(float)".$this->r27_mesusu."-(float)".$this->r27_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

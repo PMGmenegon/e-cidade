@@ -239,12 +239,12 @@ class cl_padroes {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Cadastramento dos Padroes ($this->r02_anousu."-".$this->r02_mesusu."-".$this->r02_regime."-".$this->r02_codigo."-".$this->r02_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastramento dos Padroes ($this->r02_anousu."-(float)".$this->r02_mesusu."-(float)".$this->r02_regime."-(float)".$this->r02_codigo."-(float)".$this->r02_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Cadastramento dos Padroes já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Cadastramento dos Padroes ($this->r02_anousu."-".$this->r02_mesusu."-".$this->r02_regime."-".$this->r02_codigo."-".$this->r02_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastramento dos Padroes ($this->r02_anousu."-(float)".$this->r02_mesusu."-(float)".$this->r02_regime."-(float)".$this->r02_codigo."-(float)".$this->r02_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

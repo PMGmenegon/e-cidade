@@ -159,12 +159,12 @@ class cl_sanibaixa {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "sanibaixa ($this->y81_codsani."-".$this->y81_seq) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"sanibaixa ($this->y81_codsani."-(float)".$this->y81_seq) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "sanibaixa já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "sanibaixa ($this->y81_codsani."-".$this->y81_seq) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"sanibaixa ($this->y81_codsani."-(float)".$this->y81_seq) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

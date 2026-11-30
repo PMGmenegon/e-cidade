@@ -131,12 +131,12 @@ class cl_aguabasevenc {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "aguabasevenc ($this->x27_matric."-".$this->x27_parcela) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"aguabasevenc ($this->x27_matric."-(float)".$this->x27_parcela) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "aguabasevenc já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "aguabasevenc ($this->x27_matric."-".$this->x27_parcela) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"aguabasevenc ($this->x27_matric."-(float)".$this->x27_parcela) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

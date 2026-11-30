@@ -154,12 +154,12 @@ class cl_reposic {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Reposicao Salarial ($this->r64_anousu."-".$this->r64_mesusu."-".$this->r64_regist."-".$this->r64_subpes) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Reposicao Salarial ($this->r64_anousu."-(float)".$this->r64_mesusu."-(float)".$this->r64_regist."-(float)".$this->r64_subpes) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Reposicao Salarial já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Reposicao Salarial ($this->r64_anousu."-".$this->r64_mesusu."-".$this->r64_regist."-".$this->r64_subpes) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Reposicao Salarial ($this->r64_anousu."-(float)".$this->r64_mesusu."-(float)".$this->r64_regist."-(float)".$this->r64_subpes) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -152,12 +152,12 @@ class cl_basesr {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Interliga o arquivo bases com as rubricas          ($this->r09_anousu."-".$this->r09_mesusu."-".$this->r09_base."-".$this->r09_rubric."-".$this->r09_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Interliga o arquivo bases com as rubricas          ($this->r09_anousu."-(float)".$this->r09_mesusu."-(float)".$this->r09_base."-(float)".$this->r09_rubric."-(float)".$this->r09_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Interliga o arquivo bases com as rubricas          já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Interliga o arquivo bases com as rubricas          ($this->r09_anousu."-".$this->r09_mesusu."-".$this->r09_base."-".$this->r09_rubric."-".$this->r09_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Interliga o arquivo bases com as rubricas          ($this->r09_anousu."-(float)".$this->r09_mesusu."-(float)".$this->r09_base."-(float)".$this->r09_rubric."-(float)".$this->r09_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

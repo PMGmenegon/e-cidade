@@ -107,12 +107,12 @@ class cl_issvardiv {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Variavel importado para divida ($this->q19_coddiv."-".$this->q19_issvar) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Variavel importado para divida ($this->q19_coddiv."-(float)".$this->q19_issvar) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Variavel importado para divida já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Variavel importado para divida ($this->q19_coddiv."-".$this->q19_issvar) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Variavel importado para divida ($this->q19_coddiv."-(float)".$this->q19_issvar) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

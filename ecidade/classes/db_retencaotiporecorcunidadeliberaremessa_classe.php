@@ -99,12 +99,12 @@ class cl_retencaotiporecorcunidadeliberaremessa
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Libera Unidade para Configurar Retenção na Agenda ($this->e287_orgao."-".$this->e287_unidade."-".$this->e287_instituicao) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"Libera Unidade para Configurar Retenção na Agenda ($this->e287_orgao."-(float)".$this->e287_unidade."-(float)".$this->e287_instituicao) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Libera Unidade para Configurar Retenção na Agenda já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Libera Unidade para Configurar Retenção na Agenda ($this->e287_orgao."-".$this->e287_unidade."-".$this->e287_instituicao) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"Libera Unidade para Configurar Retenção na Agenda ($this->e287_orgao."-(float)".$this->e287_unidade."-(float)".$this->e287_instituicao) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

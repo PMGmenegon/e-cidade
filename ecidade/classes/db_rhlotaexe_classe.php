@@ -135,12 +135,12 @@ class cl_rhlotaexe {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Lotações analíticas ($this->rh26_anousu."-".$this->rh26_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Lotações analíticas ($this->rh26_anousu."-(float)".$this->rh26_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Lotações analíticas já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Lotações analíticas ($this->rh26_anousu."-".$this->rh26_codigo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Lotações analíticas ($this->rh26_anousu."-(float)".$this->rh26_codigo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

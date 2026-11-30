@@ -107,12 +107,12 @@ class cl_issvarlev {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Issvar dos Levantamentos ($this->q18_codigo."-".$this->q18_codlev) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Issvar dos Levantamentos ($this->q18_codigo."-(float)".$this->q18_codlev) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Issvar dos Levantamentos já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Issvar dos Levantamentos ($this->q18_codigo."-".$this->q18_codlev) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Issvar dos Levantamentos ($this->q18_codigo."-(float)".$this->q18_codlev) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

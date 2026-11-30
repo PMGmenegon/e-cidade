@@ -151,12 +151,12 @@ class cl_rhpeslota {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Lotação dos Funcionários ($this->rh10_anousu."-".$this->rh10_mesusu."-".$this->rh10_regist."-".$this->rh10_lotac) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Lotação dos Funcionários ($this->rh10_anousu."-(float)".$this->rh10_mesusu."-(float)".$this->rh10_regist."-(float)".$this->rh10_lotac) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Lotação dos Funcionários já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Lotação dos Funcionários ($this->rh10_anousu."-".$this->rh10_mesusu."-".$this->rh10_regist."-".$this->rh10_lotac) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Lotação dos Funcionários ($this->rh10_anousu."-(float)".$this->rh10_mesusu."-(float)".$this->rh10_regist."-(float)".$this->rh10_lotac) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

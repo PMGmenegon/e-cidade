@@ -236,12 +236,12 @@ class cl_gerffer {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Financeiro de Ferias ($this->r31_anousu."-".$this->r31_mesusu."-".$this->r31_regist."-".$this->r31_rubric."-".$this->r31_tpp) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Financeiro de Ferias ($this->r31_anousu."-(float)".$this->r31_mesusu."-(float)".$this->r31_regist."-(float)".$this->r31_rubric."-(float)".$this->r31_tpp) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Financeiro de Ferias já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Financeiro de Ferias ($this->r31_anousu."-".$this->r31_mesusu."-".$this->r31_regist."-".$this->r31_rubric."-".$this->r31_tpp) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Financeiro de Ferias ($this->r31_anousu."-(float)".$this->r31_mesusu."-(float)".$this->r31_regist."-(float)".$this->r31_rubric."-(float)".$this->r31_tpp) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

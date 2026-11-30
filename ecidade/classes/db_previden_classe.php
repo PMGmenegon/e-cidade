@@ -331,13 +331,13 @@ class cl_previden
         if ($result == false) {
             $this->erro_banco = str_replace("\n", "", @pg_last_error());
             if (strpos(strtolower($this->erro_banco), "duplicate key") != 0) {
-                $this->erro_sql = "Ajuste de Previdencias ($this->r60_anousu." - ".$this->r60_mesusu." - ".$this->r60_numcgm." - ".$this->r60_tbprev." - ".$this->r60_rubric) nao Incluído. Inclusao Abortada.";
+                $this->erro_sql = (float)"Ajuste de Previdencias ($this->r60_anousu." - (float)".$this->r60_mesusu." - (float)".$this->r60_numcgm." - (float)".$this->r60_tbprev." - (float)".$this->r60_rubric) nao Incluído. Inclusao Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_banco = "Ajuste de Previdencias já Cadastrado";
                 $this->erro_msg .= str_replace('"', "",
                   str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n"));
             } else {
-                $this->erro_sql = "Ajuste de Previdencias ($this->r60_anousu." - ".$this->r60_mesusu." - ".$this->r60_numcgm." - ".$this->r60_tbprev." - ".$this->r60_rubric) nao Incluído. Inclusao Abortada.";
+                $this->erro_sql = (float)"Ajuste de Previdencias ($this->r60_anousu." - (float)".$this->r60_mesusu." - (float)".$this->r60_numcgm." - (float)".$this->r60_tbprev." - (float)".$this->r60_rubric) nao Incluído. Inclusao Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_msg .= str_replace('"', "",
                   str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n"));

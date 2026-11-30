@@ -160,12 +160,12 @@ class cl_orcsuplemval
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Valor das Suplementações ($this->o47_codsup."-".$this->o47_anousu."-".$this->o47_coddot) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"Valor das Suplementações ($this->o47_codsup."-(float)".$this->o47_anousu."-(float)".$this->o47_coddot) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Valor das Suplementações já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Valor das Suplementações ($this->o47_codsup."-".$this->o47_anousu."-".$this->o47_coddot) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"Valor das Suplementações ($this->o47_codsup."-(float)".$this->o47_anousu."-(float)".$this->o47_coddot) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

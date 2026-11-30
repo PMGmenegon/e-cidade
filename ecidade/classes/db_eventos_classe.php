@@ -185,12 +185,12 @@ class cl_eventos {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Cadastramento dos Eventos                          ($this->r26_anousu."-".$this->r26_mesusu."-".$this->r26_regist."-".$this->r26_evento) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastramento dos Eventos                          ($this->r26_anousu."-(float)".$this->r26_mesusu."-(float)".$this->r26_regist."-(float)".$this->r26_evento) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Cadastramento dos Eventos                          já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Cadastramento dos Eventos                          ($this->r26_anousu."-".$this->r26_mesusu."-".$this->r26_regist."-".$this->r26_evento) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastramento dos Eventos                          ($this->r26_anousu."-(float)".$this->r26_mesusu."-(float)".$this->r26_regist."-(float)".$this->r26_evento) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

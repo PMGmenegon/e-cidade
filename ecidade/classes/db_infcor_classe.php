@@ -230,12 +230,12 @@ class cl_infcor {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Valores da Planilha de Atualização ($this->i04_codigo."-".$this->i04_seq) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Valores da Planilha de Atualização ($this->i04_codigo."-(float)".$this->i04_seq) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Valores da Planilha de Atualização já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Valores da Planilha de Atualização ($this->i04_codigo."-".$this->i04_seq) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Valores da Planilha de Atualização ($this->i04_codigo."-(float)".$this->i04_seq) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

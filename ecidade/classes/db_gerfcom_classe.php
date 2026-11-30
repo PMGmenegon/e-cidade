@@ -221,12 +221,12 @@ class cl_gerfcom {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Calculo da folha complementar ($this->r48_anousu."-".$this->r48_mesusu."-".$this->r48_regist."-".$this->r48_rubric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Calculo da folha complementar ($this->r48_anousu."-(float)".$this->r48_mesusu."-(float)".$this->r48_regist."-(float)".$this->r48_rubric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Calculo da folha complementar já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Calculo da folha complementar ($this->r48_anousu."-".$this->r48_mesusu."-".$this->r48_regist."-".$this->r48_rubric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Calculo da folha complementar ($this->r48_anousu."-(float)".$this->r48_mesusu."-(float)".$this->r48_regist."-(float)".$this->r48_rubric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

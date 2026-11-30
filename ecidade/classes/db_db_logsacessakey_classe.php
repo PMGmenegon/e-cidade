@@ -121,12 +121,12 @@ class cl_db_logsacessakey {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Chave dos logs de acesso ($this->codsequen."-".$this->codcam) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Chave dos logs de acesso ($this->codsequen."-(float)".$this->codcam) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Chave dos logs de acesso já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Chave dos logs de acesso ($this->codsequen."-".$this->codcam) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Chave dos logs de acesso ($this->codsequen."-(float)".$this->codcam) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

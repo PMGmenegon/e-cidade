@@ -247,12 +247,12 @@ class cl_estmun {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "estmun ($this->anousu."-".$this->cgcter) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"estmun ($this->anousu."-(float)".$this->cgcter) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "estmun já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "estmun ($this->anousu."-".$this->cgcter) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"estmun ($this->anousu."-(float)".$this->cgcter) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -107,12 +107,12 @@ class cl_db_depusuemp {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Departamentos e permissões ($this->db22_codperm."-".$this->db22_coddepto) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Departamentos e permissões ($this->db22_codperm."-(float)".$this->db22_coddepto) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Departamentos e permissões já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Departamentos e permissões ($this->db22_codperm."-".$this->db22_coddepto) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Departamentos e permissões ($this->db22_codperm."-(float)".$this->db22_coddepto) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -136,12 +136,12 @@ class cl_rhrubelementoprinc {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Elemento de despesa default da rubrica. ($this->rh24_rubric."-".$this->rh4_codele."-".$this->rh24_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Elemento de despesa default da rubrica. ($this->rh24_rubric."-(float)".$this->rh4_codele."-(float)".$this->rh24_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Elemento de despesa default da rubrica. já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Elemento de despesa default da rubrica. ($this->rh24_rubric."-".$this->rh4_codele."-".$this->rh24_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Elemento de despesa default da rubrica. ($this->rh24_rubric."-(float)".$this->rh4_codele."-(float)".$this->rh24_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

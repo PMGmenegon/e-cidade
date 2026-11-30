@@ -166,12 +166,12 @@ class cl_arrebanco {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = " ($this->k00_numpre."-".$this->k00_numpar."-".$this->k00_codbco."-".$this->k00_codage."-".$this->k00_numbco) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)" ($this->k00_numpre."-(float)".$this->k00_numpar."-(float)".$this->k00_codbco."-(float)".$this->k00_codage."-(float)".$this->k00_numbco) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = " já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = " ($this->k00_numpre."-".$this->k00_numpar."-".$this->k00_codbco."-".$this->k00_codage."-".$this->k00_numbco) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)" ($this->k00_numpre."-(float)".$this->k00_numpar."-(float)".$this->k00_codbco."-(float)".$this->k00_codage."-(float)".$this->k00_numbco) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

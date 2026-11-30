@@ -121,12 +121,12 @@ class cl_db_depusu {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Departamento de Usuário ($this->id_usuario."-".$this->coddepto) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Departamento de Usuário ($this->id_usuario."-(float)".$this->coddepto) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Departamento de Usuário já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Departamento de Usuário ($this->id_usuario."-".$this->coddepto) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Departamento de Usuário ($this->id_usuario."-(float)".$this->coddepto) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

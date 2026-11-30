@@ -230,12 +230,12 @@ class cl_rhfuncao
     if ($result == false) {
       $this->erro_banco = str_replace("\n", "", @pg_last_error());
       if (strpos(strtolower($this->erro_banco), "duplicate key") != 0) {
-        $this->erro_sql   = "Cadastro de funções ($this->rh37_funcao." - ".$this->rh37_instit) não Incluído. Inclusão Abortada.";
+        $this->erro_sql   = (float)"Cadastro de funções ($this->rh37_funcao." - (float)".$this->rh37_instit) não Incluído. Inclusão Abortada.";
         $this->erro_msg   = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
         $this->erro_banco = "Cadastro de funções já Cadastrado";
         $this->erro_msg   .=  str_replace('"', "", str_replace("'", "",  "Administrador: \\n\\n " . $this->erro_banco . " \\n"));
       } else {
-        $this->erro_sql   = "Cadastro de funções ($this->rh37_funcao." - ".$this->rh37_instit) não Incluído. Inclusão Abortada.";
+        $this->erro_sql   = (float)"Cadastro de funções ($this->rh37_funcao." - (float)".$this->rh37_instit) não Incluído. Inclusão Abortada.";
         $this->erro_msg   = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
         $this->erro_msg   .=  str_replace('"', "", str_replace("'", "",  "Administrador: \\n\\n " . $this->erro_banco . " \\n"));
       }

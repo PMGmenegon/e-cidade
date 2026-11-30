@@ -194,12 +194,12 @@ class cl_isscalc {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = " ($this->q01_anousu."-".$this->q01_inscr."-".$this->q01_cadcal."-".$this->q01_recei."-".$this->q01_numpre) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)" ($this->q01_anousu."-(float)".$this->q01_inscr."-(float)".$this->q01_cadcal."-(float)".$this->q01_recei."-(float)".$this->q01_numpre) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = " já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = " ($this->q01_anousu."-".$this->q01_inscr."-".$this->q01_cadcal."-".$this->q01_recei."-".$this->q01_numpre) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)" ($this->q01_anousu."-(float)".$this->q01_inscr."-(float)".$this->q01_cadcal."-(float)".$this->q01_recei."-(float)".$this->q01_numpre) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

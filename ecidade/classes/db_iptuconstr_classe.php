@@ -297,12 +297,12 @@ class cl_iptuconstr {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = " ($this->j39_matric."-".$this->j39_idcons) nao Inclu�do. Inclusao Abortada.";
+         $this->erro_sql   = (float)" ($this->j39_matric."-(float)".$this->j39_idcons) nao Inclu�do. Inclusao Abortada.";
          $this->erro_msg   = "Usu�rio: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = " j� Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = " ($this->j39_matric."-".$this->j39_idcons) nao Inclu�do. Inclusao Abortada.";
+         $this->erro_sql   = (float)" ($this->j39_matric."-(float)".$this->j39_idcons) nao Inclu�do. Inclusao Abortada.";
          $this->erro_msg   = "Usu�rio: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

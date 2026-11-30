@@ -107,12 +107,12 @@ class cl_empord {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Moviemto ordem ($this->e82_codmov."-".$this->e82_codord) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Moviemto ordem ($this->e82_codmov."-(float)".$this->e82_codord) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Moviemto ordem já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Moviemto ordem ($this->e82_codmov."-".$this->e82_codord) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Moviemto ordem ($this->e82_codmov."-(float)".$this->e82_codord) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -207,12 +207,12 @@ class cl_empautitem
         if ($result == false) {
             $this->erro_banco = str_replace("\n", "", @pg_last_error());
             if (strpos(strtolower($this->erro_banco), "duplicate key") != 0) {
-                $this->erro_sql = "Itens empenho ($this->e55_autori." - ".$this->e55_sequen) não Incluído. Inclusão Abortada.";
+                $this->erro_sql = (float)"Itens empenho ($this->e55_autori." - (float)".$this->e55_sequen) não Incluído. Inclusão Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_banco = "Itens empenho já Cadastrado";
                 $this->erro_msg .= str_replace('"', "", str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n"));
             } else {
-                $this->erro_sql = "Itens empenho ($this->e55_autori." - ".$this->e55_sequen) não Incluído. Inclusão Abortada.";
+                $this->erro_sql = (float)"Itens empenho ($this->e55_autori." - (float)".$this->e55_sequen) não Incluído. Inclusão Abortada.";
                 $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
                 $this->erro_msg .= str_replace('"', "", str_replace("'", "", "Administrador: \\n\\n " . $this->erro_banco . " \\n"));
             }

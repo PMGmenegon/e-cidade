@@ -152,12 +152,12 @@ class cl_efetiv {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Efetividade do funcionario                         ($this->r57_anousu."-".$this->r57_mesusu."-".$this->r57_codrel."-".$this->r57_regist."-".$this->r57_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Efetividade do funcionario                         ($this->r57_anousu."-(float)".$this->r57_mesusu."-(float)".$this->r57_codrel."-(float)".$this->r57_regist."-(float)".$this->r57_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Efetividade do funcionario                         já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Efetividade do funcionario                         ($this->r57_anousu."-".$this->r57_mesusu."-".$this->r57_codrel."-".$this->r57_regist."-".$this->r57_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Efetividade do funcionario                         ($this->r57_anousu."-(float)".$this->r57_mesusu."-(float)".$this->r57_codrel."-(float)".$this->r57_regist."-(float)".$this->r57_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

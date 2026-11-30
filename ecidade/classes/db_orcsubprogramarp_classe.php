@@ -135,12 +135,12 @@ class cl_orcsubprogramarp {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Subprogramas dos anos anteriores a 2005 ($this->o32_anousu."-".$this->o32_subprog) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Subprogramas dos anos anteriores a 2005 ($this->o32_anousu."-(float)".$this->o32_subprog) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Subprogramas dos anos anteriores a 2005 já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Subprogramas dos anos anteriores a 2005 ($this->o32_anousu."-".$this->o32_subprog) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Subprogramas dos anos anteriores a 2005 ($this->o32_anousu."-(float)".$this->o32_subprog) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

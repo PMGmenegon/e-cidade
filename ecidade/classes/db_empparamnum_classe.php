@@ -121,12 +121,12 @@ class cl_empparamnum {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Número do empenho ($this->e29_anousu."-".$this->e29_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Número do empenho ($this->e29_anousu."-(float)".$this->e29_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Número do empenho já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Número do empenho ($this->e29_anousu."-".$this->e29_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Número do empenho ($this->e29_anousu."-(float)".$this->e29_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -236,12 +236,12 @@ class cl_gerfres {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Calculo da Rescisao ($this->r20_anousu."-".$this->r20_mesusu."-".$this->r20_regist."-".$this->r20_rubric."-".$this->r20_tpp) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Calculo da Rescisao ($this->r20_anousu."-(float)".$this->r20_mesusu."-(float)".$this->r20_regist."-(float)".$this->r20_rubric."-(float)".$this->r20_tpp) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Calculo da Rescisao já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Calculo da Rescisao ($this->r20_anousu."-".$this->r20_mesusu."-".$this->r20_regist."-".$this->r20_rubric."-".$this->r20_tpp) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Calculo da Rescisao ($this->r20_anousu."-(float)".$this->r20_mesusu."-(float)".$this->r20_regist."-(float)".$this->r20_rubric."-(float)".$this->r20_tpp) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

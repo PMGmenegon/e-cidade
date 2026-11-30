@@ -150,12 +150,12 @@ class cl_conplanoexesaldo {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Saldos das contas por exercicio e mes ($this->c68_anousu."-".$this->c68_reduz."-".$this->c68_mes) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Saldos das contas por exercicio e mes ($this->c68_anousu."-(float)".$this->c68_reduz."-(float)".$this->c68_mes) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Saldos das contas por exercicio e mes já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Saldos das contas por exercicio e mes ($this->c68_anousu."-".$this->c68_reduz."-".$this->c68_mes) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Saldos das contas por exercicio e mes ($this->c68_anousu."-(float)".$this->c68_reduz."-(float)".$this->c68_mes) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

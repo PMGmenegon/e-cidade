@@ -95,12 +95,12 @@ class cl_fis_retauto {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql    = "retauto ($this->pl11_autoold."-".$this->pl11_autoret) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql    = (float)"retauto ($this->pl11_autoold."-(float)".$this->pl11_autoret) nao Incluído. Inclusao Abortada.";
          $this->erro_msg    = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco  = "Processo Fiscal já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql    = "retauto ($this->pl11_autoold."-".$this->pl11_autoold) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql    = (float)"retauto ($this->pl11_autoold."-(float)".$this->pl11_autoold) nao Incluído. Inclusao Abortada.";
          $this->erro_msg    = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

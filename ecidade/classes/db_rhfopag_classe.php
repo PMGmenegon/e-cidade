@@ -149,12 +149,12 @@ class cl_rhfopag {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "cadastro dos funcionarios com PIS-PASEP ($this->rh66_regist."-".$this->rh66_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"cadastro dos funcionarios com PIS-PASEP ($this->rh66_regist."-(float)".$this->rh66_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "cadastro dos funcionarios com PIS-PASEP já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "cadastro dos funcionarios com PIS-PASEP ($this->rh66_regist."-".$this->rh66_instit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"cadastro dos funcionarios com PIS-PASEP ($this->rh66_regist."-(float)".$this->rh66_instit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

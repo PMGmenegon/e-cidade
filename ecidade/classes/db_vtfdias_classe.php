@@ -219,12 +219,12 @@ class cl_vtfdias {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Dias de Vale Transporte ($this->r63_anousu."-".$this->r63_mesusu."-".$this->r63_regist."-".$this->r63_vale."-".$this->r63_difere."-".$this->r63_dia) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Dias de Vale Transporte ($this->r63_anousu."-(float)".$this->r63_mesusu."-(float)".$this->r63_regist."-(float)".$this->r63_vale."-(float)".$this->r63_difere."-(float)".$this->r63_dia) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Dias de Vale Transporte já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Dias de Vale Transporte ($this->r63_anousu."-".$this->r63_mesusu."-".$this->r63_regist."-".$this->r63_vale."-".$this->r63_difere."-".$this->r63_dia) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Dias de Vale Transporte ($this->r63_anousu."-(float)".$this->r63_mesusu."-(float)".$this->r63_regist."-(float)".$this->r63_vale."-(float)".$this->r63_difere."-(float)".$this->r63_dia) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

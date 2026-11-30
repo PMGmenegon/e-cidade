@@ -135,12 +135,12 @@ public function incluir ($y42_codnoti,$y42_receit){
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "fiscalrec ($this->y42_codnoti."-".$this->y42_receit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"fiscalrec ($this->y42_codnoti."-(float)".$this->y42_receit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "fiscalrec já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "fiscalrec ($this->y42_codnoti."-".$this->y42_receit) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"fiscalrec ($this->y42_codnoti."-(float)".$this->y42_receit) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

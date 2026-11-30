@@ -155,12 +155,12 @@ class cl_cadtipoparcdeb {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Tipos de débitos  que a regra de parcelamento usa ($this->k41_cadtipoparc."-".$this->k41_arretipo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Tipos de débitos  que a regra de parcelamento usa ($this->k41_cadtipoparc."-(float)".$this->k41_arretipo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Tipos de débitos  que a regra de parcelamento usa já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Tipos de débitos  que a regra de parcelamento usa ($this->k41_cadtipoparc."-".$this->k41_arretipo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Tipos de débitos  que a regra de parcelamento usa ($this->k41_cadtipoparc."-(float)".$this->k41_arretipo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

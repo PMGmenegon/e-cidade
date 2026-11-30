@@ -107,12 +107,12 @@ class cl_pctipoelemento {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Tipo de Elemento ($this->pc06_codtipo."-".$this->pc06_codele) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Tipo de Elemento ($this->pc06_codtipo."-(float)".$this->pc06_codele) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Tipo de Elemento já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Tipo de Elemento ($this->pc06_codtipo."-".$this->pc06_codele) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Tipo de Elemento ($this->pc06_codtipo."-(float)".$this->pc06_codele) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

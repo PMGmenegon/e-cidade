@@ -98,12 +98,12 @@ class cl_fis_fiscalprocrecvinculo {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "fiscalprocrecvinculo ($this->py45_procprinc."-".$this->py45_procsec) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"fiscalprocrecvinculo ($this->py45_procprinc."-(float)".$this->py45_procsec) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "fiscalprocrecvinculo já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "fiscalprocrecvinculo ($this->py45_procprinc."-".$this->py45_procsec) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"fiscalprocrecvinculo ($this->py45_procprinc."-(float)".$this->py45_procsec) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

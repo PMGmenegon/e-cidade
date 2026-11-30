@@ -147,12 +147,12 @@ class cl_vacinasaplicadas {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Vacinas Aplicadas ($this->sd08_c_vacina."-".$this->sd08_i_unidade."-".$this->sd08_i_cgm."-".$this->sd08_d_data) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Vacinas Aplicadas ($this->sd08_c_vacina."-(float)".$this->sd08_i_unidade."-(float)".$this->sd08_i_cgm."-(float)".$this->sd08_d_data) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Vacinas Aplicadas já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Vacinas Aplicadas ($this->sd08_c_vacina."-".$this->sd08_i_unidade."-".$this->sd08_i_cgm."-".$this->sd08_d_data) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Vacinas Aplicadas ($this->sd08_c_vacina."-(float)".$this->sd08_i_unidade."-(float)".$this->sd08_i_cgm."-(float)".$this->sd08_d_data) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -107,12 +107,12 @@ class cl_fis_lancultandam {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "ultimo andamento do lanc ($this->nl20_codlanc."-".$this->nl20_codandam) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"ultimo andamento do lanc ($this->nl20_codlanc."-(float)".$this->nl20_codandam) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "ultimo andamento do lanc já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "ultimo andamento do lanc ($this->nl20_codlanc."-".$this->nl20_codandam) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"ultimo andamento do lanc ($this->nl20_codlanc."-(float)".$this->nl20_codandam) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

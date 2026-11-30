@@ -135,12 +135,12 @@ class cl_cepestadosfaixa {
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Cadastro de Estados Faixa  ($this->cp04_sigla."-".$this->cp04_faixa) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastro de Estados Faixa  ($this->cp04_sigla."-(float)".$this->cp04_faixa) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Cadastro de Estados Faixa  já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Cadastro de Estados Faixa  ($this->cp04_sigla."-".$this->cp04_faixa) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Cadastro de Estados Faixa  ($this->cp04_sigla."-(float)".$this->cp04_faixa) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

@@ -495,12 +495,12 @@ class cl_rescisao
      if($result==false){ 
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Parametros de Rescisao ($this->r59_anousu."-".$this->r59_mesusu."-".$this->r59_regime."-".$this->r59_causa."-".$this->r59_caub."-".$this->r59_menos1."-".$this->r59_instit) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"Parametros de Rescisao ($this->r59_anousu."-(float)".$this->r59_mesusu."-(float)".$this->r59_regime."-(float)".$this->r59_causa."-(float)".$this->r59_caub."-(float)".$this->r59_menos1."-(float)".$this->r59_instit) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Parametros de Rescisao já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Parametros de Rescisao ($this->r59_anousu."-".$this->r59_mesusu."-".$this->r59_regime."-".$this->r59_causa."-".$this->r59_caub."-".$this->r59_menos1."-".$this->r59_instit) não Incluído. Inclusão Abortada.";
+         $this->erro_sql   = (float)"Parametros de Rescisao ($this->r59_anousu."-(float)".$this->r59_mesusu."-(float)".$this->r59_regime."-(float)".$this->r59_causa."-(float)".$this->r59_caub."-(float)".$this->r59_menos1."-(float)".$this->r59_instit) não Incluído. Inclusão Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

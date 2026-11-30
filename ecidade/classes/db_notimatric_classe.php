@@ -107,12 +107,12 @@ class cl_notimatric {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "Notificacao com as matriculas ($this->k55_notifica."-".$this->k55_matric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Notificacao com as matriculas ($this->k55_notifica."-(float)".$this->k55_matric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "Notificacao com as matriculas já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "Notificacao com as matriculas ($this->k55_notifica."-".$this->k55_matric) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"Notificacao com as matriculas ($this->k55_notifica."-(float)".$this->k55_matric) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

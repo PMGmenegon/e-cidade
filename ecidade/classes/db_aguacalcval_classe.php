@@ -121,12 +121,12 @@ class cl_aguacalcval {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "aguacalcval ($this->x23_codcalc."-".$this->x23_codconsumotipo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"aguacalcval ($this->x23_codcalc."-(float)".$this->x23_codconsumotipo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "aguacalcval já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "aguacalcval ($this->x23_codcalc."-".$this->x23_codconsumotipo) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"aguacalcval ($this->x23_codcalc."-(float)".$this->x23_codconsumotipo) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }

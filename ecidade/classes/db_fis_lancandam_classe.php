@@ -107,12 +107,12 @@ class cl_fis_lancandam {
      if($result==false){
        $this->erro_banco = str_replace("\n","",@pg_last_error());
        if( strpos(strtolower($this->erro_banco),"duplicate key") != 0 ){
-         $this->erro_sql   = "lancandam ($this->nl19_codlanc."-".$this->nl19_codandam) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"lancandam ($this->nl19_codlanc."-(float)".$this->nl19_codandam) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_banco = "lancandam já Cadastrado";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }else{
-         $this->erro_sql   = "lancandam ($this->nl19_codlanc."-".$this->nl19_codandam) nao Incluído. Inclusao Abortada.";
+         $this->erro_sql   = (float)"lancandam ($this->nl19_codlanc."-(float)".$this->nl19_codandam) nao Incluído. Inclusao Abortada.";
          $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
          $this->erro_msg   .=  str_replace('"',"",str_replace("'","",  "Administrador: \\n\\n ".$this->erro_banco." \\n"));
        }
