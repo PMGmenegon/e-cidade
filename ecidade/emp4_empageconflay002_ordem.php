@@ -198,7 +198,7 @@ function js_calcula(campo){
 		  if($clempagemod->numrows > 0 ){
 		    db_fieldsmemory($result03,0);
 		  }
-		  if($c63_banco == ""){
+		  if($c63_banco === 0 || $c63_banco == ""){
 	              $disab03 = true;
 		    
 		  }else if(    (str_pad($e84_layout, 3, "0", STR_PAD_LEFT) != $c63_banco)   ){
