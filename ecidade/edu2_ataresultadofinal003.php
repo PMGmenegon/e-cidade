@@ -652,7 +652,7 @@ function corpoPdf(FPDF $oPdf, Turma $oTurma, $oFiltroRelatorio, $aAlunosComBaixa
                                                 $nValorFaltas = $iTotalDeAulasDadas - $iNumeroFaltas;
                                                 break;
                                         }
-                                        if ($nValorFaltas == '') {
+                                        if ($nValorFaltas === '') {
                                             $nValorFaltas = '-';
                                         }
                                     }

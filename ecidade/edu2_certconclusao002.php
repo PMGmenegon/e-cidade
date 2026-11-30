@@ -726,7 +726,7 @@ for ($iContPrincipal = 0; $iContPrincipal < $iLinhasAluno; $iContPrincipal++) {
     $oPdf->Cell(8, $iAltura, $oDadosDisciplina->ed11_c_abrev, "LR", 0, "C", $lCor);
     $oPdf->SetFont('arial', '', 6);
     $oPdf->Cell(10, $iAltura, ($oDadosDisciplina->ed65_c_situacao != "CONCLUÍDO") ? "Amparo" :
-                ($sResultado == "" ? "-" : $sResultado), "LR", 0, "C", $lCor);
+                ($sResultado === null || $sResultado === '' ? "-" : $sResultado), "LR", 0, "C", $lCor);
     $oPdf->SetFont('arial', '', 7);
     $oPdf->Cell(10, $iAltura, $oDadosDisciplina->ed65_i_qtdch == "" ? "0" : 
                               $oDadosDisciplina->ed65_i_qtdch, "LR", 0, "C", $lCor);
