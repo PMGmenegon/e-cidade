@@ -112,6 +112,7 @@ sessão de login usado nos testes).
 | --- | --- | --- |
 | `teste_phar.php` | testa o `PHPExcel.phar` (carrega as classes e gera um XLS para comparar o md5 entre os runtimes) | 12ª lacuna, RH |
 | `valida_token.php` | confere se um token do Passport antigo é aceito pelo `league/oauth2-server` novo | migração do Laravel |
+| `agata_pdf.py` | pede um relatório Agata com parâmetros no 7.4 e no 8.5 com a mesma sessão, segue o redirecionamento até o arquivo gerado e compara tipo, páginas e texto (`pdftotext`, datas normalizadas); só lê, mas o relatório precisa de dados no banco | `dbagata/`, issue #31 (`docs/registro/dbagata.md`) |
 
 ## Conferência manual do verificador
 
