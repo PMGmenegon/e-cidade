@@ -73,11 +73,11 @@ class cl_fis_lanctipobaixaprocproc
     public function atualizacampos($exclusao = false)
     {
         if (!$exclusao) {
-            $this->nl25_sequencial = ($this->nl25_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["nl25_sequencial"]:$this->nl25_sequencial);
-            $this->nl25_baixaproc = ($this->nl25_baixaproc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl25_baixaproc"]:$this->nl25_baixaproc);
-            $this->nl25_processo = ($this->nl25_processo == ""?@$GLOBALS["HTTP_POST_VARS"]["nl25_processo"]:$this->nl25_processo);
+            $this->nl25_sequencial = ($this->nl25_sequencial === 0 || $this->nl25_sequencial === 0.0 || $this->nl25_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["nl25_sequencial"]:$this->nl25_sequencial);
+            $this->nl25_baixaproc = ($this->nl25_baixaproc === 0 || $this->nl25_baixaproc === 0.0 || $this->nl25_baixaproc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl25_baixaproc"]:$this->nl25_baixaproc);
+            $this->nl25_processo = ($this->nl25_processo === 0 || $this->nl25_processo === 0.0 || $this->nl25_processo == ""?@$GLOBALS["HTTP_POST_VARS"]["nl25_processo"]:$this->nl25_processo);
         } else {
-            $this->nl25_sequencial = ($this->nl25_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["nl25_sequencial"]:$this->nl25_sequencial);
+            $this->nl25_sequencial = ($this->nl25_sequencial === 0 || $this->nl25_sequencial === 0.0 || $this->nl25_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["nl25_sequencial"]:$this->nl25_sequencial);
         }
     }
    // funcao para inclusao

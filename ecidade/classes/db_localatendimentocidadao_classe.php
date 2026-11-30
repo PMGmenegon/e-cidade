@@ -76,10 +76,10 @@ class cl_localatendimentocidadao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->as17_sequencial = ($this->as17_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_sequencial"]:$this->as17_sequencial);
-       $this->as17_localatendimentosocial = ($this->as17_localatendimentosocial == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_localatendimentosocial"]:$this->as17_localatendimentosocial);
-       $this->as17_cidadao = ($this->as17_cidadao == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_cidadao"]:$this->as17_cidadao);
-       $this->as17_cidadao_seq = ($this->as17_cidadao_seq == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_cidadao_seq"]:$this->as17_cidadao_seq);
+       $this->as17_sequencial = ($this->as17_sequencial === 0 || $this->as17_sequencial === 0.0 || $this->as17_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_sequencial"]:$this->as17_sequencial);
+       $this->as17_localatendimentosocial = ($this->as17_localatendimentosocial === 0 || $this->as17_localatendimentosocial === 0.0 || $this->as17_localatendimentosocial == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_localatendimentosocial"]:$this->as17_localatendimentosocial);
+       $this->as17_cidadao = ($this->as17_cidadao === 0 || $this->as17_cidadao === 0.0 || $this->as17_cidadao == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_cidadao"]:$this->as17_cidadao);
+       $this->as17_cidadao_seq = ($this->as17_cidadao_seq === 0 || $this->as17_cidadao_seq === 0.0 || $this->as17_cidadao_seq == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_cidadao_seq"]:$this->as17_cidadao_seq);
        if($this->as17_fimatendimento == ""){
          $this->as17_fimatendimento_dia = ($this->as17_fimatendimento_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_fimatendimento_dia"]:$this->as17_fimatendimento_dia);
          $this->as17_fimatendimento_mes = ($this->as17_fimatendimento_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_fimatendimento_mes"]:$this->as17_fimatendimento_mes);
@@ -89,7 +89,7 @@ class cl_localatendimentocidadao {
          }
        }
      }else{
-       $this->as17_sequencial = ($this->as17_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_sequencial"]:$this->as17_sequencial);
+       $this->as17_sequencial = ($this->as17_sequencial === 0 || $this->as17_sequencial === 0.0 || $this->as17_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["as17_sequencial"]:$this->as17_sequencial);
      }
    }
    // funcao para inclusao
@@ -149,7 +149,7 @@ class cl_localatendimentocidadao {
          $this->as17_sequencial = $as17_sequencial;
        }
      }
-     if(($this->as17_sequencial == null) || ($this->as17_sequencial == "") ){
+     if(($this->as17_sequencial == null) || ($this->as17_sequencial === 0 || $this->as17_sequencial === 0.0 || $this->as17_sequencial == "") ){
        $this->erro_sql = " Campo as17_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

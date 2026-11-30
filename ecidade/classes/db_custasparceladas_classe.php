@@ -49,13 +49,13 @@ class cl_custasparceladas
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->ar58_sequencial = ($this->ar58_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_sequencial"]:$this->ar58_sequencial);
-       $this->ar58_processoforo = ($this->ar58_processoforo == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_processoforo"]:$this->ar58_processoforo);
-       $this->ar58_parcelamento = ($this->ar58_parcelamento == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_parcelamento"]:$this->ar58_parcelamento);
-       $this->ar58_taxa = ($this->ar58_taxa == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_taxa"]:$this->ar58_taxa);
-       $this->ar58_valor = ($this->ar58_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_valor"]:$this->ar58_valor);
+       $this->ar58_sequencial = ($this->ar58_sequencial === 0 || $this->ar58_sequencial === 0.0 || $this->ar58_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_sequencial"]:$this->ar58_sequencial);
+       $this->ar58_processoforo = ($this->ar58_processoforo === 0 || $this->ar58_processoforo === 0.0 || $this->ar58_processoforo == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_processoforo"]:$this->ar58_processoforo);
+       $this->ar58_parcelamento = ($this->ar58_parcelamento === 0 || $this->ar58_parcelamento === 0.0 || $this->ar58_parcelamento == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_parcelamento"]:$this->ar58_parcelamento);
+       $this->ar58_taxa = ($this->ar58_taxa === 0 || $this->ar58_taxa === 0.0 || $this->ar58_taxa == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_taxa"]:$this->ar58_taxa);
+       $this->ar58_valor = ($this->ar58_valor === 0 || $this->ar58_valor === 0.0 || $this->ar58_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_valor"]:$this->ar58_valor);
      }else{
-       $this->ar58_sequencial = ($this->ar58_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_sequencial"]:$this->ar58_sequencial);
+       $this->ar58_sequencial = ($this->ar58_sequencial === 0 || $this->ar58_sequencial === 0.0 || $this->ar58_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ar58_sequencial"]:$this->ar58_sequencial);
      }
    }
 

@@ -67,10 +67,10 @@ class cl_lotecemitloc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->cm32_i_codigo = ($this->cm32_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["cm32_i_codigo"]:$this->cm32_i_codigo);
-       $this->cm32_i_lotecemit = ($this->cm32_i_lotecemit == ""?@$GLOBALS["HTTP_POST_VARS"]["cm32_i_lotecemit"]:$this->cm32_i_lotecemit);
+       $this->cm32_i_codigo = ($this->cm32_i_codigo === 0 || $this->cm32_i_codigo === 0.0 || $this->cm32_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["cm32_i_codigo"]:$this->cm32_i_codigo);
+       $this->cm32_i_lotecemit = ($this->cm32_i_lotecemit === 0 || $this->cm32_i_lotecemit === 0.0 || $this->cm32_i_lotecemit == ""?@$GLOBALS["HTTP_POST_VARS"]["cm32_i_lotecemit"]:$this->cm32_i_lotecemit);
      }else{
-       $this->cm32_i_codigo = ($this->cm32_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["cm32_i_codigo"]:$this->cm32_i_codigo);
+       $this->cm32_i_codigo = ($this->cm32_i_codigo === 0 || $this->cm32_i_codigo === 0.0 || $this->cm32_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["cm32_i_codigo"]:$this->cm32_i_codigo);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_lotecemitloc {
          $this->cm32_i_codigo = $cm32_i_codigo;
        }
      }
-     if(($this->cm32_i_codigo == null) || ($this->cm32_i_codigo == "") ){
+     if(($this->cm32_i_codigo == null) || ($this->cm32_i_codigo === 0 || $this->cm32_i_codigo === 0.0 || $this->cm32_i_codigo == "") ){
        $this->erro_sql = " Campo cm32_i_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

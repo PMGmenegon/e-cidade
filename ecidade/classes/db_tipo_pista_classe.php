@@ -69,11 +69,11 @@ class cl_tipo_pista {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr03_id = ($this->tr03_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr03_id"]:$this->tr03_id);
+       $this->tr03_id = ($this->tr03_id === 0 || $this->tr03_id === 0.0 || $this->tr03_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr03_id"]:$this->tr03_id);
        $this->tr03_sigla = ($this->tr03_sigla == ""?@$GLOBALS["HTTP_POST_VARS"]["tr03_sigla"]:$this->tr03_sigla);
        $this->tr03_descr = ($this->tr03_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["tr03_descr"]:$this->tr03_descr);
      }else{
-       $this->tr03_id = ($this->tr03_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr03_id"]:$this->tr03_id);
+       $this->tr03_id = ($this->tr03_id === 0 || $this->tr03_id === 0.0 || $this->tr03_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr03_id"]:$this->tr03_id);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_tipo_pista {
          $this->tr03_id = $tr03_id;
        }
      }
-     if(($this->tr03_id == null) || ($this->tr03_id == "") ){
+     if(($this->tr03_id == null) || ($this->tr03_id === 0 || $this->tr03_id === 0.0 || $this->tr03_id == "") ){
        $this->erro_sql = " Campo tr03_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

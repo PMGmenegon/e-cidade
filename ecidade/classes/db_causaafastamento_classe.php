@@ -69,11 +69,11 @@ class cl_causaafastamento {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh115_sequencial = ($this->rh115_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh115_sequencial"]:$this->rh115_sequencial);
+       $this->rh115_sequencial = ($this->rh115_sequencial === 0 || $this->rh115_sequencial === 0.0 || $this->rh115_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh115_sequencial"]:$this->rh115_sequencial);
        $this->rh115_sigla = ($this->rh115_sigla == ""?@$GLOBALS["HTTP_POST_VARS"]["rh115_sigla"]:$this->rh115_sigla);
        $this->rh115_descricao = ($this->rh115_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["rh115_descricao"]:$this->rh115_descricao);
      }else{
-       $this->rh115_sequencial = ($this->rh115_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh115_sequencial"]:$this->rh115_sequencial);
+       $this->rh115_sequencial = ($this->rh115_sequencial === 0 || $this->rh115_sequencial === 0.0 || $this->rh115_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh115_sequencial"]:$this->rh115_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_causaafastamento {
          $this->rh115_sequencial = $rh115_sequencial;
        }
      }
-     if(($this->rh115_sequencial == null) || ($this->rh115_sequencial == "") ){
+     if(($this->rh115_sequencial == null) || ($this->rh115_sequencial === 0 || $this->rh115_sequencial === 0.0 || $this->rh115_sequencial == "") ){
        $this->erro_sql = " Campo rh115_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

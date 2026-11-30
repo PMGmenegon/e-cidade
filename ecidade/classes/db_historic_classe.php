@@ -71,13 +71,13 @@ class cl_historic {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r25_anousu = ($this->r25_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_anousu"]:$this->r25_anousu);
-       $this->r25_mesusu = ($this->r25_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_mesusu"]:$this->r25_mesusu);
+       $this->r25_anousu = ($this->r25_anousu === 0 || $this->r25_anousu === 0.0 || $this->r25_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_anousu"]:$this->r25_anousu);
+       $this->r25_mesusu = ($this->r25_mesusu === 0 || $this->r25_mesusu === 0.0 || $this->r25_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_mesusu"]:$this->r25_mesusu);
        $this->r25_codigo = ($this->r25_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_codigo"]:$this->r25_codigo);
        $this->r25_descr = ($this->r25_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_descr"]:$this->r25_descr);
      }else{
-       $this->r25_anousu = ($this->r25_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_anousu"]:$this->r25_anousu);
-       $this->r25_mesusu = ($this->r25_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_mesusu"]:$this->r25_mesusu);
+       $this->r25_anousu = ($this->r25_anousu === 0 || $this->r25_anousu === 0.0 || $this->r25_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_anousu"]:$this->r25_anousu);
+       $this->r25_mesusu = ($this->r25_mesusu === 0 || $this->r25_mesusu === 0.0 || $this->r25_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_mesusu"]:$this->r25_mesusu);
        $this->r25_codigo = ($this->r25_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r25_codigo"]:$this->r25_codigo);
      }
    }
@@ -96,7 +96,7 @@ class cl_historic {
        $this->r25_anousu = $r25_anousu;
        $this->r25_mesusu = $r25_mesusu;
        $this->r25_codigo = $r25_codigo;
-     if(($this->r25_anousu == null) || ($this->r25_anousu == "") ){
+     if(($this->r25_anousu == null) || ($this->r25_anousu === 0 || $this->r25_anousu === 0.0 || $this->r25_anousu == "") ){
        $this->erro_sql = " Campo r25_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -104,7 +104,7 @@ class cl_historic {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r25_mesusu == null) || ($this->r25_mesusu == "") ){
+     if(($this->r25_mesusu == null) || ($this->r25_mesusu === 0 || $this->r25_mesusu === 0.0 || $this->r25_mesusu == "") ){
        $this->erro_sql = " Campo r25_mesusu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

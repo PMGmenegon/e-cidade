@@ -71,12 +71,12 @@ class cl_matordemalmox {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->m56_sequencial = ($this->m56_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m56_sequencial"]:$this->m56_sequencial);
-       $this->m56_codordem = ($this->m56_codordem == ""?@$GLOBALS["HTTP_POST_VARS"]["m56_codordem"]:$this->m56_codordem);
-       $this->m56_almox = ($this->m56_almox == ""?@$GLOBALS["HTTP_POST_VARS"]["m56_almox"]:$this->m56_almox);
-       $this->m56_departlanc = ($this->m56_departlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["m56_departlanc"]:$this->m56_departlanc);
+       $this->m56_sequencial = ($this->m56_sequencial === 0 || $this->m56_sequencial === 0.0 || $this->m56_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m56_sequencial"]:$this->m56_sequencial);
+       $this->m56_codordem = ($this->m56_codordem === 0 || $this->m56_codordem === 0.0 || $this->m56_codordem == ""?@$GLOBALS["HTTP_POST_VARS"]["m56_codordem"]:$this->m56_codordem);
+       $this->m56_almox = ($this->m56_almox === 0 || $this->m56_almox === 0.0 || $this->m56_almox == ""?@$GLOBALS["HTTP_POST_VARS"]["m56_almox"]:$this->m56_almox);
+       $this->m56_departlanc = ($this->m56_departlanc === 0 || $this->m56_departlanc === 0.0 || $this->m56_departlanc == ""?@$GLOBALS["HTTP_POST_VARS"]["m56_departlanc"]:$this->m56_departlanc);
      }else{
-       $this->m56_sequencial = ($this->m56_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m56_sequencial"]:$this->m56_sequencial);
+       $this->m56_sequencial = ($this->m56_sequencial === 0 || $this->m56_sequencial === 0.0 || $this->m56_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m56_sequencial"]:$this->m56_sequencial);
      }
    }
    // funcao para inclusao
@@ -133,7 +133,7 @@ class cl_matordemalmox {
          $this->m56_sequencial = $m56_sequencial;
        }
      }
-     if(($this->m56_sequencial == null) || ($this->m56_sequencial == "") ){
+     if(($this->m56_sequencial == null) || ($this->m56_sequencial === 0 || $this->m56_sequencial === 0.0 || $this->m56_sequencial == "") ){
        $this->erro_sql = " Campo m56_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

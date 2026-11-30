@@ -73,14 +73,14 @@ class cl_desconto {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r27_anousu = ($this->r27_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_anousu"]:$this->r27_anousu);
-       $this->r27_mesusu = ($this->r27_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_mesusu"]:$this->r27_mesusu);
+       $this->r27_anousu = ($this->r27_anousu === 0 || $this->r27_anousu === 0.0 || $this->r27_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_anousu"]:$this->r27_anousu);
+       $this->r27_mesusu = ($this->r27_mesusu === 0 || $this->r27_mesusu === 0.0 || $this->r27_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_mesusu"]:$this->r27_mesusu);
        $this->r27_codigo = ($this->r27_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_codigo"]:$this->r27_codigo);
        $this->r27_descr = ($this->r27_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_descr"]:$this->r27_descr);
-       $this->r27_valor = ($this->r27_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_valor"]:$this->r27_valor);
+       $this->r27_valor = ($this->r27_valor === 0 || $this->r27_valor === 0.0 || $this->r27_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_valor"]:$this->r27_valor);
      }else{
-       $this->r27_anousu = ($this->r27_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_anousu"]:$this->r27_anousu);
-       $this->r27_mesusu = ($this->r27_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_mesusu"]:$this->r27_mesusu);
+       $this->r27_anousu = ($this->r27_anousu === 0 || $this->r27_anousu === 0.0 || $this->r27_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_anousu"]:$this->r27_anousu);
+       $this->r27_mesusu = ($this->r27_mesusu === 0 || $this->r27_mesusu === 0.0 || $this->r27_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_mesusu"]:$this->r27_mesusu);
        $this->r27_codigo = ($this->r27_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r27_codigo"]:$this->r27_codigo);
      }
    }
@@ -108,7 +108,7 @@ class cl_desconto {
        $this->r27_anousu = $r27_anousu;
        $this->r27_mesusu = $r27_mesusu;
        $this->r27_codigo = $r27_codigo;
-     if(($this->r27_anousu == null) || ($this->r27_anousu == "") ){
+     if(($this->r27_anousu == null) || ($this->r27_anousu === 0 || $this->r27_anousu === 0.0 || $this->r27_anousu == "") ){
        $this->erro_sql = " Campo r27_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -116,7 +116,7 @@ class cl_desconto {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r27_mesusu == null) || ($this->r27_mesusu == "") ){
+     if(($this->r27_mesusu == null) || ($this->r27_mesusu === 0 || $this->r27_mesusu === 0.0 || $this->r27_mesusu == "") ){
        $this->erro_sql = " Campo r27_mesusu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

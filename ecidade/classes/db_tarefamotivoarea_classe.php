@@ -71,12 +71,12 @@ class cl_tarefamotivoarea {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at33_sequencial = ($this->at33_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at33_sequencial"]:$this->at33_sequencial);
-       $this->at33_tarefacadmotivo = ($this->at33_tarefacadmotivo == ""?@$GLOBALS["HTTP_POST_VARS"]["at33_tarefacadmotivo"]:$this->at33_tarefacadmotivo);
-       $this->at33_atendcadarea = ($this->at33_atendcadarea == ""?@$GLOBALS["HTTP_POST_VARS"]["at33_atendcadarea"]:$this->at33_atendcadarea);
-       $this->at33_proced = ($this->at33_proced == ""?@$GLOBALS["HTTP_POST_VARS"]["at33_proced"]:$this->at33_proced);
+       $this->at33_sequencial = ($this->at33_sequencial === 0 || $this->at33_sequencial === 0.0 || $this->at33_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at33_sequencial"]:$this->at33_sequencial);
+       $this->at33_tarefacadmotivo = ($this->at33_tarefacadmotivo === 0 || $this->at33_tarefacadmotivo === 0.0 || $this->at33_tarefacadmotivo == ""?@$GLOBALS["HTTP_POST_VARS"]["at33_tarefacadmotivo"]:$this->at33_tarefacadmotivo);
+       $this->at33_atendcadarea = ($this->at33_atendcadarea === 0 || $this->at33_atendcadarea === 0.0 || $this->at33_atendcadarea == ""?@$GLOBALS["HTTP_POST_VARS"]["at33_atendcadarea"]:$this->at33_atendcadarea);
+       $this->at33_proced = ($this->at33_proced === 0 || $this->at33_proced === 0.0 || $this->at33_proced == ""?@$GLOBALS["HTTP_POST_VARS"]["at33_proced"]:$this->at33_proced);
      }else{
-       $this->at33_sequencial = ($this->at33_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at33_sequencial"]:$this->at33_sequencial);
+       $this->at33_sequencial = ($this->at33_sequencial === 0 || $this->at33_sequencial === 0.0 || $this->at33_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at33_sequencial"]:$this->at33_sequencial);
      }
    }
    // funcao para inclusao
@@ -133,7 +133,7 @@ class cl_tarefamotivoarea {
          $this->at33_sequencial = $at33_sequencial; 
        }
      }
-     if(($this->at33_sequencial == null) || ($this->at33_sequencial == "") ){ 
+     if(($this->at33_sequencial == null) || ($this->at33_sequencial === 0 || $this->at33_sequencial === 0.0 || $this->at33_sequencial == "") ){ 
        $this->erro_sql = " Campo at33_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

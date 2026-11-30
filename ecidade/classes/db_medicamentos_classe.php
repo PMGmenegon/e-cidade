@@ -45,11 +45,11 @@ class cl_medicamentos
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->fa58_codigo = ($this->fa58_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa58_codigo"]:$this->fa58_codigo);
+       $this->fa58_codigo = ($this->fa58_codigo === 0 || $this->fa58_codigo === 0.0 || $this->fa58_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa58_codigo"]:$this->fa58_codigo);
        $this->fa58_catmat = ($this->fa58_catmat == ""?@$GLOBALS["HTTP_POST_VARS"]["fa58_catmat"]:$this->fa58_catmat);
        $this->fa58_descricao = ($this->fa58_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["fa58_descricao"]:$this->fa58_descricao);
      }else{
-       $this->fa58_codigo = ($this->fa58_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa58_codigo"]:$this->fa58_codigo);
+       $this->fa58_codigo = ($this->fa58_codigo === 0 || $this->fa58_codigo === 0.0 || $this->fa58_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa58_codigo"]:$this->fa58_codigo);
      }
    }
 
@@ -98,7 +98,7 @@ class cl_medicamentos
          $this->fa58_codigo = $fa58_codigo; 
        }
      }
-     if(($this->fa58_codigo == null) || ($this->fa58_codigo == "") ){ 
+     if(($this->fa58_codigo == null) || ($this->fa58_codigo === 0 || $this->fa58_codigo === 0.0 || $this->fa58_codigo == "") ){ 
        $this->erro_sql = " Campo fa58_codigo não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

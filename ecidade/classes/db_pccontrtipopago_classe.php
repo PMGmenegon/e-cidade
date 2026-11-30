@@ -69,7 +69,7 @@ class cl_pccontrtipopago {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->p77_codpago = ($this->p77_codpago == ""?@$GLOBALS["HTTP_POST_VARS"]["p77_codpago"]:$this->p77_codpago);
+       $this->p77_codpago = ($this->p77_codpago === 0 || $this->p77_codpago === 0.0 || $this->p77_codpago == ""?@$GLOBALS["HTTP_POST_VARS"]["p77_codpago"]:$this->p77_codpago);
        $this->p77_descrpago = ($this->p77_descrpago == ""?@$GLOBALS["HTTP_POST_VARS"]["p77_descrpago"]:$this->p77_descrpago);
        $this->p77_tipo = ($this->p77_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["p77_tipo"]:$this->p77_tipo);
      }else{

@@ -59,12 +59,12 @@ class cl_lotelancamentos
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao == false) {
-            $this->c160_codigo = ($this->c160_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["c160_codigo"] : $this->c160_codigo);
-            $this->c160_exercicio = ($this->c160_exercicio == "" ? @$GLOBALS["HTTP_POST_VARS"]["c160_exercicio"] : $this->c160_exercicio);
-            $this->c160_instituicao = ($this->c160_instituicao == "" ? @$GLOBALS["HTTP_POST_VARS"]["c160_instituicao"] : $this->c160_instituicao);
+            $this->c160_codigo = ($this->c160_codigo === 0 || $this->c160_codigo === 0.0 || $this->c160_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["c160_codigo"] : $this->c160_codigo);
+            $this->c160_exercicio = ($this->c160_exercicio === 0 || $this->c160_exercicio === 0.0 || $this->c160_exercicio == "" ? @$GLOBALS["HTTP_POST_VARS"]["c160_exercicio"] : $this->c160_exercicio);
+            $this->c160_instituicao = ($this->c160_instituicao === 0 || $this->c160_instituicao === 0.0 || $this->c160_instituicao == "" ? @$GLOBALS["HTTP_POST_VARS"]["c160_instituicao"] : $this->c160_instituicao);
             $this->c160_lote = ($this->c160_lote == "" ? @$GLOBALS["HTTP_POST_VARS"]["c160_lote"] : $this->c160_lote);
         } else {
-            $this->c160_codigo = ($this->c160_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["c160_codigo"] : $this->c160_codigo);
+            $this->c160_codigo = ($this->c160_codigo === 0 || $this->c160_codigo === 0.0 || $this->c160_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["c160_codigo"] : $this->c160_codigo);
         }
 
         $data = new \DateTime();
@@ -130,7 +130,7 @@ class cl_lotelancamentos
                 $this->c160_codigo = $c160_codigo;
             }
         }
-        if (($this->c160_codigo == null) || ($this->c160_codigo == "")) {
+        if (($this->c160_codigo == null) || ($this->c160_codigo === 0 || $this->c160_codigo === 0.0 || $this->c160_codigo == "")) {
             $this->erro_sql = " Campo c160_codigo não declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";

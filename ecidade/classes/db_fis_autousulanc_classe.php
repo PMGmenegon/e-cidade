@@ -69,12 +69,12 @@ class cl_fis_autousulanc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->nl14_codauto = ($this->nl14_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl14_codauto"]:$this->nl14_codauto);
-       $this->nl14_id_usuario = ($this->nl14_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["nl14_id_usuario"]:$this->nl14_id_usuario);
+       $this->nl14_codauto = ($this->nl14_codauto === 0 || $this->nl14_codauto === 0.0 || $this->nl14_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl14_codauto"]:$this->nl14_codauto);
+       $this->nl14_id_usuario = ($this->nl14_id_usuario === 0 || $this->nl14_id_usuario === 0.0 || $this->nl14_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["nl14_id_usuario"]:$this->nl14_id_usuario);
        $this->nl14_obs = ($this->nl14_obs == ""?@$GLOBALS["HTTP_POST_VARS"]["nl14_obs"]:$this->nl14_obs);
      }else{
-       $this->nl14_codauto = ($this->nl14_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl14_codauto"]:$this->nl14_codauto);
-       $this->nl14_id_usuario = ($this->nl14_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["nl14_id_usuario"]:$this->nl14_id_usuario);
+       $this->nl14_codauto = ($this->nl14_codauto === 0 || $this->nl14_codauto === 0.0 || $this->nl14_codauto == ""?@$GLOBALS["HTTP_POST_VARS"]["nl14_codauto"]:$this->nl14_codauto);
+       $this->nl14_id_usuario = ($this->nl14_id_usuario === 0 || $this->nl14_id_usuario === 0.0 || $this->nl14_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["nl14_id_usuario"]:$this->nl14_id_usuario);
      }
    }
    // funcao para inclusao
@@ -82,7 +82,7 @@ class cl_fis_autousulanc {
       $this->atualizacampos();
        $this->nl14_codauto = $nl14_codauto;
        $this->nl14_id_usuario = $nl14_id_usuario;
-     if(($this->nl14_codauto == null) || ($this->nl14_codauto == "") ){
+     if(($this->nl14_codauto == null) || ($this->nl14_codauto === 0 || $this->nl14_codauto === 0.0 || $this->nl14_codauto == "") ){
        $this->erro_sql = " Campo nl14_codauto nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -90,7 +90,7 @@ class cl_fis_autousulanc {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->nl14_id_usuario == null) || ($this->nl14_id_usuario == "") ){
+     if(($this->nl14_id_usuario == null) || ($this->nl14_id_usuario === 0 || $this->nl14_id_usuario === 0.0 || $this->nl14_id_usuario == "") ){
        $this->erro_sql = " Campo nl14_id_usuario nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -67,7 +67,7 @@ class cl_tipserv {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->u10_codigo = ($this->u10_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["u10_codigo"]:$this->u10_codigo);
+       $this->u10_codigo = ($this->u10_codigo === 0 || $this->u10_codigo === 0.0 || $this->u10_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["u10_codigo"]:$this->u10_codigo);
        $this->u10_descr = ($this->u10_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["u10_descr"]:$this->u10_descr);
      }else{
      }

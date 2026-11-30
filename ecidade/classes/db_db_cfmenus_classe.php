@@ -108,29 +108,29 @@ class cl_db_cfmenus {
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
        $this->verthoriz = ($this->verthoriz == ""?@$GLOBALS["HTTP_POST_VARS"]["verthoriz"]:$this->verthoriz);
-       $this->espmenuprinc = ($this->espmenuprinc == ""?@$GLOBALS["HTTP_POST_VARS"]["espmenuprinc"]:$this->espmenuprinc);
+       $this->espmenuprinc = ($this->espmenuprinc === 0 || $this->espmenuprinc === 0.0 || $this->espmenuprinc == ""?@$GLOBALS["HTTP_POST_VARS"]["espmenuprinc"]:$this->espmenuprinc);
        $this->fonte = ($this->fonte == ""?@$GLOBALS["HTTP_POST_VARS"]["fonte"]:$this->fonte);
-       $this->fontetam = ($this->fontetam == ""?@$GLOBALS["HTTP_POST_VARS"]["fontetam"]:$this->fontetam);
+       $this->fontetam = ($this->fontetam === 0 || $this->fontetam === 0.0 || $this->fontetam == ""?@$GLOBALS["HTTP_POST_VARS"]["fontetam"]:$this->fontetam);
        $this->negrito = ($this->negrito == ""?@$GLOBALS["HTTP_POST_VARS"]["negrito"]:$this->negrito);
        $this->italico = ($this->italico == ""?@$GLOBALS["HTTP_POST_VARS"]["italico"]:$this->italico);
-       $this->largborda = ($this->largborda == ""?@$GLOBALS["HTTP_POST_VARS"]["largborda"]:$this->largborda);
+       $this->largborda = ($this->largborda === 0 || $this->largborda === 0.0 || $this->largborda == ""?@$GLOBALS["HTTP_POST_VARS"]["largborda"]:$this->largborda);
        $this->corborda = ($this->corborda == ""?@$GLOBALS["HTTP_POST_VARS"]["corborda"]:$this->corborda);
-       $this->altmenuprinc = ($this->altmenuprinc == ""?@$GLOBALS["HTTP_POST_VARS"]["altmenuprinc"]:$this->altmenuprinc);
-       $this->largmenuprinc = ($this->largmenuprinc == ""?@$GLOBALS["HTTP_POST_VARS"]["largmenuprinc"]:$this->largmenuprinc);
+       $this->altmenuprinc = ($this->altmenuprinc === 0 || $this->altmenuprinc === 0.0 || $this->altmenuprinc == ""?@$GLOBALS["HTTP_POST_VARS"]["altmenuprinc"]:$this->altmenuprinc);
+       $this->largmenuprinc = ($this->largmenuprinc === 0 || $this->largmenuprinc === 0.0 || $this->largmenuprinc == ""?@$GLOBALS["HTTP_POST_VARS"]["largmenuprinc"]:$this->largmenuprinc);
        $this->corfundomenuprinc = ($this->corfundomenuprinc == ""?@$GLOBALS["HTTP_POST_VARS"]["corfundomenuprinc"]:$this->corfundomenuprinc);
        $this->corfontemenuprinc = ($this->corfontemenuprinc == ""?@$GLOBALS["HTTP_POST_VARS"]["corfontemenuprinc"]:$this->corfontemenuprinc);
        $this->corfontemenuprincover = ($this->corfontemenuprincover == ""?@$GLOBALS["HTTP_POST_VARS"]["corfontemenuprincover"]:$this->corfontemenuprincover);
-       $this->altmenu = ($this->altmenu == ""?@$GLOBALS["HTTP_POST_VARS"]["altmenu"]:$this->altmenu);
-       $this->largmenu = ($this->largmenu == ""?@$GLOBALS["HTTP_POST_VARS"]["largmenu"]:$this->largmenu);
+       $this->altmenu = ($this->altmenu === 0 || $this->altmenu === 0.0 || $this->altmenu == ""?@$GLOBALS["HTTP_POST_VARS"]["altmenu"]:$this->altmenu);
+       $this->largmenu = ($this->largmenu === 0 || $this->largmenu === 0.0 || $this->largmenu == ""?@$GLOBALS["HTTP_POST_VARS"]["largmenu"]:$this->largmenu);
        $this->corfundomenu = ($this->corfundomenu == ""?@$GLOBALS["HTTP_POST_VARS"]["corfundomenu"]:$this->corfundomenu);
        $this->corfundoover = ($this->corfundoover == ""?@$GLOBALS["HTTP_POST_VARS"]["corfundoover"]:$this->corfundoover);
        $this->corfontemenu = ($this->corfontemenu == ""?@$GLOBALS["HTTP_POST_VARS"]["corfontemenu"]:$this->corfontemenu);
        $this->corfontemenuover = ($this->corfontemenuover == ""?@$GLOBALS["HTTP_POST_VARS"]["corfontemenuover"]:$this->corfontemenuover);
-       $this->posx = ($this->posx == ""?@$GLOBALS["HTTP_POST_VARS"]["posx"]:$this->posx);
-       $this->posy = ($this->posy == ""?@$GLOBALS["HTTP_POST_VARS"]["posy"]:$this->posy);
-       $this->id_usuario = ($this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
+       $this->posx = ($this->posx === 0 || $this->posx === 0.0 || $this->posx == ""?@$GLOBALS["HTTP_POST_VARS"]["posx"]:$this->posx);
+       $this->posy = ($this->posy === 0 || $this->posy === 0.0 || $this->posy == ""?@$GLOBALS["HTTP_POST_VARS"]["posy"]:$this->posy);
+       $this->id_usuario = ($this->id_usuario === 0 || $this->id_usuario === 0.0 || $this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
      }else{
-       $this->id_usuario = ($this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
+       $this->id_usuario = ($this->id_usuario === 0 || $this->id_usuario === 0.0 || $this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
      }
    }
    // funcao para inclusao
@@ -326,7 +326,7 @@ class cl_db_cfmenus {
        return false;
      }
        $this->id_usuario = $id_usuario; 
-     if(($this->id_usuario == null) || ($this->id_usuario == "") ){ 
+     if(($this->id_usuario == null) || ($this->id_usuario === 0 || $this->id_usuario === 0.0 || $this->id_usuario == "") ){ 
        $this->erro_sql = " Campo id_usuario nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

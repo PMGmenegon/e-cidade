@@ -67,11 +67,11 @@ class cl_perimp {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->d51_usuario = ($this->d51_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["d51_usuario"]:$this->d51_usuario);
-       $this->d51_impres = ($this->d51_impres == ""?@$GLOBALS["HTTP_POST_VARS"]["d51_impres"]:$this->d51_impres);
+       $this->d51_usuario = ($this->d51_usuario === 0 || $this->d51_usuario === 0.0 || $this->d51_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["d51_usuario"]:$this->d51_usuario);
+       $this->d51_impres = ($this->d51_impres === 0 || $this->d51_impres === 0.0 || $this->d51_impres == ""?@$GLOBALS["HTTP_POST_VARS"]["d51_impres"]:$this->d51_impres);
      }else{
-       $this->d51_usuario = ($this->d51_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["d51_usuario"]:$this->d51_usuario);
-       $this->d51_impres = ($this->d51_impres == ""?@$GLOBALS["HTTP_POST_VARS"]["d51_impres"]:$this->d51_impres);
+       $this->d51_usuario = ($this->d51_usuario === 0 || $this->d51_usuario === 0.0 || $this->d51_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["d51_usuario"]:$this->d51_usuario);
+       $this->d51_impres = ($this->d51_impres === 0 || $this->d51_impres === 0.0 || $this->d51_impres == ""?@$GLOBALS["HTTP_POST_VARS"]["d51_impres"]:$this->d51_impres);
      }
    }
    // funcao para inclusao
@@ -79,7 +79,7 @@ class cl_perimp {
       $this->atualizacampos();
        $this->d51_usuario = $d51_usuario; 
        $this->d51_impres = $d51_impres; 
-     if(($this->d51_usuario == null) || ($this->d51_usuario == "") ){ 
+     if(($this->d51_usuario == null) || ($this->d51_usuario === 0 || $this->d51_usuario === 0.0 || $this->d51_usuario == "") ){ 
        $this->erro_sql = " Campo d51_usuario nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -87,7 +87,7 @@ class cl_perimp {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->d51_impres == null) || ($this->d51_impres == "") ){ 
+     if(($this->d51_impres == null) || ($this->d51_impres === 0 || $this->d51_impres === 0.0 || $this->d51_impres == "") ){ 
        $this->erro_sql = " Campo d51_impres nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

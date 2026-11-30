@@ -78,8 +78,8 @@ class cl_servidoralteracao
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->eso38_sequencial = ($this->eso38_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["eso38_sequencial"]:$this->eso38_sequencial);
-       $this->eso38_matricula = ($this->eso38_matricula == ""?@$GLOBALS["HTTP_POST_VARS"]["eso38_matricula"]:$this->eso38_matricula);
+       $this->eso38_sequencial = ($this->eso38_sequencial === 0 || $this->eso38_sequencial === 0.0 || $this->eso38_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["eso38_sequencial"]:$this->eso38_sequencial);
+       $this->eso38_matricula = ($this->eso38_matricula === 0 || $this->eso38_matricula === 0.0 || $this->eso38_matricula == ""?@$GLOBALS["HTTP_POST_VARS"]["eso38_matricula"]:$this->eso38_matricula);
        if($this->eso38_s2205data == ""){
          $this->eso38_s2205data_dia = ($this->eso38_s2205data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["eso38_s2205data_dia"]:$this->eso38_s2205data_dia);
          $this->eso38_s2205data_mes = ($this->eso38_s2205data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["eso38_s2205data_mes"]:$this->eso38_s2205data_mes);
@@ -121,7 +121,7 @@ class cl_servidoralteracao
          }
        }
      }else{
-       $this->eso38_sequencial = ($this->eso38_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["eso38_sequencial"]:$this->eso38_sequencial);
+       $this->eso38_sequencial = ($this->eso38_sequencial === 0 || $this->eso38_sequencial === 0.0 || $this->eso38_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["eso38_sequencial"]:$this->eso38_sequencial);
      }
    }
 
@@ -221,7 +221,7 @@ class cl_servidoralteracao
          $this->eso38_sequencial = $eso38_sequencial;
        }
      }
-     if(($this->eso38_sequencial == null) || ($this->eso38_sequencial == "") ){
+     if(($this->eso38_sequencial == null) || ($this->eso38_sequencial === 0 || $this->eso38_sequencial === 0.0 || $this->eso38_sequencial == "") ){
        $this->erro_sql = " Campo eso38_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

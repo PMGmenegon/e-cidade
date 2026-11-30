@@ -77,8 +77,8 @@ class cl_habitsituacaoinscricaovalidade {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->ht14_sequencial = ($this->ht14_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht14_sequencial"]:$this->ht14_sequencial);
-       $this->ht14_habitsituacaoinscricao = ($this->ht14_habitsituacaoinscricao == ""?@$GLOBALS["HTTP_POST_VARS"]["ht14_habitsituacaoinscricao"]:$this->ht14_habitsituacaoinscricao);
+       $this->ht14_sequencial = ($this->ht14_sequencial === 0 || $this->ht14_sequencial === 0.0 || $this->ht14_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht14_sequencial"]:$this->ht14_sequencial);
+       $this->ht14_habitsituacaoinscricao = ($this->ht14_habitsituacaoinscricao === 0 || $this->ht14_habitsituacaoinscricao === 0.0 || $this->ht14_habitsituacaoinscricao == ""?@$GLOBALS["HTTP_POST_VARS"]["ht14_habitsituacaoinscricao"]:$this->ht14_habitsituacaoinscricao);
        if($this->ht14_datainicial == ""){
          $this->ht14_datainicial_dia = ($this->ht14_datainicial_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["ht14_datainicial_dia"]:$this->ht14_datainicial_dia);
          $this->ht14_datainicial_mes = ($this->ht14_datainicial_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["ht14_datainicial_mes"]:$this->ht14_datainicial_mes);
@@ -96,7 +96,7 @@ class cl_habitsituacaoinscricaovalidade {
          }
        }
      }else{
-       $this->ht14_sequencial = ($this->ht14_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht14_sequencial"]:$this->ht14_sequencial);
+       $this->ht14_sequencial = ($this->ht14_sequencial === 0 || $this->ht14_sequencial === 0.0 || $this->ht14_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ht14_sequencial"]:$this->ht14_sequencial);
      }
    }
    // funcao para inclusao
@@ -141,7 +141,7 @@ class cl_habitsituacaoinscricaovalidade {
          $this->ht14_sequencial = $ht14_sequencial;
        }
      }
-     if(($this->ht14_sequencial == null) || ($this->ht14_sequencial == "") ){
+     if(($this->ht14_sequencial == null) || ($this->ht14_sequencial === 0 || $this->ht14_sequencial === 0.0 || $this->ht14_sequencial == "") ){
        $this->erro_sql = " Campo ht14_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

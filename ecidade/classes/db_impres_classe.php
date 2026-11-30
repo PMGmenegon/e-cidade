@@ -71,12 +71,12 @@ class cl_impres {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->d50_codigo = ($this->d50_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["d50_codigo"]:$this->d50_codigo);
+       $this->d50_codigo = ($this->d50_codigo === 0 || $this->d50_codigo === 0.0 || $this->d50_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["d50_codigo"]:$this->d50_codigo);
        $this->d50_descr = ($this->d50_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["d50_descr"]:$this->d50_descr);
        $this->d50_comand = ($this->d50_comand == ""?@$GLOBALS["HTTP_POST_VARS"]["d50_comand"]:$this->d50_comand);
        $this->d50_padrao = ($this->d50_padrao == "f"?@$GLOBALS["HTTP_POST_VARS"]["d50_padrao"]:$this->d50_padrao);
      }else{
-       $this->d50_codigo = ($this->d50_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["d50_codigo"]:$this->d50_codigo);
+       $this->d50_codigo = ($this->d50_codigo === 0 || $this->d50_codigo === 0.0 || $this->d50_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["d50_codigo"]:$this->d50_codigo);
      }
    }
    // funcao para inclusao
@@ -110,7 +110,7 @@ class cl_impres {
        return false;
      }
        $this->d50_codigo = $d50_codigo; 
-     if(($this->d50_codigo == null) || ($this->d50_codigo == "") ){ 
+     if(($this->d50_codigo == null) || ($this->d50_codigo === 0 || $this->d50_codigo === 0.0 || $this->d50_codigo == "") ){ 
        $this->erro_sql = " Campo d50_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

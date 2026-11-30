@@ -45,9 +45,9 @@ class cl_db_permemp_atividadesexecucao
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->db69_codperm = ($this->db69_codperm == ""?@$GLOBALS["HTTP_POST_VARS"]["db69_codperm"]:$this->db69_codperm);
-       $this->db69_atividadesexecucao = ($this->db69_atividadesexecucao == ""?@$GLOBALS["HTTP_POST_VARS"]["db69_atividadesexecucao"]:$this->db69_atividadesexecucao);
-       $this->db69_tipoprocesso = ($this->db69_tipoprocesso == ""?@$GLOBALS["HTTP_POST_VARS"]["db69_tipoprocesso"]:$this->db69_tipoprocesso);
+       $this->db69_codperm = ($this->db69_codperm === 0 || $this->db69_codperm === 0.0 || $this->db69_codperm == ""?@$GLOBALS["HTTP_POST_VARS"]["db69_codperm"]:$this->db69_codperm);
+       $this->db69_atividadesexecucao = ($this->db69_atividadesexecucao === 0 || $this->db69_atividadesexecucao === 0.0 || $this->db69_atividadesexecucao == ""?@$GLOBALS["HTTP_POST_VARS"]["db69_atividadesexecucao"]:$this->db69_atividadesexecucao);
+       $this->db69_tipoprocesso = ($this->db69_tipoprocesso === 0 || $this->db69_tipoprocesso === 0.0 || $this->db69_tipoprocesso == ""?@$GLOBALS["HTTP_POST_VARS"]["db69_tipoprocesso"]:$this->db69_tipoprocesso);
      }else{
      }
    }

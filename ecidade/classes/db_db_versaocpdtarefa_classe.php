@@ -69,11 +69,11 @@ class cl_db_versaocpdtarefa {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db26_sequen = ($this->db26_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["db26_sequen"]:$this->db26_sequen);
-       $this->db26_codcpd = ($this->db26_codcpd == ""?@$GLOBALS["HTTP_POST_VARS"]["db26_codcpd"]:$this->db26_codcpd);
-       $this->db26_tarefa = ($this->db26_tarefa == ""?@$GLOBALS["HTTP_POST_VARS"]["db26_tarefa"]:$this->db26_tarefa);
+       $this->db26_sequen = ($this->db26_sequen === 0 || $this->db26_sequen === 0.0 || $this->db26_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["db26_sequen"]:$this->db26_sequen);
+       $this->db26_codcpd = ($this->db26_codcpd === 0 || $this->db26_codcpd === 0.0 || $this->db26_codcpd == ""?@$GLOBALS["HTTP_POST_VARS"]["db26_codcpd"]:$this->db26_codcpd);
+       $this->db26_tarefa = ($this->db26_tarefa === 0 || $this->db26_tarefa === 0.0 || $this->db26_tarefa == ""?@$GLOBALS["HTTP_POST_VARS"]["db26_tarefa"]:$this->db26_tarefa);
      }else{
-       $this->db26_sequen = ($this->db26_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["db26_sequen"]:$this->db26_sequen);
+       $this->db26_sequen = ($this->db26_sequen === 0 || $this->db26_sequen === 0.0 || $this->db26_sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["db26_sequen"]:$this->db26_sequen);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_db_versaocpdtarefa {
          $this->db26_sequen = $db26_sequen; 
        }
      }
-     if(($this->db26_sequen == null) || ($this->db26_sequen == "") ){ 
+     if(($this->db26_sequen == null) || ($this->db26_sequen === 0 || $this->db26_sequen === 0.0 || $this->db26_sequen == "") ){ 
        $this->erro_sql = " Campo db26_sequen nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

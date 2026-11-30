@@ -69,11 +69,11 @@ class cl_medicocid {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->sd56_i_codigo = ($this->sd56_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["sd56_i_codigo"]:$this->sd56_i_codigo);
-       $this->sd56_i_profissional = ($this->sd56_i_profissional == ""?@$GLOBALS["HTTP_POST_VARS"]["sd56_i_profissional"]:$this->sd56_i_profissional);
-       $this->sd56_i_cid = ($this->sd56_i_cid == ""?@$GLOBALS["HTTP_POST_VARS"]["sd56_i_cid"]:$this->sd56_i_cid);
+       $this->sd56_i_codigo = ($this->sd56_i_codigo === 0 || $this->sd56_i_codigo === 0.0 || $this->sd56_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["sd56_i_codigo"]:$this->sd56_i_codigo);
+       $this->sd56_i_profissional = ($this->sd56_i_profissional === 0 || $this->sd56_i_profissional === 0.0 || $this->sd56_i_profissional == ""?@$GLOBALS["HTTP_POST_VARS"]["sd56_i_profissional"]:$this->sd56_i_profissional);
+       $this->sd56_i_cid = ($this->sd56_i_cid === 0 || $this->sd56_i_cid === 0.0 || $this->sd56_i_cid == ""?@$GLOBALS["HTTP_POST_VARS"]["sd56_i_cid"]:$this->sd56_i_cid);
      }else{
-       $this->sd56_i_codigo = ($this->sd56_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["sd56_i_codigo"]:$this->sd56_i_codigo);
+       $this->sd56_i_codigo = ($this->sd56_i_codigo === 0 || $this->sd56_i_codigo === 0.0 || $this->sd56_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["sd56_i_codigo"]:$this->sd56_i_codigo);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_medicocid {
          $this->sd56_i_codigo = $sd56_i_codigo;
        }
      }
-     if(($this->sd56_i_codigo == null) || ($this->sd56_i_codigo == "") ){
+     if(($this->sd56_i_codigo == null) || ($this->sd56_i_codigo === 0 || $this->sd56_i_codigo === 0.0 || $this->sd56_i_codigo == "") ){
        $this->erro_sql = " Campo sd56_i_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

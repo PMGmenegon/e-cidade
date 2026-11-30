@@ -67,10 +67,10 @@ class cl_rhdirftipovalor {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh97_sequencial = ($this->rh97_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh97_sequencial"]:$this->rh97_sequencial);
+       $this->rh97_sequencial = ($this->rh97_sequencial === 0 || $this->rh97_sequencial === 0.0 || $this->rh97_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh97_sequencial"]:$this->rh97_sequencial);
        $this->rh97_descricao = ($this->rh97_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["rh97_descricao"]:$this->rh97_descricao);
      }else{
-       $this->rh97_sequencial = ($this->rh97_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh97_sequencial"]:$this->rh97_sequencial);
+       $this->rh97_sequencial = ($this->rh97_sequencial === 0 || $this->rh97_sequencial === 0.0 || $this->rh97_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh97_sequencial"]:$this->rh97_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_rhdirftipovalor {
          $this->rh97_sequencial = $rh97_sequencial;
        }
      }
-     if(($this->rh97_sequencial == null) || ($this->rh97_sequencial == "") ){
+     if(($this->rh97_sequencial == null) || ($this->rh97_sequencial === 0 || $this->rh97_sequencial === 0.0 || $this->rh97_sequencial == "") ){
        $this->erro_sql = " Campo rh97_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

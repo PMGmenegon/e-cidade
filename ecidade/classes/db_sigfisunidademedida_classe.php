@@ -49,13 +49,13 @@ class cl_sigfisunidademedida
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->o220_sequencial = ($this->o220_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o220_sequencial"]:$this->o220_sequencial);
-       $this->o220_codigo = ($this->o220_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["o220_codigo"]:$this->o220_codigo);
+       $this->o220_sequencial = ($this->o220_sequencial === 0 || $this->o220_sequencial === 0.0 || $this->o220_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o220_sequencial"]:$this->o220_sequencial);
+       $this->o220_codigo = ($this->o220_codigo === 0 || $this->o220_codigo === 0.0 || $this->o220_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["o220_codigo"]:$this->o220_codigo);
        $this->o220_abreviacao = ($this->o220_abreviacao == ""?@$GLOBALS["HTTP_POST_VARS"]["o220_abreviacao"]:$this->o220_abreviacao);
        $this->o220_descricao = ($this->o220_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["o220_descricao"]:$this->o220_descricao);
        $this->o220_ativo = ($this->o220_ativo == "f"?@$GLOBALS["HTTP_POST_VARS"]["o220_ativo"]:$this->o220_ativo);
      }else{
-       $this->o220_sequencial = ($this->o220_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o220_sequencial"]:$this->o220_sequencial);
+       $this->o220_sequencial = ($this->o220_sequencial === 0 || $this->o220_sequencial === 0.0 || $this->o220_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o220_sequencial"]:$this->o220_sequencial);
      }
    }
 
@@ -122,7 +122,7 @@ class cl_sigfisunidademedida
          $this->o220_sequencial = $o220_sequencial; 
        }
      }
-     if(($this->o220_sequencial == null) || ($this->o220_sequencial == "") ){ 
+     if(($this->o220_sequencial == null) || ($this->o220_sequencial === 0 || $this->o220_sequencial === 0.0 || $this->o220_sequencial == "") ){ 
        $this->erro_sql = " Campo o220_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

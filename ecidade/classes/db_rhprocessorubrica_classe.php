@@ -53,15 +53,15 @@ class cl_rhprocessorubrica
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->rh287_sequencial = ($this->rh287_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_sequencial"]:$this->rh287_sequencial);
-       $this->rh287_sequencialprocessoservidor = ($this->rh287_sequencialprocessoservidor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_sequencialprocessoservidor"]:$this->rh287_sequencialprocessoservidor);
+       $this->rh287_sequencial = ($this->rh287_sequencial === 0 || $this->rh287_sequencial === 0.0 || $this->rh287_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_sequencial"]:$this->rh287_sequencial);
+       $this->rh287_sequencialprocessoservidor = ($this->rh287_sequencialprocessoservidor === 0 || $this->rh287_sequencialprocessoservidor === 0.0 || $this->rh287_sequencialprocessoservidor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_sequencialprocessoservidor"]:$this->rh287_sequencialprocessoservidor);
        $this->rh287_rubrica = ($this->rh287_rubrica == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_rubrica"]:$this->rh287_rubrica);
        $this->rh287_competencia = ($this->rh287_competencia == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_competencia"]:$this->rh287_competencia);
-       $this->rh287_quantidade = ($this->rh287_quantidade == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_quantidade"]:$this->rh287_quantidade);
-       $this->rh287_valor = ($this->rh287_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_valor"]:$this->rh287_valor);
+       $this->rh287_quantidade = ($this->rh287_quantidade === 0 || $this->rh287_quantidade === 0.0 || $this->rh287_quantidade == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_quantidade"]:$this->rh287_quantidade);
+       $this->rh287_valor = ($this->rh287_valor === 0 || $this->rh287_valor === 0.0 || $this->rh287_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_valor"]:$this->rh287_valor);
        $this->rh287_evento = ($this->rh287_evento == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_evento"]:$this->rh287_evento);
      }else{
-       $this->rh287_sequencial = ($this->rh287_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_sequencial"]:$this->rh287_sequencial);
+       $this->rh287_sequencial = ($this->rh287_sequencial === 0 || $this->rh287_sequencial === 0.0 || $this->rh287_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh287_sequencial"]:$this->rh287_sequencial);
      }
    }
 
@@ -101,7 +101,7 @@ class cl_rhprocessorubrica
          $this->rh287_sequencial = $rh287_sequencial; 
        }
      }
-     if(($this->rh287_sequencial == null) || ($this->rh287_sequencial == "") ){ 
+     if(($this->rh287_sequencial == null) || ($this->rh287_sequencial === 0 || $this->rh287_sequencial === 0.0 || $this->rh287_sequencial == "") ){ 
        $this->erro_sql = " Campo rh287_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

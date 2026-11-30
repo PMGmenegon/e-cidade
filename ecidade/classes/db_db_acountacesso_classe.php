@@ -67,11 +67,11 @@ class cl_db_acountacesso {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->id_acount = ($this->id_acount == ""?@$GLOBALS["HTTP_POST_VARS"]["id_acount"]:$this->id_acount);
-       $this->codsequen = ($this->codsequen == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequen"]:$this->codsequen);
+       $this->id_acount = ($this->id_acount === 0 || $this->id_acount === 0.0 || $this->id_acount == ""?@$GLOBALS["HTTP_POST_VARS"]["id_acount"]:$this->id_acount);
+       $this->codsequen = ($this->codsequen === 0 || $this->codsequen === 0.0 || $this->codsequen == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequen"]:$this->codsequen);
      }else{
-       $this->id_acount = ($this->id_acount == ""?@$GLOBALS["HTTP_POST_VARS"]["id_acount"]:$this->id_acount);
-       $this->codsequen = ($this->codsequen == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequen"]:$this->codsequen);
+       $this->id_acount = ($this->id_acount === 0 || $this->id_acount === 0.0 || $this->id_acount == ""?@$GLOBALS["HTTP_POST_VARS"]["id_acount"]:$this->id_acount);
+       $this->codsequen = ($this->codsequen === 0 || $this->codsequen === 0.0 || $this->codsequen == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequen"]:$this->codsequen);
      }
    }
    // funcao para inclusao
@@ -79,7 +79,7 @@ class cl_db_acountacesso {
       $this->atualizacampos();
        $this->id_acount = $id_acount; 
        $this->codsequen = $codsequen; 
-     if(($this->id_acount == null) || ($this->id_acount == "") ){ 
+     if(($this->id_acount == null) || ($this->id_acount === 0 || $this->id_acount === 0.0 || $this->id_acount == "") ){ 
        $this->erro_sql = " Campo id_acount nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -87,7 +87,7 @@ class cl_db_acountacesso {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->codsequen == null) || ($this->codsequen == "") ){ 
+     if(($this->codsequen == null) || ($this->codsequen === 0 || $this->codsequen === 0.0 || $this->codsequen == "") ){ 
        $this->erro_sql = " Campo codsequen nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

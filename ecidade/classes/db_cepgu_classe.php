@@ -79,16 +79,16 @@ class cl_cepgu {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->cp07_codgu = ($this->cp07_codgu == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_codgu"]:$this->cp07_codgu);
+       $this->cp07_codgu = ($this->cp07_codgu === 0 || $this->cp07_codgu === 0.0 || $this->cp07_codgu == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_codgu"]:$this->cp07_codgu);
        $this->cp07_gu = ($this->cp07_gu == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_gu"]:$this->cp07_gu);
        $this->cp07_cep = ($this->cp07_cep == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_cep"]:$this->cp07_cep);
        $this->cp07_sigla = ($this->cp07_sigla == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_sigla"]:$this->cp07_sigla);
-       $this->cp07_codlocalidade = ($this->cp07_codlocalidade == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_codlocalidade"]:$this->cp07_codlocalidade);
-       $this->cp07_codbairro = ($this->cp07_codbairro == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_codbairro"]:$this->cp07_codbairro);
-       $this->cp07_codlogradouro = ($this->cp07_codlogradouro == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_codlogradouro"]:$this->cp07_codlogradouro);
+       $this->cp07_codlocalidade = ($this->cp07_codlocalidade === 0 || $this->cp07_codlocalidade === 0.0 || $this->cp07_codlocalidade == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_codlocalidade"]:$this->cp07_codlocalidade);
+       $this->cp07_codbairro = ($this->cp07_codbairro === 0 || $this->cp07_codbairro === 0.0 || $this->cp07_codbairro == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_codbairro"]:$this->cp07_codbairro);
+       $this->cp07_codlogradouro = ($this->cp07_codlogradouro === 0 || $this->cp07_codlogradouro === 0.0 || $this->cp07_codlogradouro == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_codlogradouro"]:$this->cp07_codlogradouro);
        $this->cp07_adicional = ($this->cp07_adicional == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_adicional"]:$this->cp07_adicional);
      }else{
-       $this->cp07_codgu = ($this->cp07_codgu == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_codgu"]:$this->cp07_codgu);
+       $this->cp07_codgu = ($this->cp07_codgu === 0 || $this->cp07_codgu === 0.0 || $this->cp07_codgu == ""?@$GLOBALS["HTTP_POST_VARS"]["cp07_codgu"]:$this->cp07_codgu);
      }
    }
    // funcao para inclusao
@@ -158,7 +158,7 @@ class cl_cepgu {
        return false;
      }
        $this->cp07_codgu = $cp07_codgu; 
-     if(($this->cp07_codgu == null) || ($this->cp07_codgu == "") ){ 
+     if(($this->cp07_codgu == null) || ($this->cp07_codgu === 0 || $this->cp07_codgu === 0.0 || $this->cp07_codgu == "") ){ 
        $this->erro_sql = " Campo cp07_codgu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

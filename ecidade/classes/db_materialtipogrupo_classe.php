@@ -67,10 +67,10 @@ class cl_materialtipogrupo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->m03_sequencial = ($this->m03_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m03_sequencial"]:$this->m03_sequencial);
+       $this->m03_sequencial = ($this->m03_sequencial === 0 || $this->m03_sequencial === 0.0 || $this->m03_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m03_sequencial"]:$this->m03_sequencial);
        $this->m03_descricao = ($this->m03_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["m03_descricao"]:$this->m03_descricao);
      }else{
-       $this->m03_sequencial = ($this->m03_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m03_sequencial"]:$this->m03_sequencial);
+       $this->m03_sequencial = ($this->m03_sequencial === 0 || $this->m03_sequencial === 0.0 || $this->m03_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m03_sequencial"]:$this->m03_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_materialtipogrupo {
          $this->m03_sequencial = $m03_sequencial;
        }
      }
-     if(($this->m03_sequencial == null) || ($this->m03_sequencial == "") ){
+     if(($this->m03_sequencial == null) || ($this->m03_sequencial === 0 || $this->m03_sequencial === 0.0 || $this->m03_sequencial == "") ){
        $this->erro_sql = " Campo m03_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

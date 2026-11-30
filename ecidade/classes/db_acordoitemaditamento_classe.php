@@ -73,13 +73,13 @@ class cl_acordoitemaditamento {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->ac21_sequencial = ($this->ac21_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_sequencial"]:$this->ac21_sequencial);
-       $this->ac21_acordoitem = ($this->ac21_acordoitem == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_acordoitem"]:$this->ac21_acordoitem);
-       $this->ac21_quantidade = ($this->ac21_quantidade == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_quantidade"]:$this->ac21_quantidade);
-       $this->ac21_valor = ($this->ac21_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_valor"]:$this->ac21_valor);
-       $this->ac21_tipo = ($this->ac21_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_tipo"]:$this->ac21_tipo);
+       $this->ac21_sequencial = ($this->ac21_sequencial === 0 || $this->ac21_sequencial === 0.0 || $this->ac21_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_sequencial"]:$this->ac21_sequencial);
+       $this->ac21_acordoitem = ($this->ac21_acordoitem === 0 || $this->ac21_acordoitem === 0.0 || $this->ac21_acordoitem == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_acordoitem"]:$this->ac21_acordoitem);
+       $this->ac21_quantidade = ($this->ac21_quantidade === 0 || $this->ac21_quantidade === 0.0 || $this->ac21_quantidade == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_quantidade"]:$this->ac21_quantidade);
+       $this->ac21_valor = ($this->ac21_valor === 0 || $this->ac21_valor === 0.0 || $this->ac21_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_valor"]:$this->ac21_valor);
+       $this->ac21_tipo = ($this->ac21_tipo === 0 || $this->ac21_tipo === 0.0 || $this->ac21_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_tipo"]:$this->ac21_tipo);
      }else{
-       $this->ac21_sequencial = ($this->ac21_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_sequencial"]:$this->ac21_sequencial);
+       $this->ac21_sequencial = ($this->ac21_sequencial === 0 || $this->ac21_sequencial === 0.0 || $this->ac21_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac21_sequencial"]:$this->ac21_sequencial);
      }
    }
    // funcao para inclusao
@@ -145,7 +145,7 @@ class cl_acordoitemaditamento {
          $this->ac21_sequencial = $ac21_sequencial;
        }
      }
-     if(($this->ac21_sequencial == null) || ($this->ac21_sequencial == "") ){
+     if(($this->ac21_sequencial == null) || ($this->ac21_sequencial === 0 || $this->ac21_sequencial === 0.0 || $this->ac21_sequencial == "") ){
        $this->erro_sql = " Campo ac21_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

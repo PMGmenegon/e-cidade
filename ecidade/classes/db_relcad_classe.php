@@ -69,11 +69,11 @@ class cl_relcad {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r50_codrel = ($this->r50_codrel == ""?@$GLOBALS["HTTP_POST_VARS"]["r50_codrel"]:$this->r50_codrel);
+       $this->r50_codrel = ($this->r50_codrel === 0 || $this->r50_codrel === 0.0 || $this->r50_codrel == ""?@$GLOBALS["HTTP_POST_VARS"]["r50_codrel"]:$this->r50_codrel);
        $this->r50_descr1 = ($this->r50_descr1 == ""?@$GLOBALS["HTTP_POST_VARS"]["r50_descr1"]:$this->r50_descr1);
        $this->r50_descr2 = ($this->r50_descr2 == ""?@$GLOBALS["HTTP_POST_VARS"]["r50_descr2"]:$this->r50_descr2);
      }else{
-       $this->r50_codrel = ($this->r50_codrel == ""?@$GLOBALS["HTTP_POST_VARS"]["r50_codrel"]:$this->r50_codrel);
+       $this->r50_codrel = ($this->r50_codrel === 0 || $this->r50_codrel === 0.0 || $this->r50_codrel == ""?@$GLOBALS["HTTP_POST_VARS"]["r50_codrel"]:$this->r50_codrel);
      }
    }
    // funcao para inclusao
@@ -98,7 +98,7 @@ class cl_relcad {
        return false;
      }
        $this->r50_codrel = $r50_codrel; 
-     if(($this->r50_codrel == null) || ($this->r50_codrel == "") ){ 
+     if(($this->r50_codrel == null) || ($this->r50_codrel === 0 || $this->r50_codrel === 0.0 || $this->r50_codrel == "") ){ 
        $this->erro_sql = " Campo r50_codrel nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

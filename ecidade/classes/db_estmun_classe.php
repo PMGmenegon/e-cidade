@@ -87,20 +87,20 @@ class cl_estmun {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->anousu = ($this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
+       $this->anousu = ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
        $this->cgcter = ($this->cgcter == ""?@$GLOBALS["HTTP_POST_VARS"]["cgcter"]:$this->cgcter);
-       $this->vlradi = ($this->vlradi == ""?@$GLOBALS["HTTP_POST_VARS"]["vlradi"]:$this->vlradi);
-       $this->popul = ($this->popul == ""?@$GLOBALS["HTTP_POST_VARS"]["popul"]:$this->popul);
-       $this->areaest = ($this->areaest == ""?@$GLOBALS["HTTP_POST_VARS"]["areaest"]:$this->areaest);
-       $this->proprie = ($this->proprie == ""?@$GLOBALS["HTTP_POST_VARS"]["proprie"]:$this->proprie);
-       $this->mortinf = ($this->mortinf == ""?@$GLOBALS["HTTP_POST_VARS"]["mortinf"]:$this->mortinf);
-       $this->evasao = ($this->evasao == ""?@$GLOBALS["HTTP_POST_VARS"]["evasao"]:$this->evasao);
-       $this->projpar = ($this->projpar == ""?@$GLOBALS["HTTP_POST_VARS"]["projpar"]:$this->projpar);
-       $this->propri = ($this->propri == ""?@$GLOBALS["HTTP_POST_VARS"]["propri"]:$this->propri);
-       $this->prodpri = ($this->prodpri == ""?@$GLOBALS["HTTP_POST_VARS"]["prodpri"]:$this->prodpri);
-       $this->reticms = ($this->reticms == ""?@$GLOBALS["HTTP_POST_VARS"]["reticms"]:$this->reticms);
+       $this->vlradi = ($this->vlradi === 0 || $this->vlradi === 0.0 || $this->vlradi == ""?@$GLOBALS["HTTP_POST_VARS"]["vlradi"]:$this->vlradi);
+       $this->popul = ($this->popul === 0 || $this->popul === 0.0 || $this->popul == ""?@$GLOBALS["HTTP_POST_VARS"]["popul"]:$this->popul);
+       $this->areaest = ($this->areaest === 0 || $this->areaest === 0.0 || $this->areaest == ""?@$GLOBALS["HTTP_POST_VARS"]["areaest"]:$this->areaest);
+       $this->proprie = ($this->proprie === 0 || $this->proprie === 0.0 || $this->proprie == ""?@$GLOBALS["HTTP_POST_VARS"]["proprie"]:$this->proprie);
+       $this->mortinf = ($this->mortinf === 0 || $this->mortinf === 0.0 || $this->mortinf == ""?@$GLOBALS["HTTP_POST_VARS"]["mortinf"]:$this->mortinf);
+       $this->evasao = ($this->evasao === 0 || $this->evasao === 0.0 || $this->evasao == ""?@$GLOBALS["HTTP_POST_VARS"]["evasao"]:$this->evasao);
+       $this->projpar = ($this->projpar === 0 || $this->projpar === 0.0 || $this->projpar == ""?@$GLOBALS["HTTP_POST_VARS"]["projpar"]:$this->projpar);
+       $this->propri = ($this->propri === 0 || $this->propri === 0.0 || $this->propri == ""?@$GLOBALS["HTTP_POST_VARS"]["propri"]:$this->propri);
+       $this->prodpri = ($this->prodpri === 0 || $this->prodpri === 0.0 || $this->prodpri == ""?@$GLOBALS["HTTP_POST_VARS"]["prodpri"]:$this->prodpri);
+       $this->reticms = ($this->reticms === 0 || $this->reticms === 0.0 || $this->reticms == ""?@$GLOBALS["HTTP_POST_VARS"]["reticms"]:$this->reticms);
      }else{
-       $this->anousu = ($this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
+       $this->anousu = ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["anousu"]:$this->anousu);
        $this->cgcter = ($this->cgcter == ""?@$GLOBALS["HTTP_POST_VARS"]["cgcter"]:$this->cgcter);
      }
    }
@@ -199,7 +199,7 @@ class cl_estmun {
      }
        $this->anousu = $anousu; 
        $this->cgcter = $cgcter; 
-     if(($this->anousu == null) || ($this->anousu == "") ){ 
+     if(($this->anousu == null) || ($this->anousu === 0 || $this->anousu === 0.0 || $this->anousu == "") ){ 
        $this->erro_sql = " Campo anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

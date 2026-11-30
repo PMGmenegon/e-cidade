@@ -69,11 +69,11 @@ class cl_acordomovimentacaotipo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->ac09_sequencial = ($this->ac09_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac09_sequencial"]:$this->ac09_sequencial);
+       $this->ac09_sequencial = ($this->ac09_sequencial === 0 || $this->ac09_sequencial === 0.0 || $this->ac09_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac09_sequencial"]:$this->ac09_sequencial);
        $this->ac09_descricao = ($this->ac09_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["ac09_descricao"]:$this->ac09_descricao);
-       $this->ac09_acordosituacao = ($this->ac09_acordosituacao == ""?@$GLOBALS["HTTP_POST_VARS"]["ac09_acordosituacao"]:$this->ac09_acordosituacao);
+       $this->ac09_acordosituacao = ($this->ac09_acordosituacao === 0 || $this->ac09_acordosituacao === 0.0 || $this->ac09_acordosituacao == ""?@$GLOBALS["HTTP_POST_VARS"]["ac09_acordosituacao"]:$this->ac09_acordosituacao);
      }else{
-       $this->ac09_sequencial = ($this->ac09_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac09_sequencial"]:$this->ac09_sequencial);
+       $this->ac09_sequencial = ($this->ac09_sequencial === 0 || $this->ac09_sequencial === 0.0 || $this->ac09_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac09_sequencial"]:$this->ac09_sequencial);
      }
    }
    // funcao para inclusao
@@ -115,7 +115,7 @@ class cl_acordomovimentacaotipo {
          $this->ac09_sequencial = $ac09_sequencial;
        }
      }
-     if(($this->ac09_sequencial == null) || ($this->ac09_sequencial == "") ){
+     if(($this->ac09_sequencial == null) || ($this->ac09_sequencial === 0 || $this->ac09_sequencial === 0.0 || $this->ac09_sequencial == "") ){
        $this->erro_sql = " Campo ac09_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

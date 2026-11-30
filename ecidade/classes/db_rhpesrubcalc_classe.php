@@ -71,12 +71,12 @@ class cl_rhpesrubcalc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh65_sequencia = ($this->rh65_sequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["rh65_sequencia"]:$this->rh65_sequencia);
-       $this->rh65_seqpes = ($this->rh65_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh65_seqpes"]:$this->rh65_seqpes);
+       $this->rh65_sequencia = ($this->rh65_sequencia === 0 || $this->rh65_sequencia === 0.0 || $this->rh65_sequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["rh65_sequencia"]:$this->rh65_sequencia);
+       $this->rh65_seqpes = ($this->rh65_seqpes === 0 || $this->rh65_seqpes === 0.0 || $this->rh65_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh65_seqpes"]:$this->rh65_seqpes);
        $this->rh65_rubric = ($this->rh65_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["rh65_rubric"]:$this->rh65_rubric);
-       $this->rh65_valor = ($this->rh65_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh65_valor"]:$this->rh65_valor);
+       $this->rh65_valor = ($this->rh65_valor === 0 || $this->rh65_valor === 0.0 || $this->rh65_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh65_valor"]:$this->rh65_valor);
      }else{
-       $this->rh65_sequencia = ($this->rh65_sequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["rh65_sequencia"]:$this->rh65_sequencia);
+       $this->rh65_sequencia = ($this->rh65_sequencia === 0 || $this->rh65_sequencia === 0.0 || $this->rh65_sequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["rh65_sequencia"]:$this->rh65_sequencia);
      }
    }
    // funcao para inclusao
@@ -133,7 +133,7 @@ class cl_rhpesrubcalc {
          $this->rh65_sequencia = $rh65_sequencia;
        }
      }
-     if(($this->rh65_sequencia == null) || ($this->rh65_sequencia == "") ){
+     if(($this->rh65_sequencia == null) || ($this->rh65_sequencia === 0 || $this->rh65_sequencia === 0.0 || $this->rh65_sequencia == "") ){
        $this->erro_sql = " Campo rh65_sequencia nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -53,15 +53,15 @@ class cl_aberturaexerciciodocumento
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->c149_id = ($this->c149_id == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_id"]:$this->c149_id);
-       $this->c149_anousu = ($this->c149_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_anousu"]:$this->c149_anousu);
-       $this->c149_documento = ($this->c149_documento == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_documento"]:$this->c149_documento);
-       $this->c149_instit = ($this->c149_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_instit"]:$this->c149_instit);
-       $this->c149_usuario = ($this->c149_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_usuario"]:$this->c149_usuario);
+       $this->c149_id = ($this->c149_id === 0 || $this->c149_id === 0.0 || $this->c149_id == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_id"]:$this->c149_id);
+       $this->c149_anousu = ($this->c149_anousu === 0 || $this->c149_anousu === 0.0 || $this->c149_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_anousu"]:$this->c149_anousu);
+       $this->c149_documento = ($this->c149_documento === 0 || $this->c149_documento === 0.0 || $this->c149_documento == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_documento"]:$this->c149_documento);
+       $this->c149_instit = ($this->c149_instit === 0 || $this->c149_instit === 0.0 || $this->c149_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_instit"]:$this->c149_instit);
+       $this->c149_usuario = ($this->c149_usuario === 0 || $this->c149_usuario === 0.0 || $this->c149_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_usuario"]:$this->c149_usuario);
        $this->created_at = ($this->created_at == ""?@$GLOBALS["HTTP_POST_VARS"]["created_at"]:$this->created_at);
        $this->updated_at = ($this->updated_at == ""?@$GLOBALS["HTTP_POST_VARS"]["updated_at"]:$this->updated_at);
      }else{
-       $this->c149_id = ($this->c149_id == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_id"]:$this->c149_id);
+       $this->c149_id = ($this->c149_id === 0 || $this->c149_id === 0.0 || $this->c149_id == ""?@$GLOBALS["HTTP_POST_VARS"]["c149_id"]:$this->c149_id);
      }
    }
 
@@ -146,7 +146,7 @@ class cl_aberturaexerciciodocumento
          $this->c149_id = $c149_id;
        }
      }
-     if(($this->c149_id == null) || ($this->c149_id == "") ){
+     if(($this->c149_id == null) || ($this->c149_id === 0 || $this->c149_id === 0.0 || $this->c149_id == "") ){
        $this->erro_sql = " Campo c149_id não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

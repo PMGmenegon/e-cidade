@@ -80,9 +80,9 @@ class cl_fechamentoarquivotfd {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tf36_sequencial = ($this->tf36_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_sequencial"]:$this->tf36_sequencial);
-       $this->tf36_id_usuario = ($this->tf36_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_id_usuario"]:$this->tf36_id_usuario);
-       $this->tf36_tfd_fechamento = ($this->tf36_tfd_fechamento == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_tfd_fechamento"]:$this->tf36_tfd_fechamento);
+       $this->tf36_sequencial = ($this->tf36_sequencial === 0 || $this->tf36_sequencial === 0.0 || $this->tf36_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_sequencial"]:$this->tf36_sequencial);
+       $this->tf36_id_usuario = ($this->tf36_id_usuario === 0 || $this->tf36_id_usuario === 0.0 || $this->tf36_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_id_usuario"]:$this->tf36_id_usuario);
+       $this->tf36_tfd_fechamento = ($this->tf36_tfd_fechamento === 0 || $this->tf36_tfd_fechamento === 0.0 || $this->tf36_tfd_fechamento == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_tfd_fechamento"]:$this->tf36_tfd_fechamento);
        if($this->tf36_data == ""){
          $this->tf36_data_dia = ($this->tf36_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_data_dia"]:$this->tf36_data_dia);
          $this->tf36_data_mes = ($this->tf36_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_data_mes"]:$this->tf36_data_mes);
@@ -93,9 +93,9 @@ class cl_fechamentoarquivotfd {
        }
        $this->tf36_hora = ($this->tf36_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_hora"]:$this->tf36_hora);
        $this->tf36_nomearquivo = ($this->tf36_nomearquivo == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_nomearquivo"]:$this->tf36_nomearquivo);
-       $this->tf36_oidarquivo = ($this->tf36_oidarquivo == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_oidarquivo"]:$this->tf36_oidarquivo);
+       $this->tf36_oidarquivo = ($this->tf36_oidarquivo === 0 || $this->tf36_oidarquivo === 0.0 || $this->tf36_oidarquivo == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_oidarquivo"]:$this->tf36_oidarquivo);
      }else{
-       $this->tf36_sequencial = ($this->tf36_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_sequencial"]:$this->tf36_sequencial);
+       $this->tf36_sequencial = ($this->tf36_sequencial === 0 || $this->tf36_sequencial === 0.0 || $this->tf36_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["tf36_sequencial"]:$this->tf36_sequencial);
      }
    }
    // funcao para inclusao
@@ -179,7 +179,7 @@ class cl_fechamentoarquivotfd {
          $this->tf36_sequencial = $tf36_sequencial;
        }
      }
-     if(($this->tf36_sequencial == null) || ($this->tf36_sequencial == "") ){
+     if(($this->tf36_sequencial == null) || ($this->tf36_sequencial === 0 || $this->tf36_sequencial === 0.0 || $this->tf36_sequencial == "") ){
        $this->erro_sql = " Campo tf36_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

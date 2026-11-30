@@ -71,12 +71,12 @@ class cl_sam_kit_material_item {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->sm04_sequencial = ($this->sm04_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sm04_sequencial"]:$this->sm04_sequencial);
-       $this->sm04_material = ($this->sm04_material == ""?@$GLOBALS["HTTP_POST_VARS"]["sm04_material"]:$this->sm04_material);
-       $this->sm04_kit_material = ($this->sm04_kit_material == ""?@$GLOBALS["HTTP_POST_VARS"]["sm04_kit_material"]:$this->sm04_kit_material);
-       $this->sm04_quantidade = ($this->sm04_quantidade == ""?@$GLOBALS["HTTP_POST_VARS"]["sm04_quantidade"]:$this->sm04_quantidade);
+       $this->sm04_sequencial = ($this->sm04_sequencial === 0 || $this->sm04_sequencial === 0.0 || $this->sm04_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sm04_sequencial"]:$this->sm04_sequencial);
+       $this->sm04_material = ($this->sm04_material === 0 || $this->sm04_material === 0.0 || $this->sm04_material == ""?@$GLOBALS["HTTP_POST_VARS"]["sm04_material"]:$this->sm04_material);
+       $this->sm04_kit_material = ($this->sm04_kit_material === 0 || $this->sm04_kit_material === 0.0 || $this->sm04_kit_material == ""?@$GLOBALS["HTTP_POST_VARS"]["sm04_kit_material"]:$this->sm04_kit_material);
+       $this->sm04_quantidade = ($this->sm04_quantidade === 0 || $this->sm04_quantidade === 0.0 || $this->sm04_quantidade == ""?@$GLOBALS["HTTP_POST_VARS"]["sm04_quantidade"]:$this->sm04_quantidade);
      }else{
-       $this->sm04_sequencial = ($this->sm04_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sm04_sequencial"]:$this->sm04_sequencial);
+       $this->sm04_sequencial = ($this->sm04_sequencial === 0 || $this->sm04_sequencial === 0.0 || $this->sm04_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sm04_sequencial"]:$this->sm04_sequencial);
      }
    }
    // funcao para inclusao
@@ -133,7 +133,7 @@ class cl_sam_kit_material_item {
          $this->sm04_sequencial = $sm04_sequencial;
        }
      }
-     if(($this->sm04_sequencial == null) || ($this->sm04_sequencial == "") ){
+     if(($this->sm04_sequencial == null) || ($this->sm04_sequencial === 0 || $this->sm04_sequencial === 0.0 || $this->sm04_sequencial == "") ){
        $this->erro_sql = " Campo sm04_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

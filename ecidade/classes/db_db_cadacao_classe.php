@@ -67,10 +67,10 @@ class cl_db_cadacao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->k119_sequencial = ($this->k119_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["k119_sequencial"]:$this->k119_sequencial);
+       $this->k119_sequencial = ($this->k119_sequencial === 0 || $this->k119_sequencial === 0.0 || $this->k119_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["k119_sequencial"]:$this->k119_sequencial);
        $this->k119_descricao = ($this->k119_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["k119_descricao"]:$this->k119_descricao);
      }else{
-       $this->k119_sequencial = ($this->k119_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["k119_sequencial"]:$this->k119_sequencial);
+       $this->k119_sequencial = ($this->k119_sequencial === 0 || $this->k119_sequencial === 0.0 || $this->k119_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["k119_sequencial"]:$this->k119_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_db_cadacao {
          $this->k119_sequencial = $k119_sequencial;
        }
      }
-     if(($this->k119_sequencial == null) || ($this->k119_sequencial == "") ){
+     if(($this->k119_sequencial == null) || ($this->k119_sequencial === 0 || $this->k119_sequencial === 0.0 || $this->k119_sequencial == "") ){
        $this->erro_sql = " Campo k119_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

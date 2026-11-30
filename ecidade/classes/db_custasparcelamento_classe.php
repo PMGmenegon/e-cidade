@@ -55,16 +55,16 @@ class cl_custasparcelamento
   public function atualizacampos($exclusao = false)
   {
     if ($exclusao == false) {
-      $this->ar53_sequencial = ($this->ar53_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_sequencial"] : $this->ar53_sequencial);
-      $this->ar53_processoforo = ($this->ar53_processoforo == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_processoforo"] : $this->ar53_processoforo);
-      $this->ar53_inicial = ($this->ar53_inicial == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_inicial"] : $this->ar53_inicial);
-      $this->ar53_taxa = ($this->ar53_taxa == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_taxa"] : $this->ar53_taxa);
-      $this->ar53_parcelamento = ($this->ar53_parcelamento == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_parcelamento"] : $this->ar53_parcelamento);
-      $this->ar53_parcelas = ($this->ar53_parcelas == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_parcelas"] : $this->ar53_parcelas);
-      $this->ar53_usuario = ($this->ar53_usuario == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_usuario"] : $this->ar53_usuario);
+      $this->ar53_sequencial = ($this->ar53_sequencial === 0 || $this->ar53_sequencial === 0.0 || $this->ar53_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_sequencial"] : $this->ar53_sequencial);
+      $this->ar53_processoforo = ($this->ar53_processoforo === 0 || $this->ar53_processoforo === 0.0 || $this->ar53_processoforo == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_processoforo"] : $this->ar53_processoforo);
+      $this->ar53_inicial = ($this->ar53_inicial === 0 || $this->ar53_inicial === 0.0 || $this->ar53_inicial == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_inicial"] : $this->ar53_inicial);
+      $this->ar53_taxa = ($this->ar53_taxa === 0 || $this->ar53_taxa === 0.0 || $this->ar53_taxa == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_taxa"] : $this->ar53_taxa);
+      $this->ar53_parcelamento = ($this->ar53_parcelamento === 0 || $this->ar53_parcelamento === 0.0 || $this->ar53_parcelamento == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_parcelamento"] : $this->ar53_parcelamento);
+      $this->ar53_parcelas = ($this->ar53_parcelas === 0 || $this->ar53_parcelas === 0.0 || $this->ar53_parcelas == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_parcelas"] : $this->ar53_parcelas);
+      $this->ar53_usuario = ($this->ar53_usuario === 0 || $this->ar53_usuario === 0.0 || $this->ar53_usuario == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_usuario"] : $this->ar53_usuario);
       $this->ar53_data = ($this->ar53_data == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_data"] : $this->ar53_data);
     } else {
-      $this->ar53_sequencial = ($this->ar53_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_sequencial"] : $this->ar53_sequencial);
+      $this->ar53_sequencial = ($this->ar53_sequencial === 0 || $this->ar53_sequencial === 0.0 || $this->ar53_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["ar53_sequencial"] : $this->ar53_sequencial);
     }
   }
 
@@ -111,7 +111,7 @@ class cl_custasparcelamento
       return false;
     }
     $this->ar53_sequencial = $ar53_sequencial;
-    if (($this->ar53_sequencial == null) || ($this->ar53_sequencial == "")) {
+    if (($this->ar53_sequencial == null) || ($this->ar53_sequencial === 0 || $this->ar53_sequencial === 0.0 || $this->ar53_sequencial == "")) {
       $this->erro_sql = " Campo ar53_sequencial não declarado.";
       $this->erro_banco = "Chave Primaria zerada.";
       $this->erro_msg   = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";

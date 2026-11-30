@@ -67,8 +67,8 @@ class cl_procmatric {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->p59_codproc = ($this->p59_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["p59_codproc"]:$this->p59_codproc);
-       $this->p59_matric = ($this->p59_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["p59_matric"]:$this->p59_matric);
+       $this->p59_codproc = ($this->p59_codproc === 0 || $this->p59_codproc === 0.0 || $this->p59_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["p59_codproc"]:$this->p59_codproc);
+       $this->p59_matric = ($this->p59_matric === 0 || $this->p59_matric === 0.0 || $this->p59_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["p59_matric"]:$this->p59_matric);
      }else{
      }
    }

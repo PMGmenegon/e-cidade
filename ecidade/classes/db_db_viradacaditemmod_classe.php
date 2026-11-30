@@ -69,11 +69,11 @@ class cl_db_viradacaditemmod {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->c34_sequencial = ($this->c34_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c34_sequencial"]:$this->c34_sequencial);
-       $this->c34_db_viradacaditem = ($this->c34_db_viradacaditem == ""?@$GLOBALS["HTTP_POST_VARS"]["c34_db_viradacaditem"]:$this->c34_db_viradacaditem);
-       $this->c34_db_sysmodulo = ($this->c34_db_sysmodulo == ""?@$GLOBALS["HTTP_POST_VARS"]["c34_db_sysmodulo"]:$this->c34_db_sysmodulo);
+       $this->c34_sequencial = ($this->c34_sequencial === 0 || $this->c34_sequencial === 0.0 || $this->c34_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c34_sequencial"]:$this->c34_sequencial);
+       $this->c34_db_viradacaditem = ($this->c34_db_viradacaditem === 0 || $this->c34_db_viradacaditem === 0.0 || $this->c34_db_viradacaditem == ""?@$GLOBALS["HTTP_POST_VARS"]["c34_db_viradacaditem"]:$this->c34_db_viradacaditem);
+       $this->c34_db_sysmodulo = ($this->c34_db_sysmodulo === 0 || $this->c34_db_sysmodulo === 0.0 || $this->c34_db_sysmodulo == ""?@$GLOBALS["HTTP_POST_VARS"]["c34_db_sysmodulo"]:$this->c34_db_sysmodulo);
      }else{
-       $this->c34_sequencial = ($this->c34_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c34_sequencial"]:$this->c34_sequencial);
+       $this->c34_sequencial = ($this->c34_sequencial === 0 || $this->c34_sequencial === 0.0 || $this->c34_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c34_sequencial"]:$this->c34_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_db_viradacaditemmod {
          $this->c34_sequencial = $c34_sequencial; 
        }
      }
-     if(($this->c34_sequencial == null) || ($this->c34_sequencial == "") ){ 
+     if(($this->c34_sequencial == null) || ($this->c34_sequencial === 0 || $this->c34_sequencial === 0.0 || $this->c34_sequencial == "") ){ 
        $this->erro_sql = " Campo c34_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

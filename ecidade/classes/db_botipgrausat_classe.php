@@ -67,10 +67,10 @@ class cl_botipgrausat {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->bo02__codgrausat = ($this->bo02__codgrausat == ""?@$GLOBALS["HTTP_POST_VARS"]["bo02__codgrausat"]:$this->bo02__codgrausat);
+       $this->bo02__codgrausat = ($this->bo02__codgrausat === 0 || $this->bo02__codgrausat === 0.0 || $this->bo02__codgrausat == ""?@$GLOBALS["HTTP_POST_VARS"]["bo02__codgrausat"]:$this->bo02__codgrausat);
        $this->bo02_descr = ($this->bo02_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["bo02_descr"]:$this->bo02_descr);
      }else{
-       $this->bo02__codgrausat = ($this->bo02__codgrausat == ""?@$GLOBALS["HTTP_POST_VARS"]["bo02__codgrausat"]:$this->bo02__codgrausat);
+       $this->bo02__codgrausat = ($this->bo02__codgrausat === 0 || $this->bo02__codgrausat === 0.0 || $this->bo02__codgrausat == ""?@$GLOBALS["HTTP_POST_VARS"]["bo02__codgrausat"]:$this->bo02__codgrausat);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_botipgrausat {
          $this->bo02__codgrausat = $bo02__codgrausat;
        }
      }
-     if(($this->bo02__codgrausat == null) || ($this->bo02__codgrausat == "") ){
+     if(($this->bo02__codgrausat == null) || ($this->bo02__codgrausat === 0 || $this->bo02__codgrausat === 0.0 || $this->bo02__codgrausat == "") ){
        $this->erro_sql = " Campo bo02__codgrausat nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

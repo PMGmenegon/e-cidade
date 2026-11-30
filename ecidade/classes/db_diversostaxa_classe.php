@@ -49,13 +49,13 @@ class cl_diversostaxa
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->dv15_sequencial = ($this->dv15_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["dv15_sequencial"]:$this->dv15_sequencial);
-       $this->dv15_coddiver = ($this->dv15_coddiver == ""?@$GLOBALS["HTTP_POST_VARS"]["dv15_coddiver"]:$this->dv15_coddiver);
-       $this->dv15_codtaxa = ($this->dv15_codtaxa == ""?@$GLOBALS["HTTP_POST_VARS"]["dv15_codtaxa"]:$this->dv15_codtaxa);
-       $this->dv15_valor = ($this->dv15_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["dv15_valor"]:$this->dv15_valor);
+       $this->dv15_sequencial = ($this->dv15_sequencial === 0 || $this->dv15_sequencial === 0.0 || $this->dv15_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["dv15_sequencial"]:$this->dv15_sequencial);
+       $this->dv15_coddiver = ($this->dv15_coddiver === 0 || $this->dv15_coddiver === 0.0 || $this->dv15_coddiver == ""?@$GLOBALS["HTTP_POST_VARS"]["dv15_coddiver"]:$this->dv15_coddiver);
+       $this->dv15_codtaxa = ($this->dv15_codtaxa === 0 || $this->dv15_codtaxa === 0.0 || $this->dv15_codtaxa == ""?@$GLOBALS["HTTP_POST_VARS"]["dv15_codtaxa"]:$this->dv15_codtaxa);
+       $this->dv15_valor = ($this->dv15_valor === 0 || $this->dv15_valor === 0.0 || $this->dv15_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["dv15_valor"]:$this->dv15_valor);
        $this->dv15_taxaprincipal = ($this->dv15_taxaprincipal == "f"?@$GLOBALS["HTTP_POST_VARS"]["dv15_taxaprincipal"]:$this->dv15_taxaprincipal);
      }else{
-       $this->dv15_sequencial = ($this->dv15_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["dv15_sequencial"]:$this->dv15_sequencial);
+       $this->dv15_sequencial = ($this->dv15_sequencial === 0 || $this->dv15_sequencial === 0.0 || $this->dv15_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["dv15_sequencial"]:$this->dv15_sequencial);
      }
    }
 

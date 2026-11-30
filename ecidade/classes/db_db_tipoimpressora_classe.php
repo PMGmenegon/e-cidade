@@ -68,9 +68,9 @@ class cl_db_tipoimpressora {
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
        $this->db65_descricao = ($this->db65_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["db65_descricao"]:$this->db65_descricao);
-       $this->db65_sequencial = ($this->db65_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db65_sequencial"]:$this->db65_sequencial);
+       $this->db65_sequencial = ($this->db65_sequencial === 0 || $this->db65_sequencial === 0.0 || $this->db65_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db65_sequencial"]:$this->db65_sequencial);
      }else{
-       $this->db65_sequencial = ($this->db65_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db65_sequencial"]:$this->db65_sequencial);
+       $this->db65_sequencial = ($this->db65_sequencial === 0 || $this->db65_sequencial === 0.0 || $this->db65_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db65_sequencial"]:$this->db65_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_db_tipoimpressora {
          $this->db65_sequencial = $db65_sequencial;
        }
      }
-     if(($this->db65_sequencial == null) || ($this->db65_sequencial == "") ){
+     if(($this->db65_sequencial == null) || ($this->db65_sequencial === 0 || $this->db65_sequencial === 0.0 || $this->db65_sequencial == "") ){
        $this->erro_sql = " Campo db65_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

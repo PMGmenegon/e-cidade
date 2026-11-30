@@ -45,11 +45,11 @@ class cl_justificativainstrumentoprevio
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->e174_sequencial = ($this->e174_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e174_sequencial"]:$this->e174_sequencial);
+       $this->e174_sequencial = ($this->e174_sequencial === 0 || $this->e174_sequencial === 0.0 || $this->e174_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e174_sequencial"]:$this->e174_sequencial);
        $this->e174_descricao = ($this->e174_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["e174_descricao"]:$this->e174_descricao);
        $this->e174_ativo = ($this->e174_ativo == "f"?@$GLOBALS["HTTP_POST_VARS"]["e174_ativo"]:$this->e174_ativo);
      }else{
-       $this->e174_sequencial = ($this->e174_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e174_sequencial"]:$this->e174_sequencial);
+       $this->e174_sequencial = ($this->e174_sequencial === 0 || $this->e174_sequencial === 0.0 || $this->e174_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e174_sequencial"]:$this->e174_sequencial);
      }
    }
 
@@ -75,7 +75,7 @@ class cl_justificativainstrumentoprevio
        return false;
      }
        $this->e174_sequencial = $e174_sequencial; 
-     if(($this->e174_sequencial == null) || ($this->e174_sequencial == "") ){ 
+     if(($this->e174_sequencial == null) || ($this->e174_sequencial === 0 || $this->e174_sequencial === 0.0 || $this->e174_sequencial == "") ){ 
        $this->erro_sql = " Campo e174_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

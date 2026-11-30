@@ -77,15 +77,15 @@ class cl_fechamentotfdprocedimento {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tf40_sequencial = ($this->tf40_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_sequencial"]:$this->tf40_sequencial);
-       $this->tf40_tfd_fechamento = ($this->tf40_tfd_fechamento == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_tfd_fechamento"]:$this->tf40_tfd_fechamento);
-       $this->tf40_tfd_pedidotfd = ($this->tf40_tfd_pedidotfd == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_tfd_pedidotfd"]:$this->tf40_tfd_pedidotfd);
-       $this->tf40_cgs_und = ($this->tf40_cgs_und == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_cgs_und"]:$this->tf40_cgs_und);
-       $this->tf40_sau_procedimento = ($this->tf40_sau_procedimento == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_sau_procedimento"]:$this->tf40_sau_procedimento);
+       $this->tf40_sequencial = ($this->tf40_sequencial === 0 || $this->tf40_sequencial === 0.0 || $this->tf40_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_sequencial"]:$this->tf40_sequencial);
+       $this->tf40_tfd_fechamento = ($this->tf40_tfd_fechamento === 0 || $this->tf40_tfd_fechamento === 0.0 || $this->tf40_tfd_fechamento == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_tfd_fechamento"]:$this->tf40_tfd_fechamento);
+       $this->tf40_tfd_pedidotfd = ($this->tf40_tfd_pedidotfd === 0 || $this->tf40_tfd_pedidotfd === 0.0 || $this->tf40_tfd_pedidotfd == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_tfd_pedidotfd"]:$this->tf40_tfd_pedidotfd);
+       $this->tf40_cgs_und = ($this->tf40_cgs_und === 0 || $this->tf40_cgs_und === 0.0 || $this->tf40_cgs_und == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_cgs_und"]:$this->tf40_cgs_und);
+       $this->tf40_sau_procedimento = ($this->tf40_sau_procedimento === 0 || $this->tf40_sau_procedimento === 0.0 || $this->tf40_sau_procedimento == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_sau_procedimento"]:$this->tf40_sau_procedimento);
        $this->tf40_faturamentoautomatico = ($this->tf40_faturamentoautomatico == "f"?@$GLOBALS["HTTP_POST_VARS"]["tf40_faturamentoautomatico"]:$this->tf40_faturamentoautomatico);
        $this->tf40_paciente = ($this->tf40_paciente == "f"?@$GLOBALS["HTTP_POST_VARS"]["tf40_paciente"]:$this->tf40_paciente);
      }else{
-       $this->tf40_sequencial = ($this->tf40_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_sequencial"]:$this->tf40_sequencial);
+       $this->tf40_sequencial = ($this->tf40_sequencial === 0 || $this->tf40_sequencial === 0.0 || $this->tf40_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["tf40_sequencial"]:$this->tf40_sequencial);
      }
    }
    // funcao para inclusao
@@ -169,7 +169,7 @@ class cl_fechamentotfdprocedimento {
          $this->tf40_sequencial = $tf40_sequencial;
        }
      }
-     if(($this->tf40_sequencial == null) || ($this->tf40_sequencial == "") ){
+     if(($this->tf40_sequencial == null) || ($this->tf40_sequencial === 0 || $this->tf40_sequencial === 0.0 || $this->tf40_sequencial == "") ){
        $this->erro_sql = " Campo tf40_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

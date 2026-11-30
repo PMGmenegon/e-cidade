@@ -74,7 +74,7 @@ class cl_db_confmensagem {
        $this->cod = ($this->cod == ""?@$GLOBALS["HTTP_POST_VARS"]["cod"]:$this->cod);
        $this->mens = ($this->mens == ""?@$GLOBALS["HTTP_POST_VARS"]["mens"]:$this->mens);
        $this->alinhamento = ($this->alinhamento == ""?@$GLOBALS["HTTP_POST_VARS"]["alinhamento"]:$this->alinhamento);
-       $this->instit = ($this->instit == ""?@$GLOBALS["HTTP_POST_VARS"]["instit"]:$this->instit);
+       $this->instit = ($this->instit === 0 || $this->instit === 0.0 || $this->instit == ""?@$GLOBALS["HTTP_POST_VARS"]["instit"]:$this->instit);
      }else{
      }
    }

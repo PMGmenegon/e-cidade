@@ -69,11 +69,11 @@ class cl_tipo_habilitacao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr09_id = ($this->tr09_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr09_id"]:$this->tr09_id);
+       $this->tr09_id = ($this->tr09_id === 0 || $this->tr09_id === 0.0 || $this->tr09_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr09_id"]:$this->tr09_id);
        $this->tr09_tipo = ($this->tr09_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr09_tipo"]:$this->tr09_tipo);
        $this->tr09_descr = ($this->tr09_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["tr09_descr"]:$this->tr09_descr);
      }else{
-       $this->tr09_id = ($this->tr09_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr09_id"]:$this->tr09_id);
+       $this->tr09_id = ($this->tr09_id === 0 || $this->tr09_id === 0.0 || $this->tr09_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr09_id"]:$this->tr09_id);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_tipo_habilitacao {
          $this->tr09_id = $tr09_id;
        }
      }
-     if(($this->tr09_id == null) || ($this->tr09_id == "") ){
+     if(($this->tr09_id == null) || ($this->tr09_id === 0 || $this->tr09_id === 0.0 || $this->tr09_id == "") ){
        $this->erro_sql = " Campo tr09_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

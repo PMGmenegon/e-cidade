@@ -69,9 +69,9 @@ class cl_db_syscadind {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->codind = ($this->codind == ""?@$GLOBALS["HTTP_POST_VARS"]["codind"]:$this->codind);
-       $this->codcam = ($this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
-       $this->sequen = ($this->sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["sequen"]:$this->sequen);
+       $this->codind = ($this->codind === 0 || $this->codind === 0.0 || $this->codind == ""?@$GLOBALS["HTTP_POST_VARS"]["codind"]:$this->codind);
+       $this->codcam = ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
+       $this->sequen = ($this->sequen === 0 || $this->sequen === 0.0 || $this->sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["sequen"]:$this->sequen);
      }else{
      }
    }

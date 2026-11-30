@@ -69,12 +69,12 @@ class cl_cgmerradolog {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->z12_codigo = ($this->z12_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["z12_codigo"]:$this->z12_codigo);
-       $this->z12_numcgm = ($this->z12_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["z12_numcgm"]:$this->z12_numcgm);
+       $this->z12_codigo = ($this->z12_codigo === 0 || $this->z12_codigo === 0.0 || $this->z12_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["z12_codigo"]:$this->z12_codigo);
+       $this->z12_numcgm = ($this->z12_numcgm === 0 || $this->z12_numcgm === 0.0 || $this->z12_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["z12_numcgm"]:$this->z12_numcgm);
        $this->z12_log = ($this->z12_log == ""?@$GLOBALS["HTTP_POST_VARS"]["z12_log"]:$this->z12_log);
      }else{
-       $this->z12_codigo = ($this->z12_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["z12_codigo"]:$this->z12_codigo);
-       $this->z12_numcgm = ($this->z12_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["z12_numcgm"]:$this->z12_numcgm);
+       $this->z12_codigo = ($this->z12_codigo === 0 || $this->z12_codigo === 0.0 || $this->z12_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["z12_codigo"]:$this->z12_codigo);
+       $this->z12_numcgm = ($this->z12_numcgm === 0 || $this->z12_numcgm === 0.0 || $this->z12_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["z12_numcgm"]:$this->z12_numcgm);
      }
    }
    // funcao para inclusao
@@ -82,7 +82,7 @@ class cl_cgmerradolog {
       $this->atualizacampos();
        $this->z12_codigo = $z12_codigo; 
        $this->z12_numcgm = $z12_numcgm; 
-     if(($this->z12_codigo == null) || ($this->z12_codigo == "") ){ 
+     if(($this->z12_codigo == null) || ($this->z12_codigo === 0 || $this->z12_codigo === 0.0 || $this->z12_codigo == "") ){ 
        $this->erro_sql = " Campo z12_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -90,7 +90,7 @@ class cl_cgmerradolog {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->z12_numcgm == null) || ($this->z12_numcgm == "") ){ 
+     if(($this->z12_numcgm == null) || ($this->z12_numcgm === 0 || $this->z12_numcgm === 0.0 || $this->z12_numcgm == "") ){ 
        $this->erro_sql = " Campo z12_numcgm nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

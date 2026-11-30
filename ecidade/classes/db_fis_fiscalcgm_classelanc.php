@@ -67,10 +67,10 @@ class cl_fis_fiscalcgmlanc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->nl10_codnoti = ($this->nl10_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl10_codnoti"]:$this->nl10_codnoti);
-       $this->nl10_numcgm = ($this->nl10_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["nl10_numcgm"]:$this->nl10_numcgm);
+       $this->nl10_codnoti = ($this->nl10_codnoti === 0 || $this->nl10_codnoti === 0.0 || $this->nl10_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl10_codnoti"]:$this->nl10_codnoti);
+       $this->nl10_numcgm = ($this->nl10_numcgm === 0 || $this->nl10_numcgm === 0.0 || $this->nl10_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["nl10_numcgm"]:$this->nl10_numcgm);
      }else{
-       $this->nl10_codnoti = ($this->nl10_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl10_codnoti"]:$this->nl10_codnoti);
+       $this->nl10_codnoti = ($this->nl10_codnoti === 0 || $this->nl10_codnoti === 0.0 || $this->nl10_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl10_codnoti"]:$this->nl10_codnoti);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_fis_fiscalcgmlanc {
        return false;
      }
        $this->nl10_codnoti = $nl10_codnoti;
-     if(($this->nl10_codnoti == null) || ($this->nl10_codnoti == "") ){
+     if(($this->nl10_codnoti == null) || ($this->nl10_codnoti === 0 || $this->nl10_codnoti === 0.0 || $this->nl10_codnoti == "") ){
        $this->erro_sql = " Campo nl10_codnoti nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

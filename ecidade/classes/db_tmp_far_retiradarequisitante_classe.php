@@ -76,11 +76,11 @@ class cl_tmp_far_retiradarequisitante {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->fa08_i_codigo = ($this->fa08_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa08_i_codigo"]:$this->fa08_i_codigo);
-       $this->fa08_i_cgsund = ($this->fa08_i_cgsund == ""?@$GLOBALS["HTTP_POST_VARS"]["fa08_i_cgsund"]:$this->fa08_i_cgsund);
-       $this->fa08_i_retirada = ($this->fa08_i_retirada == ""?@$GLOBALS["HTTP_POST_VARS"]["fa08_i_retirada"]:$this->fa08_i_retirada);
+       $this->fa08_i_codigo = ($this->fa08_i_codigo === 0 || $this->fa08_i_codigo === 0.0 || $this->fa08_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa08_i_codigo"]:$this->fa08_i_codigo);
+       $this->fa08_i_cgsund = ($this->fa08_i_cgsund === 0 || $this->fa08_i_cgsund === 0.0 || $this->fa08_i_cgsund == ""?@$GLOBALS["HTTP_POST_VARS"]["fa08_i_cgsund"]:$this->fa08_i_cgsund);
+       $this->fa08_i_retirada = ($this->fa08_i_retirada === 0 || $this->fa08_i_retirada === 0.0 || $this->fa08_i_retirada == ""?@$GLOBALS["HTTP_POST_VARS"]["fa08_i_retirada"]:$this->fa08_i_retirada);
      }else{
-       $this->fa08_i_codigo = ($this->fa08_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa08_i_codigo"]:$this->fa08_i_codigo);
+       $this->fa08_i_codigo = ($this->fa08_i_codigo === 0 || $this->fa08_i_codigo === 0.0 || $this->fa08_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa08_i_codigo"]:$this->fa08_i_codigo);
      }
    }
    // funcao para inclusao
@@ -128,7 +128,7 @@ class cl_tmp_far_retiradarequisitante {
          $this->fa08_i_codigo = $fa08_i_codigo;
        }
      }
-     if(($this->fa08_i_codigo == null) || ($this->fa08_i_codigo == "") ){
+     if(($this->fa08_i_codigo == null) || ($this->fa08_i_codigo === 0 || $this->fa08_i_codigo === 0.0 || $this->fa08_i_codigo == "") ){
        $this->erro_sql = " Campo fa08_i_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

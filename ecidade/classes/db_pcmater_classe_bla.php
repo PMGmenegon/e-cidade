@@ -54,7 +54,7 @@ class cl_pcmater {
                  pc01_codsubgrupo = int4 = Código do Sub-Grupo 
                  ";
    //funcao construtor da classe 
-   function cl_pcmater() { 
+   function __construct() { 
      //classes dos rotulos dos campos
      $this->rotulo = new rotulo("pcmater"); 
      $this->pagina_retorno =  basename($GLOBALS["HTTP_SERVER_VARS"]["PHP_SELF"]);
@@ -71,12 +71,12 @@ class cl_pcmater {
    // funcao para atualizar campos
    function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->pc01_codmater = ($this->pc01_codmater == ""?@$GLOBALS["HTTP_POST_VARS"]["pc01_codmater"]:$this->pc01_codmater);
+       $this->pc01_codmater = ($this->pc01_codmater === 0 || $this->pc01_codmater === 0.0 || $this->pc01_codmater == ""?@$GLOBALS["HTTP_POST_VARS"]["pc01_codmater"]:$this->pc01_codmater);
        $this->pc01_descrmater = ($this->pc01_descrmater == ""?@$GLOBALS["HTTP_POST_VARS"]["pc01_descrmater"]:$this->pc01_descrmater);
        $this->pc01_complmater = ($this->pc01_complmater == ""?@$GLOBALS["HTTP_POST_VARS"]["pc01_complmater"]:$this->pc01_complmater);
-       $this->pc01_codsubgrupo = ($this->pc01_codsubgrupo == ""?@$GLOBALS["HTTP_POST_VARS"]["pc01_codsubgrupo"]:$this->pc01_codsubgrupo);
+       $this->pc01_codsubgrupo = ($this->pc01_codsubgrupo === 0 || $this->pc01_codsubgrupo === 0.0 || $this->pc01_codsubgrupo == ""?@$GLOBALS["HTTP_POST_VARS"]["pc01_codsubgrupo"]:$this->pc01_codsubgrupo);
      }else{
-       $this->pc01_codmater = ($this->pc01_codmater == ""?@$GLOBALS["HTTP_POST_VARS"]["pc01_codmater"]:$this->pc01_codmater);
+       $this->pc01_codmater = ($this->pc01_codmater === 0 || $this->pc01_codmater === 0.0 || $this->pc01_codmater == ""?@$GLOBALS["HTTP_POST_VARS"]["pc01_codmater"]:$this->pc01_codmater);
      }
    }
    // funcao para inclusao
@@ -135,7 +135,7 @@ class cl_pcmater {
          $this->pc01_codmater = $pc01_codmater; 
        }
      }
-     if(($this->pc01_codmater == null) || ($this->pc01_codmater == "") ){ 
+     if(($this->pc01_codmater == null) || ($this->pc01_codmater === 0 || $this->pc01_codmater === 0.0 || $this->pc01_codmater == "") ){ 
        $this->erro_sql = " Campo pc01_codmater nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -81,16 +81,16 @@ class cl_far_matersaude_ext {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->fa01_i_codigo = ($this->fa01_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_i_codigo"]:$this->fa01_i_codigo);
+       $this->fa01_i_codigo = ($this->fa01_i_codigo === 0 || $this->fa01_i_codigo === 0.0 || $this->fa01_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_i_codigo"]:$this->fa01_i_codigo);
        $this->fa01_t_obs = ($this->fa01_t_obs == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_t_obs"]:$this->fa01_t_obs);
-       $this->fa01_i_codmater = ($this->fa01_i_codmater == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_i_codmater"]:$this->fa01_i_codmater);
-       $this->fa01_i_class = ($this->fa01_i_class == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_i_class"]:$this->fa01_i_class);
+       $this->fa01_i_codmater = ($this->fa01_i_codmater === 0 || $this->fa01_i_codmater === 0.0 || $this->fa01_i_codmater == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_i_codmater"]:$this->fa01_i_codmater);
+       $this->fa01_i_class = ($this->fa01_i_class === 0 || $this->fa01_i_class === 0.0 || $this->fa01_i_class == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_i_class"]:$this->fa01_i_class);
        $this->fa01_c_formafarma = ($this->fa01_c_formafarma == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_c_formafarma"]:$this->fa01_c_formafarma);
        $this->fa01_c_nomegenerico = ($this->fa01_c_nomegenerico == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_c_nomegenerico"]:$this->fa01_c_nomegenerico);
-       $this->fa01_i_medanvisa = ($this->fa01_i_medanvisa == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_i_medanvisa"]:$this->fa01_i_medanvisa);
+       $this->fa01_i_medanvisa = ($this->fa01_i_medanvisa === 0 || $this->fa01_i_medanvisa === 0.0 || $this->fa01_i_medanvisa == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_i_medanvisa"]:$this->fa01_i_medanvisa);
        $this->fa01_c_tipo = ($this->fa01_c_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_c_tipo"]:$this->fa01_c_tipo);
      }else{
-       $this->fa01_i_codigo = ($this->fa01_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_i_codigo"]:$this->fa01_i_codigo);
+       $this->fa01_i_codigo = ($this->fa01_i_codigo === 0 || $this->fa01_i_codigo === 0.0 || $this->fa01_i_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["fa01_i_codigo"]:$this->fa01_i_codigo);
      }
    }
 

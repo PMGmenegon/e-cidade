@@ -69,11 +69,11 @@ class cl_db_versaousucliente {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db27_sequencial = ($this->db27_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db27_sequencial"]:$this->db27_sequencial);
-       $this->db27_codusu = ($this->db27_codusu == ""?@$GLOBALS["HTTP_POST_VARS"]["db27_codusu"]:$this->db27_codusu);
-       $this->db27_codcli = ($this->db27_codcli == ""?@$GLOBALS["HTTP_POST_VARS"]["db27_codcli"]:$this->db27_codcli);
+       $this->db27_sequencial = ($this->db27_sequencial === 0 || $this->db27_sequencial === 0.0 || $this->db27_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db27_sequencial"]:$this->db27_sequencial);
+       $this->db27_codusu = ($this->db27_codusu === 0 || $this->db27_codusu === 0.0 || $this->db27_codusu == ""?@$GLOBALS["HTTP_POST_VARS"]["db27_codusu"]:$this->db27_codusu);
+       $this->db27_codcli = ($this->db27_codcli === 0 || $this->db27_codcli === 0.0 || $this->db27_codcli == ""?@$GLOBALS["HTTP_POST_VARS"]["db27_codcli"]:$this->db27_codcli);
      }else{
-       $this->db27_sequencial = ($this->db27_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db27_sequencial"]:$this->db27_sequencial);
+       $this->db27_sequencial = ($this->db27_sequencial === 0 || $this->db27_sequencial === 0.0 || $this->db27_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db27_sequencial"]:$this->db27_sequencial);
      }
    }
    // funcao para inclusao
@@ -98,7 +98,7 @@ class cl_db_versaousucliente {
        return false;
      }
        $this->db27_sequencial = $db27_sequencial;
-     if(($this->db27_sequencial == null) || ($this->db27_sequencial == "") ){
+     if(($this->db27_sequencial == null) || ($this->db27_sequencial === 0 || $this->db27_sequencial === 0.0 || $this->db27_sequencial == "") ){
        $this->erro_sql = " Campo db27_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

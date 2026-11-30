@@ -61,19 +61,19 @@ class cl_planilha_gerar_slips_cobertura_extra
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao == false) {
-            $this->id = ($this->id == "" ? @$GLOBALS["HTTP_POST_VARS"]["id"] : $this->id);
-            $this->placaixarec_id = ($this->placaixarec_id == "" ? @$GLOBALS["HTTP_POST_VARS"]["placaixarec_id"] : $this->placaixarec_id);
-            $this->credor = ($this->credor == "" ? @$GLOBALS["HTTP_POST_VARS"]["credor"] : $this->credor);
-            $this->creditar = ($this->creditar == "" ? @$GLOBALS["HTTP_POST_VARS"]["creditar"] : $this->creditar);
-            $this->debitar = ($this->debitar == "" ? @$GLOBALS["HTTP_POST_VARS"]["debitar"] : $this->debitar);
-            $this->historico = ($this->historico == "" ? @$GLOBALS["HTTP_POST_VARS"]["historico"] : $this->historico);
+            $this->id = ($this->id === 0 || $this->id === 0.0 || $this->id == "" ? @$GLOBALS["HTTP_POST_VARS"]["id"] : $this->id);
+            $this->placaixarec_id = ($this->placaixarec_id === 0 || $this->placaixarec_id === 0.0 || $this->placaixarec_id == "" ? @$GLOBALS["HTTP_POST_VARS"]["placaixarec_id"] : $this->placaixarec_id);
+            $this->credor = ($this->credor === 0 || $this->credor === 0.0 || $this->credor == "" ? @$GLOBALS["HTTP_POST_VARS"]["credor"] : $this->credor);
+            $this->creditar = ($this->creditar === 0 || $this->creditar === 0.0 || $this->creditar == "" ? @$GLOBALS["HTTP_POST_VARS"]["creditar"] : $this->creditar);
+            $this->debitar = ($this->debitar === 0 || $this->debitar === 0.0 || $this->debitar == "" ? @$GLOBALS["HTTP_POST_VARS"]["debitar"] : $this->debitar);
+            $this->historico = ($this->historico === 0 || $this->historico === 0.0 || $this->historico == "" ? @$GLOBALS["HTTP_POST_VARS"]["historico"] : $this->historico);
             $this->cp = ($this->cp == "" ? @$GLOBALS["HTTP_POST_VARS"]["cp"] : $this->cp);
-            $this->valor = ($this->valor == "" ? @$GLOBALS["HTTP_POST_VARS"]["valor"] : $this->valor);
-            $this->tipo_pagamento = ($this->tipo_pagamento == "" ? @$GLOBALS["HTTP_POST_VARS"]["tipo_pagamento"] : $this->tipo_pagamento);
-            $this->tipo_operacao = ($this->tipo_operacao == "" ? @$GLOBALS["HTTP_POST_VARS"]["tipo_operacao"] : $this->tipo_operacao);
+            $this->valor = ($this->valor === 0 || $this->valor === 0.0 || $this->valor == "" ? @$GLOBALS["HTTP_POST_VARS"]["valor"] : $this->valor);
+            $this->tipo_pagamento = ($this->tipo_pagamento === 0 || $this->tipo_pagamento === 0.0 || $this->tipo_pagamento == "" ? @$GLOBALS["HTTP_POST_VARS"]["tipo_pagamento"] : $this->tipo_pagamento);
+            $this->tipo_operacao = ($this->tipo_operacao === 0 || $this->tipo_operacao === 0.0 || $this->tipo_operacao == "" ? @$GLOBALS["HTTP_POST_VARS"]["tipo_operacao"] : $this->tipo_operacao);
             $this->anulado = (!empty($GLOBALS["HTTP_POST_VARS"]["anulado"]) ? $GLOBALS["HTTP_POST_VARS"]["anulado"] : $this->anulado);
         } else {
-            $this->id = ($this->id == "" ? @$GLOBALS["HTTP_POST_VARS"]["id"] : $this->id);
+            $this->id = ($this->id === 0 || $this->id === 0.0 || $this->id == "" ? @$GLOBALS["HTTP_POST_VARS"]["id"] : $this->id);
         }
     }
 
@@ -194,7 +194,7 @@ class cl_planilha_gerar_slips_cobertura_extra
                 $this->id = $id;
             }
         }
-        if (($this->id == null) || ($this->id == "")) {
+        if (($this->id == null) || ($this->id === 0 || $this->id === 0.0 || $this->id == "")) {
             $this->erro_sql = " Campo id não declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";

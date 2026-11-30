@@ -43,10 +43,10 @@ class cl_tipoordenacaocgf
   public function atualizacampos($exclusao = false)
   {
     if ($exclusao == false) {
-      $this->k240_sequencial = ($this->k240_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["k240_sequencial"] : $this->k240_sequencial);
+      $this->k240_sequencial = ($this->k240_sequencial === 0 || $this->k240_sequencial === 0.0 || $this->k240_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["k240_sequencial"] : $this->k240_sequencial);
       $this->k240_descricao = ($this->k240_descricao == "" ? @$GLOBALS["HTTP_POST_VARS"]["k240_descricao"] : $this->k240_descricao);
     } else {
-      $this->k240_sequencial = ($this->k240_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["k240_sequencial"] : $this->k240_sequencial);
+      $this->k240_sequencial = ($this->k240_sequencial === 0 || $this->k240_sequencial === 0.0 || $this->k240_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["k240_sequencial"] : $this->k240_sequencial);
     }
   }
 

@@ -67,10 +67,10 @@ class cl_rhfuncaogrupo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh100_sequencial = ($this->rh100_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh100_sequencial"]:$this->rh100_sequencial);
+       $this->rh100_sequencial = ($this->rh100_sequencial === 0 || $this->rh100_sequencial === 0.0 || $this->rh100_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh100_sequencial"]:$this->rh100_sequencial);
        $this->rh100_descricao = ($this->rh100_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["rh100_descricao"]:$this->rh100_descricao);
      }else{
-       $this->rh100_sequencial = ($this->rh100_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh100_sequencial"]:$this->rh100_sequencial);
+       $this->rh100_sequencial = ($this->rh100_sequencial === 0 || $this->rh100_sequencial === 0.0 || $this->rh100_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh100_sequencial"]:$this->rh100_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_rhfuncaogrupo {
          $this->rh100_sequencial = $rh100_sequencial;
        }
      }
-     if(($this->rh100_sequencial == null) || ($this->rh100_sequencial == "") ){
+     if(($this->rh100_sequencial == null) || ($this->rh100_sequencial === 0 || $this->rh100_sequencial === 0.0 || $this->rh100_sequencial == "") ){
        $this->erro_sql = " Campo rh100_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

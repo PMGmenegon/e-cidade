@@ -45,11 +45,11 @@ class cl_tipoatojuridico
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->e165_sequencial = ($this->e165_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e165_sequencial"]:$this->e165_sequencial);
+       $this->e165_sequencial = ($this->e165_sequencial === 0 || $this->e165_sequencial === 0.0 || $this->e165_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e165_sequencial"]:$this->e165_sequencial);
        $this->e165_descricao = ($this->e165_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["e165_descricao"]:$this->e165_descricao);
        $this->e165_ativo = ($this->e165_ativo == "f"?@$GLOBALS["HTTP_POST_VARS"]["e165_ativo"]:$this->e165_ativo);
      }else{
-       $this->e165_sequencial = ($this->e165_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e165_sequencial"]:$this->e165_sequencial);
+       $this->e165_sequencial = ($this->e165_sequencial === 0 || $this->e165_sequencial === 0.0 || $this->e165_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e165_sequencial"]:$this->e165_sequencial);
      }
    }
 
@@ -75,7 +75,7 @@ class cl_tipoatojuridico
        return false;
      }
        $this->e165_sequencial = $e165_sequencial; 
-     if(($this->e165_sequencial == null) || ($this->e165_sequencial == "") ){ 
+     if(($this->e165_sequencial == null) || ($this->e165_sequencial === 0 || $this->e165_sequencial === 0.0 || $this->e165_sequencial == "") ){ 
        $this->erro_sql = " Campo e165_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -71,7 +71,7 @@ class cl_rubteste {
        $this->rubant = ($this->rubant == ""?@$GLOBALS["HTTP_POST_VARS"]["rubant"]:$this->rubant);
        $this->descrrub = ($this->descrrub == ""?@$GLOBALS["HTTP_POST_VARS"]["descrrub"]:$this->descrrub);
        $this->rubnova = ($this->rubnova == ""?@$GLOBALS["HTTP_POST_VARS"]["rubnova"]:$this->rubnova);
-       $this->anomes = ($this->anomes == ""?@$GLOBALS["HTTP_POST_VARS"]["anomes"]:$this->anomes);
+       $this->anomes = ($this->anomes === 0 || $this->anomes === 0.0 || $this->anomes == ""?@$GLOBALS["HTTP_POST_VARS"]["anomes"]:$this->anomes);
      }else{
        $this->rubant = ($this->rubant == ""?@$GLOBALS["HTTP_POST_VARS"]["rubant"]:$this->rubant);
        $this->descrrub = ($this->descrrub == ""?@$GLOBALS["HTTP_POST_VARS"]["descrrub"]:$this->descrrub);

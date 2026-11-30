@@ -69,11 +69,11 @@ class cl_contasse {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->h14_regime = ($this->h14_regime == ""?@$GLOBALS["HTTP_POST_VARS"]["h14_regime"]:$this->h14_regime);
+       $this->h14_regime = ($this->h14_regime === 0 || $this->h14_regime === 0.0 || $this->h14_regime == ""?@$GLOBALS["HTTP_POST_VARS"]["h14_regime"]:$this->h14_regime);
        $this->h14_tpcont = ($this->h14_tpcont == ""?@$GLOBALS["HTTP_POST_VARS"]["h14_tpcont"]:$this->h14_tpcont);
        $this->h14_assent = ($this->h14_assent == ""?@$GLOBALS["HTTP_POST_VARS"]["h14_assent"]:$this->h14_assent);
      }else{
-       $this->h14_regime = ($this->h14_regime == ""?@$GLOBALS["HTTP_POST_VARS"]["h14_regime"]:$this->h14_regime);
+       $this->h14_regime = ($this->h14_regime === 0 || $this->h14_regime === 0.0 || $this->h14_regime == ""?@$GLOBALS["HTTP_POST_VARS"]["h14_regime"]:$this->h14_regime);
        $this->h14_tpcont = ($this->h14_tpcont == ""?@$GLOBALS["HTTP_POST_VARS"]["h14_tpcont"]:$this->h14_tpcont);
        $this->h14_assent = ($this->h14_assent == ""?@$GLOBALS["HTTP_POST_VARS"]["h14_assent"]:$this->h14_assent);
      }
@@ -84,7 +84,7 @@ class cl_contasse {
        $this->h14_regime = $h14_regime; 
        $this->h14_tpcont = $h14_tpcont; 
        $this->h14_assent = $h14_assent; 
-     if(($this->h14_regime == null) || ($this->h14_regime == "") ){ 
+     if(($this->h14_regime == null) || ($this->h14_regime === 0 || $this->h14_regime === 0.0 || $this->h14_regime == "") ){ 
        $this->erro_sql = " Campo h14_regime nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -45,11 +45,11 @@ class cl_unidadesorigem
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->sd112_sequencial = ($this->sd112_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sd112_sequencial"]:$this->sd112_sequencial);
+       $this->sd112_sequencial = ($this->sd112_sequencial === 0 || $this->sd112_sequencial === 0.0 || $this->sd112_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sd112_sequencial"]:$this->sd112_sequencial);
        $this->sd112_descricao = ($this->sd112_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["sd112_descricao"]:$this->sd112_descricao);
        $this->sd112_ativo = ($this->sd112_ativo == "f"?@$GLOBALS["HTTP_POST_VARS"]["sd112_ativo"]:$this->sd112_ativo);
      }else{
-       $this->sd112_sequencial = ($this->sd112_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sd112_sequencial"]:$this->sd112_sequencial);
+       $this->sd112_sequencial = ($this->sd112_sequencial === 0 || $this->sd112_sequencial === 0.0 || $this->sd112_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sd112_sequencial"]:$this->sd112_sequencial);
      }
    }
 
@@ -98,7 +98,7 @@ class cl_unidadesorigem
          $this->sd112_sequencial = $sd112_sequencial; 
        }
      }
-     if(($this->sd112_sequencial == null) || ($this->sd112_sequencial == "") ){ 
+     if(($this->sd112_sequencial == null) || ($this->sd112_sequencial === 0 || $this->sd112_sequencial === 0.0 || $this->sd112_sequencial == "") ){ 
        $this->erro_sql = " Campo sd112_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -47,12 +47,12 @@ class cl_processo_usuarios
     public function atualizacampos($exclusao = false)
     {
         if (!$exclusao) {
-            $this->p119_codigo = ($this->p119_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["p119_codigo"] : $this->p119_codigo);
-            $this->p119_protprocesso = ($this->p119_protprocesso == "" ? @$GLOBALS["HTTP_POST_VARS"]["p119_protprocesso"] : $this->p119_protprocesso);
-            $this->p119_id_usuario = ($this->p119_id_usuario == "" ? @$GLOBALS["HTTP_POST_VARS"]["p119_id_usuario"] : $this->p119_id_usuario);
-            $this->p119_atividadeexecucao = ($this->p119_atividadeexecucao == "" ? @$GLOBALS["HTTP_POST_VARS"]["p119_atividadeexecucao"] : $this->p119_atividadeexecucao);
+            $this->p119_codigo = ($this->p119_codigo === 0 || $this->p119_codigo === 0.0 || $this->p119_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["p119_codigo"] : $this->p119_codigo);
+            $this->p119_protprocesso = ($this->p119_protprocesso === 0 || $this->p119_protprocesso === 0.0 || $this->p119_protprocesso == "" ? @$GLOBALS["HTTP_POST_VARS"]["p119_protprocesso"] : $this->p119_protprocesso);
+            $this->p119_id_usuario = ($this->p119_id_usuario === 0 || $this->p119_id_usuario === 0.0 || $this->p119_id_usuario == "" ? @$GLOBALS["HTTP_POST_VARS"]["p119_id_usuario"] : $this->p119_id_usuario);
+            $this->p119_atividadeexecucao = ($this->p119_atividadeexecucao === 0 || $this->p119_atividadeexecucao === 0.0 || $this->p119_atividadeexecucao == "" ? @$GLOBALS["HTTP_POST_VARS"]["p119_atividadeexecucao"] : $this->p119_atividadeexecucao);
         } else {
-            $this->p119_codigo = ($this->p119_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["p119_codigo"] : $this->p119_codigo);
+            $this->p119_codigo = ($this->p119_codigo === 0 || $this->p119_codigo === 0.0 || $this->p119_codigo == "" ? @$GLOBALS["HTTP_POST_VARS"]["p119_codigo"] : $this->p119_codigo);
         }
     }
 
@@ -110,7 +110,7 @@ class cl_processo_usuarios
                 $this->p119_codigo = $p119_codigo;
             }
         }
-        if (($this->p119_codigo == null) || ($this->p119_codigo == "")) {
+        if (($this->p119_codigo == null) || ($this->p119_codigo === 0 || $this->p119_codigo === 0.0 || $this->p119_codigo == "")) {
             $this->erro_sql = " Campo p119_codigo não declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";

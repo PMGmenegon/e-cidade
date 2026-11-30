@@ -67,8 +67,8 @@ class cl_procimag {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->p64_codproc = ($this->p64_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["p64_codproc"]:$this->p64_codproc);
-       $this->p64_imagem = ($this->p64_imagem == ""?@$GLOBALS["HTTP_POST_VARS"]["p64_imagem"]:$this->p64_imagem);
+       $this->p64_codproc = ($this->p64_codproc === 0 || $this->p64_codproc === 0.0 || $this->p64_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["p64_codproc"]:$this->p64_codproc);
+       $this->p64_imagem = ($this->p64_imagem === 0 || $this->p64_imagem === 0.0 || $this->p64_imagem == ""?@$GLOBALS["HTTP_POST_VARS"]["p64_imagem"]:$this->p64_imagem);
      }else{
      }
    }

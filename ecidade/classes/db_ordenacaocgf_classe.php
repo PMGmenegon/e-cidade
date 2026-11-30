@@ -45,11 +45,11 @@ class cl_ordenacaocgf
   public function atualizacampos($exclusao = false)
   {
     if ($exclusao == false) {
-      $this->k241_sequencial = ($this->k241_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["k241_sequencial"] : $this->k241_sequencial);
-      $this->k241_grupo = ($this->k241_grupo == "" ? @$GLOBALS["HTTP_POST_VARS"]["k241_grupo"] : $this->k241_grupo);
-      $this->k241_tipo = ($this->k241_tipo == "" ? @$GLOBALS["HTTP_POST_VARS"]["k241_tipo"] : $this->k241_tipo);
+      $this->k241_sequencial = ($this->k241_sequencial === 0 || $this->k241_sequencial === 0.0 || $this->k241_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["k241_sequencial"] : $this->k241_sequencial);
+      $this->k241_grupo = ($this->k241_grupo === 0 || $this->k241_grupo === 0.0 || $this->k241_grupo == "" ? @$GLOBALS["HTTP_POST_VARS"]["k241_grupo"] : $this->k241_grupo);
+      $this->k241_tipo = ($this->k241_tipo === 0 || $this->k241_tipo === 0.0 || $this->k241_tipo == "" ? @$GLOBALS["HTTP_POST_VARS"]["k241_tipo"] : $this->k241_tipo);
     } else {
-      $this->k241_sequencial = ($this->k241_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["k241_sequencial"] : $this->k241_sequencial);
+      $this->k241_sequencial = ($this->k241_sequencial === 0 || $this->k241_sequencial === 0.0 || $this->k241_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["k241_sequencial"] : $this->k241_sequencial);
     }
   }
 

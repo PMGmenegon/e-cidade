@@ -69,11 +69,11 @@ class cl_db_procedaut {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at56_sequencial = ($this->at56_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at56_sequencial"]:$this->at56_sequencial);
-       $this->at56_proced = ($this->at56_proced == ""?@$GLOBALS["HTTP_POST_VARS"]["at56_proced"]:$this->at56_proced);
-       $this->at56_usuario = ($this->at56_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at56_usuario"]:$this->at56_usuario);
+       $this->at56_sequencial = ($this->at56_sequencial === 0 || $this->at56_sequencial === 0.0 || $this->at56_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at56_sequencial"]:$this->at56_sequencial);
+       $this->at56_proced = ($this->at56_proced === 0 || $this->at56_proced === 0.0 || $this->at56_proced == ""?@$GLOBALS["HTTP_POST_VARS"]["at56_proced"]:$this->at56_proced);
+       $this->at56_usuario = ($this->at56_usuario === 0 || $this->at56_usuario === 0.0 || $this->at56_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["at56_usuario"]:$this->at56_usuario);
      }else{
-       $this->at56_sequencial = ($this->at56_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at56_sequencial"]:$this->at56_sequencial);
+       $this->at56_sequencial = ($this->at56_sequencial === 0 || $this->at56_sequencial === 0.0 || $this->at56_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at56_sequencial"]:$this->at56_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_db_procedaut {
          $this->at56_sequencial = $at56_sequencial;
        }
      }
-     if(($this->at56_sequencial == null) || ($this->at56_sequencial == "") ){
+     if(($this->at56_sequencial == null) || ($this->at56_sequencial === 0 || $this->at56_sequencial === 0.0 || $this->at56_sequencial == "") ){
        $this->erro_sql = " Campo at56_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

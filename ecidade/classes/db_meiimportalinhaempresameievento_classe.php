@@ -76,9 +76,9 @@ class cl_meiimportalinhaempresameievento {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->q112_sequencial = ($this->q112_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["q112_sequencial"]:$this->q112_sequencial);
-       $this->q112_meiimportalinhaempresa = ($this->q112_meiimportalinhaempresa == ""?@$GLOBALS["HTTP_POST_VARS"]["q112_meiimportalinhaempresa"]:$this->q112_meiimportalinhaempresa);
-       $this->q112_meievento = ($this->q112_meievento == ""?@$GLOBALS["HTTP_POST_VARS"]["q112_meievento"]:$this->q112_meievento);
+       $this->q112_sequencial = ($this->q112_sequencial === 0 || $this->q112_sequencial === 0.0 || $this->q112_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["q112_sequencial"]:$this->q112_sequencial);
+       $this->q112_meiimportalinhaempresa = ($this->q112_meiimportalinhaempresa === 0 || $this->q112_meiimportalinhaempresa === 0.0 || $this->q112_meiimportalinhaempresa == ""?@$GLOBALS["HTTP_POST_VARS"]["q112_meiimportalinhaempresa"]:$this->q112_meiimportalinhaempresa);
+       $this->q112_meievento = ($this->q112_meievento === 0 || $this->q112_meievento === 0.0 || $this->q112_meievento == ""?@$GLOBALS["HTTP_POST_VARS"]["q112_meievento"]:$this->q112_meievento);
        if($this->q112_data == ""){
          $this->q112_data_dia = ($this->q112_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["q112_data_dia"]:$this->q112_data_dia);
          $this->q112_data_mes = ($this->q112_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["q112_data_mes"]:$this->q112_data_mes);
@@ -89,7 +89,7 @@ class cl_meiimportalinhaempresameievento {
        }
        $this->q112_processado = ($this->q112_processado == "f"?@$GLOBALS["HTTP_POST_VARS"]["q112_processado"]:$this->q112_processado);
      }else{
-       $this->q112_sequencial = ($this->q112_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["q112_sequencial"]:$this->q112_sequencial);
+       $this->q112_sequencial = ($this->q112_sequencial === 0 || $this->q112_sequencial === 0.0 || $this->q112_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["q112_sequencial"]:$this->q112_sequencial);
      }
    }
    // funcao para inclusao
@@ -155,7 +155,7 @@ class cl_meiimportalinhaempresameievento {
          $this->q112_sequencial = $q112_sequencial;
        }
      }
-     if(($this->q112_sequencial == null) || ($this->q112_sequencial == "") ){
+     if(($this->q112_sequencial == null) || ($this->q112_sequencial === 0 || $this->q112_sequencial === 0.0 || $this->q112_sequencial == "") ){
        $this->erro_sql = " Campo q112_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

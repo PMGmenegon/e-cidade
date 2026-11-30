@@ -81,8 +81,8 @@ class cl_mensagemnotificacao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db134_sequencial = ($this->db134_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db134_sequencial"]:$this->db134_sequencial);
-       $this->db134_mensagemnotificacaotipo = ($this->db134_mensagemnotificacaotipo == ""?@$GLOBALS["HTTP_POST_VARS"]["db134_mensagemnotificacaotipo"]:$this->db134_mensagemnotificacaotipo);
+       $this->db134_sequencial = ($this->db134_sequencial === 0 || $this->db134_sequencial === 0.0 || $this->db134_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db134_sequencial"]:$this->db134_sequencial);
+       $this->db134_mensagemnotificacaotipo = ($this->db134_mensagemnotificacaotipo === 0 || $this->db134_mensagemnotificacaotipo === 0.0 || $this->db134_mensagemnotificacaotipo == ""?@$GLOBALS["HTTP_POST_VARS"]["db134_mensagemnotificacaotipo"]:$this->db134_mensagemnotificacaotipo);
        $this->db134_enviada = ($this->db134_enviada == "f"?@$GLOBALS["HTTP_POST_VARS"]["db134_enviada"]:$this->db134_enviada);
        $this->db134_telefone = ($this->db134_telefone == ""?@$GLOBALS["HTTP_POST_VARS"]["db134_telefone"]:$this->db134_telefone);
        $this->db134_email = ($this->db134_email == ""?@$GLOBALS["HTTP_POST_VARS"]["db134_email"]:$this->db134_email);
@@ -91,7 +91,7 @@ class cl_mensagemnotificacao {
        $this->db134_mensagem = ($this->db134_mensagem == ""?@$GLOBALS["HTTP_POST_VARS"]["db134_mensagem"]:$this->db134_mensagem);
        $this->db134_mensagemretorno = ($this->db134_mensagemretorno == ""?@$GLOBALS["HTTP_POST_VARS"]["db134_mensagemretorno"]:$this->db134_mensagemretorno);
      }else{
-       $this->db134_sequencial = ($this->db134_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db134_sequencial"]:$this->db134_sequencial);
+       $this->db134_sequencial = ($this->db134_sequencial === 0 || $this->db134_sequencial === 0.0 || $this->db134_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db134_sequencial"]:$this->db134_sequencial);
      }
    }
    // funcao para inclusao
@@ -169,7 +169,7 @@ class cl_mensagemnotificacao {
          $this->db134_sequencial = $db134_sequencial;
        }
      }
-     if(($this->db134_sequencial == null) || ($this->db134_sequencial == "") ){
+     if(($this->db134_sequencial == null) || ($this->db134_sequencial === 0 || $this->db134_sequencial === 0.0 || $this->db134_sequencial == "") ){
        $this->erro_sql = " Campo db134_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

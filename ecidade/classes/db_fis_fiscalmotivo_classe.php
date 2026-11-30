@@ -71,10 +71,10 @@ class cl_fis_fiscalmotivo
     public function atualizacampos($exclusao = false)
     {
         if (!$exclusao) {
-            $this->y46_motivo = ($this->y46_motivo == ""?@$GLOBALS["HTTP_POST_VARS"]["y46_motivo"]:$this->y46_motivo);
+            $this->y46_motivo = ($this->y46_motivo === 0 || $this->y46_motivo === 0.0 || $this->y46_motivo == ""?@$GLOBALS["HTTP_POST_VARS"]["y46_motivo"]:$this->y46_motivo);
             $this->y46_descr = ($this->y46_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["y46_descr"]:$this->y46_descr);
         } else {
-            $this->y46_motivo = ($this->y46_motivo == ""?@$GLOBALS["HTTP_POST_VARS"]["y46_motivo"]:$this->y46_motivo);
+            $this->y46_motivo = ($this->y46_motivo === 0 || $this->y46_motivo === 0.0 || $this->y46_motivo == ""?@$GLOBALS["HTTP_POST_VARS"]["y46_motivo"]:$this->y46_motivo);
         }
     }
    // funcao para inclusao

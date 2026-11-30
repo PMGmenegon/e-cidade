@@ -67,8 +67,8 @@ class cl_protdoc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->p65_coddoc = ($this->p65_coddoc == ""?@$GLOBALS["HTTP_POST_VARS"]["p65_coddoc"]:$this->p65_coddoc);
-       $this->p65_codproc = ($this->p65_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["p65_codproc"]:$this->p65_codproc);
+       $this->p65_coddoc = ($this->p65_coddoc === 0 || $this->p65_coddoc === 0.0 || $this->p65_coddoc == ""?@$GLOBALS["HTTP_POST_VARS"]["p65_coddoc"]:$this->p65_coddoc);
+       $this->p65_codproc = ($this->p65_codproc === 0 || $this->p65_codproc === 0.0 || $this->p65_codproc == ""?@$GLOBALS["HTTP_POST_VARS"]["p65_codproc"]:$this->p65_codproc);
      }else{
      }
    }

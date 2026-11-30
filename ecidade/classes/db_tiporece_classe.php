@@ -73,14 +73,14 @@ class cl_tiporece {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->p08_tipo = ($this->p08_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_tipo"]:$this->p08_tipo);
-       $this->p08_receit = ($this->p08_receit == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_receit"]:$this->p08_receit);
+       $this->p08_tipo = ($this->p08_tipo === 0 || $this->p08_tipo === 0.0 || $this->p08_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_tipo"]:$this->p08_tipo);
+       $this->p08_receit = ($this->p08_receit === 0 || $this->p08_receit === 0.0 || $this->p08_receit == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_receit"]:$this->p08_receit);
        $this->p08_descr = ($this->p08_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_descr"]:$this->p08_descr);
-       $this->p08_valor = ($this->p08_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_valor"]:$this->p08_valor);
-       $this->p08_qtufir = ($this->p08_qtufir == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_qtufir"]:$this->p08_qtufir);
+       $this->p08_valor = ($this->p08_valor === 0 || $this->p08_valor === 0.0 || $this->p08_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_valor"]:$this->p08_valor);
+       $this->p08_qtufir = ($this->p08_qtufir === 0 || $this->p08_qtufir === 0.0 || $this->p08_qtufir == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_qtufir"]:$this->p08_qtufir);
      }else{
-       $this->p08_tipo = ($this->p08_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_tipo"]:$this->p08_tipo);
-       $this->p08_receit = ($this->p08_receit == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_receit"]:$this->p08_receit);
+       $this->p08_tipo = ($this->p08_tipo === 0 || $this->p08_tipo === 0.0 || $this->p08_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_tipo"]:$this->p08_tipo);
+       $this->p08_receit = ($this->p08_receit === 0 || $this->p08_receit === 0.0 || $this->p08_receit == ""?@$GLOBALS["HTTP_POST_VARS"]["p08_receit"]:$this->p08_receit);
      }
    }
    // funcao para inclusao
@@ -115,7 +115,7 @@ class cl_tiporece {
      }
        $this->p08_tipo = $p08_tipo; 
        $this->p08_receit = $p08_receit; 
-     if(($this->p08_tipo == null) || ($this->p08_tipo == "") ){ 
+     if(($this->p08_tipo == null) || ($this->p08_tipo === 0 || $this->p08_tipo === 0.0 || $this->p08_tipo == "") ){ 
        $this->erro_sql = " Campo p08_tipo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -123,7 +123,7 @@ class cl_tiporece {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->p08_receit == null) || ($this->p08_receit == "") ){ 
+     if(($this->p08_receit == null) || ($this->p08_receit === 0 || $this->p08_receit === 0.0 || $this->p08_receit == "") ){ 
        $this->erro_sql = " Campo p08_receit nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

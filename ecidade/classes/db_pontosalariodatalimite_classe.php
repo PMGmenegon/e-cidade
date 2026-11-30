@@ -59,7 +59,7 @@ class cl_pontosalariodatalimite {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh183_sequencial = ($this->rh183_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_sequencial"]:$this->rh183_sequencial);
+       $this->rh183_sequencial = ($this->rh183_sequencial === 0 || $this->rh183_sequencial === 0.0 || $this->rh183_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_sequencial"]:$this->rh183_sequencial);
        $this->rh183_rubrica = ($this->rh183_rubrica == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_rubrica"]:$this->rh183_rubrica);
        if($this->rh183_datainicio == ""){
          $this->rh183_datainicio_dia = ($this->rh183_datainicio_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_datainicio_dia"]:$this->rh183_datainicio_dia);
@@ -77,12 +77,12 @@ class cl_pontosalariodatalimite {
             $this->rh183_datafim = $this->rh183_datafim_ano."-".$this->rh183_datafim_mes."-".$this->rh183_datafim_dia;
          }
        }
-       $this->rh183_matricula = ($this->rh183_matricula == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_matricula"]:$this->rh183_matricula);
-       $this->rh183_quantidade = ($this->rh183_quantidade == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_quantidade"]:$this->rh183_quantidade);
-       $this->rh183_instituicao = ($this->rh183_instituicao == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_instituicao"]:$this->rh183_instituicao);
-       $this->rh183_valor = ($this->rh183_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_valor"]:$this->rh183_valor);
+       $this->rh183_matricula = ($this->rh183_matricula === 0 || $this->rh183_matricula === 0.0 || $this->rh183_matricula == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_matricula"]:$this->rh183_matricula);
+       $this->rh183_quantidade = ($this->rh183_quantidade === 0 || $this->rh183_quantidade === 0.0 || $this->rh183_quantidade == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_quantidade"]:$this->rh183_quantidade);
+       $this->rh183_instituicao = ($this->rh183_instituicao === 0 || $this->rh183_instituicao === 0.0 || $this->rh183_instituicao == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_instituicao"]:$this->rh183_instituicao);
+       $this->rh183_valor = ($this->rh183_valor === 0 || $this->rh183_valor === 0.0 || $this->rh183_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_valor"]:$this->rh183_valor);
      }else{
-       $this->rh183_sequencial = ($this->rh183_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_sequencial"]:$this->rh183_sequencial);
+       $this->rh183_sequencial = ($this->rh183_sequencial === 0 || $this->rh183_sequencial === 0.0 || $this->rh183_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh183_sequencial"]:$this->rh183_sequencial);
      }
    }
    // funcao para Inclusão
@@ -166,7 +166,7 @@ class cl_pontosalariodatalimite {
          $this->rh183_sequencial = $rh183_sequencial; 
        }
      }
-     if(($this->rh183_sequencial == null) || ($this->rh183_sequencial == "") ){ 
+     if(($this->rh183_sequencial == null) || ($this->rh183_sequencial === 0 || $this->rh183_sequencial === 0.0 || $this->rh183_sequencial == "") ){ 
        $this->erro_sql = " Campo rh183_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

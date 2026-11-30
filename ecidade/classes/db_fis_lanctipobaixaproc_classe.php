@@ -83,7 +83,7 @@ class cl_fis_lanctipobaixaproc
     public function atualizacampos($exclusao = false)
     {
         if (!$exclusao) {
-            $this->nl24_baixaproc = ($this->nl24_baixaproc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_baixaproc"]:$this->nl24_baixaproc);
+            $this->nl24_baixaproc = ($this->nl24_baixaproc === 0 || $this->nl24_baixaproc === 0.0 || $this->nl24_baixaproc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_baixaproc"]:$this->nl24_baixaproc);
             if ($this->nl24_dtbaixa == "") {
                 $this->nl24_dtbaixa_dia = ($this->nl24_dtbaixa_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_dtbaixa_dia"]:$this->nl24_dtbaixa_dia);
                 $this->nl24_dtbaixa_mes = ($this->nl24_dtbaixa_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_dtbaixa_mes"]:$this->nl24_dtbaixa_mes);
@@ -92,7 +92,7 @@ class cl_fis_lanctipobaixaproc
                      $this->nl24_dtbaixa = $this->nl24_dtbaixa_ano."-".$this->nl24_dtbaixa_mes."-".$this->nl24_dtbaixa_dia;
                 }
             }
-            $this->nl24_usuario = ($this->nl24_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_usuario"]:$this->nl24_usuario);
+            $this->nl24_usuario = ($this->nl24_usuario === 0 || $this->nl24_usuario === 0.0 || $this->nl24_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_usuario"]:$this->nl24_usuario);
             if ($this->nl24_data == "") {
                 $this->nl24_data_dia = ($this->nl24_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_data_dia"]:$this->nl24_data_dia);
                 $this->nl24_data_mes = ($this->nl24_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_data_mes"]:$this->nl24_data_mes);
@@ -103,7 +103,7 @@ class cl_fis_lanctipobaixaproc
             }
             $this->nl24_hora = ($this->nl24_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_hora"]:$this->nl24_hora);
         } else {
-            $this->nl24_baixaproc = ($this->nl24_baixaproc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_baixaproc"]:$this->nl24_baixaproc);
+            $this->nl24_baixaproc = ($this->nl24_baixaproc === 0 || $this->nl24_baixaproc === 0.0 || $this->nl24_baixaproc == ""?@$GLOBALS["HTTP_POST_VARS"]["nl24_baixaproc"]:$this->nl24_baixaproc);
         }
     }
    // funcao para inclusao

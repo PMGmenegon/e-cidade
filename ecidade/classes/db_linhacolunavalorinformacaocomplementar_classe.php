@@ -47,12 +47,12 @@ class cl_linhacolunavalorinformacaocomplementar
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->o157_orcparamseqorcparamseqcoluna = ($this->o157_orcparamseqorcparamseqcoluna == ""?@$GLOBALS["HTTP_POST_VARS"]["o157_orcparamseqorcparamseqcoluna"]:$this->o157_orcparamseqorcparamseqcoluna);
-       $this->o157_conplanoinfocomplementar = ($this->o157_conplanoinfocomplementar == ""?@$GLOBALS["HTTP_POST_VARS"]["o157_conplanoinfocomplementar"]:$this->o157_conplanoinfocomplementar);
+       $this->o157_orcparamseqorcparamseqcoluna = ($this->o157_orcparamseqorcparamseqcoluna === 0 || $this->o157_orcparamseqorcparamseqcoluna === 0.0 || $this->o157_orcparamseqorcparamseqcoluna == ""?@$GLOBALS["HTTP_POST_VARS"]["o157_orcparamseqorcparamseqcoluna"]:$this->o157_orcparamseqorcparamseqcoluna);
+       $this->o157_conplanoinfocomplementar = ($this->o157_conplanoinfocomplementar === 0 || $this->o157_conplanoinfocomplementar === 0.0 || $this->o157_conplanoinfocomplementar == ""?@$GLOBALS["HTTP_POST_VARS"]["o157_conplanoinfocomplementar"]:$this->o157_conplanoinfocomplementar);
        $this->o157_valor = ($this->o157_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["o157_valor"]:$this->o157_valor);
-       $this->o157_sequencial = ($this->o157_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o157_sequencial"]:$this->o157_sequencial);
+       $this->o157_sequencial = ($this->o157_sequencial === 0 || $this->o157_sequencial === 0.0 || $this->o157_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o157_sequencial"]:$this->o157_sequencial);
      }else{
-       $this->o157_sequencial = ($this->o157_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o157_sequencial"]:$this->o157_sequencial);
+       $this->o157_sequencial = ($this->o157_sequencial === 0 || $this->o157_sequencial === 0.0 || $this->o157_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o157_sequencial"]:$this->o157_sequencial);
      }
    }
 
@@ -110,7 +110,7 @@ class cl_linhacolunavalorinformacaocomplementar
          $this->o157_sequencial = $o157_sequencial; 
        }
      }
-     if(($this->o157_sequencial == null) || ($this->o157_sequencial == "") ){ 
+     if(($this->o157_sequencial == null) || ($this->o157_sequencial === 0 || $this->o157_sequencial === 0.0 || $this->o157_sequencial == "") ){ 
        $this->erro_sql = " Campo o157_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

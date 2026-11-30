@@ -78,9 +78,9 @@ class cl_licitdot {
        $this->l06_tipo = ($this->l06_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["l06_tipo"]:$this->l06_tipo);
        $this->l06_numero = ($this->l06_numero == ""?@$GLOBALS["HTTP_POST_VARS"]["l06_numero"]:$this->l06_numero);
        $this->l06_item = ($this->l06_item == ""?@$GLOBALS["HTTP_POST_VARS"]["l06_item"]:$this->l06_item);
-       $this->l06_quant = ($this->l06_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["l06_quant"]:$this->l06_quant);
-       $this->l06_orcam = ($this->l06_orcam == ""?@$GLOBALS["HTTP_POST_VARS"]["l06_orcam"]:$this->l06_orcam);
-       $this->l06_valor = ($this->l06_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["l06_valor"]:$this->l06_valor);
+       $this->l06_quant = ($this->l06_quant === 0 || $this->l06_quant === 0.0 || $this->l06_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["l06_quant"]:$this->l06_quant);
+       $this->l06_orcam = ($this->l06_orcam === 0 || $this->l06_orcam === 0.0 || $this->l06_orcam == ""?@$GLOBALS["HTTP_POST_VARS"]["l06_orcam"]:$this->l06_orcam);
+       $this->l06_valor = ($this->l06_valor === 0 || $this->l06_valor === 0.0 || $this->l06_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["l06_valor"]:$this->l06_valor);
      }else{
      }
    }

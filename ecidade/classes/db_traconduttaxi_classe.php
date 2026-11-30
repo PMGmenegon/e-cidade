@@ -86,9 +86,9 @@ class cl_traconduttaxi {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr22_id = ($this->tr22_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_id"]:$this->tr22_id);
-       $this->tr22_numcgm = ($this->tr22_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_numcgm"]:$this->tr22_numcgm);
-       $this->tr22_idveicperm = ($this->tr22_idveicperm == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_idveicperm"]:$this->tr22_idveicperm);
+       $this->tr22_id = ($this->tr22_id === 0 || $this->tr22_id === 0.0 || $this->tr22_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_id"]:$this->tr22_id);
+       $this->tr22_numcgm = ($this->tr22_numcgm === 0 || $this->tr22_numcgm === 0.0 || $this->tr22_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_numcgm"]:$this->tr22_numcgm);
+       $this->tr22_idveicperm = ($this->tr22_idveicperm === 0 || $this->tr22_idveicperm === 0.0 || $this->tr22_idveicperm == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_idveicperm"]:$this->tr22_idveicperm);
        $this->tr22_cnh = ($this->tr22_cnh == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_cnh"]:$this->tr22_cnh);
        $this->tr22_categoria = ($this->tr22_categoria == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_categoria"]:$this->tr22_categoria);
        if($this->tr22_dtvalidcnh == ""){
@@ -99,12 +99,12 @@ class cl_traconduttaxi {
             $this->tr22_dtvalidcnh = $this->tr22_dtvalidcnh_ano."-".$this->tr22_dtvalidcnh_mes."-".$this->tr22_dtvalidcnh_dia;
          }
        }
-       $this->tr22_ruaid = ($this->tr22_ruaid == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_ruaid"]:$this->tr22_ruaid);
+       $this->tr22_ruaid = ($this->tr22_ruaid === 0 || $this->tr22_ruaid === 0.0 || $this->tr22_ruaid == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_ruaid"]:$this->tr22_ruaid);
        $this->tr22_nro = ($this->tr22_nro == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_nro"]:$this->tr22_nro);
-       $this->tr22_bairroid = ($this->tr22_bairroid == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_bairroid"]:$this->tr22_bairroid);
+       $this->tr22_bairroid = ($this->tr22_bairroid === 0 || $this->tr22_bairroid === 0.0 || $this->tr22_bairroid == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_bairroid"]:$this->tr22_bairroid);
        $this->tr22_complem = ($this->tr22_complem == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_complem"]:$this->tr22_complem);
      }else{
-       $this->tr22_id = ($this->tr22_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_id"]:$this->tr22_id);
+       $this->tr22_id = ($this->tr22_id === 0 || $this->tr22_id === 0.0 || $this->tr22_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr22_id"]:$this->tr22_id);
      }
    }
    // funcao para inclusao
@@ -180,7 +180,7 @@ class cl_traconduttaxi {
        return false;
      }
        $this->tr22_id = $tr22_id; 
-     if(($this->tr22_id == null) || ($this->tr22_id == "") ){ 
+     if(($this->tr22_id == null) || ($this->tr22_id === 0 || $this->tr22_id === 0.0 || $this->tr22_id == "") ){ 
        $this->erro_sql = " Campo tr22_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

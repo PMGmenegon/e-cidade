@@ -43,10 +43,10 @@ class cl_prioridadetipo
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao == false) {
-            $this->la69_sequencial = ($this->la69_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["la69_sequencial"] : $this->la69_sequencial);
+            $this->la69_sequencial = ($this->la69_sequencial === 0 || $this->la69_sequencial === 0.0 || $this->la69_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["la69_sequencial"] : $this->la69_sequencial);
             $this->la69_descricao = ($this->la69_descricao == "" ? @$GLOBALS["HTTP_POST_VARS"]["la69_descricao"] : $this->la69_descricao);
         } else {
-            $this->la69_sequencial = ($this->la69_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["la69_sequencial"] : $this->la69_sequencial);
+            $this->la69_sequencial = ($this->la69_sequencial === 0 || $this->la69_sequencial === 0.0 || $this->la69_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["la69_sequencial"] : $this->la69_sequencial);
         }
     }
 
@@ -98,7 +98,7 @@ class cl_prioridadetipo
                 $this->la69_sequencial = $la69_sequencial;
             }
         }
-        if (($this->la69_sequencial == null) || ($this->la69_sequencial == "")) {
+        if (($this->la69_sequencial == null) || ($this->la69_sequencial === 0 || $this->la69_sequencial === 0.0 || $this->la69_sequencial == "")) {
             $this->erro_sql = " Campo la69_sequencial não declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

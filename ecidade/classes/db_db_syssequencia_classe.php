@@ -77,15 +77,15 @@ class cl_db_syssequencia {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->codsequencia = ($this->codsequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequencia"]:$this->codsequencia);
+       $this->codsequencia = ($this->codsequencia === 0 || $this->codsequencia === 0.0 || $this->codsequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequencia"]:$this->codsequencia);
        $this->nomesequencia = ($this->nomesequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["nomesequencia"]:$this->nomesequencia);
-       $this->incrseq = ($this->incrseq == ""?@$GLOBALS["HTTP_POST_VARS"]["incrseq"]:$this->incrseq);
-       $this->minvalueseq = ($this->minvalueseq == ""?@$GLOBALS["HTTP_POST_VARS"]["minvalueseq"]:$this->minvalueseq);
-       $this->maxvalueseq = ($this->maxvalueseq == ""?@$GLOBALS["HTTP_POST_VARS"]["maxvalueseq"]:$this->maxvalueseq);
-       $this->startseq = ($this->startseq == ""?@$GLOBALS["HTTP_POST_VARS"]["startseq"]:$this->startseq);
-       $this->cacheseq = ($this->cacheseq == ""?@$GLOBALS["HTTP_POST_VARS"]["cacheseq"]:$this->cacheseq);
+       $this->incrseq = ($this->incrseq === 0 || $this->incrseq === 0.0 || $this->incrseq == ""?@$GLOBALS["HTTP_POST_VARS"]["incrseq"]:$this->incrseq);
+       $this->minvalueseq = ($this->minvalueseq === 0 || $this->minvalueseq === 0.0 || $this->minvalueseq == ""?@$GLOBALS["HTTP_POST_VARS"]["minvalueseq"]:$this->minvalueseq);
+       $this->maxvalueseq = ($this->maxvalueseq === 0 || $this->maxvalueseq === 0.0 || $this->maxvalueseq == ""?@$GLOBALS["HTTP_POST_VARS"]["maxvalueseq"]:$this->maxvalueseq);
+       $this->startseq = ($this->startseq === 0 || $this->startseq === 0.0 || $this->startseq == ""?@$GLOBALS["HTTP_POST_VARS"]["startseq"]:$this->startseq);
+       $this->cacheseq = ($this->cacheseq === 0 || $this->cacheseq === 0.0 || $this->cacheseq == ""?@$GLOBALS["HTTP_POST_VARS"]["cacheseq"]:$this->cacheseq);
      }else{
-       $this->codsequencia = ($this->codsequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequencia"]:$this->codsequencia);
+       $this->codsequencia = ($this->codsequencia === 0 || $this->codsequencia === 0.0 || $this->codsequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["codsequencia"]:$this->codsequencia);
      }
    }
    // funcao para inclusao
@@ -146,7 +146,7 @@ class cl_db_syssequencia {
        return false;
      }
        $this->codsequencia = $codsequencia; 
-     if(($this->codsequencia == null) || ($this->codsequencia == "") ){ 
+     if(($this->codsequencia == null) || ($this->codsequencia === 0 || $this->codsequencia === 0.0 || $this->codsequencia == "") ){ 
        $this->erro_sql = " Campo codsequencia nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

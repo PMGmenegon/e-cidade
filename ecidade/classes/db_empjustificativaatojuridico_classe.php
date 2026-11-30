@@ -45,11 +45,11 @@ class cl_empjustificativaatojuridico
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->e175_sequencial = ($this->e175_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e175_sequencial"]:$this->e175_sequencial);
-       $this->e175_empempenho = ($this->e175_empempenho == ""?@$GLOBALS["HTTP_POST_VARS"]["e175_empempenho"]:$this->e175_empempenho);
-       $this->e175_justificativaatojuridico = ($this->e175_justificativaatojuridico == ""?@$GLOBALS["HTTP_POST_VARS"]["e175_justificativaatojuridico"]:$this->e175_justificativaatojuridico);
+       $this->e175_sequencial = ($this->e175_sequencial === 0 || $this->e175_sequencial === 0.0 || $this->e175_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e175_sequencial"]:$this->e175_sequencial);
+       $this->e175_empempenho = ($this->e175_empempenho === 0 || $this->e175_empempenho === 0.0 || $this->e175_empempenho == ""?@$GLOBALS["HTTP_POST_VARS"]["e175_empempenho"]:$this->e175_empempenho);
+       $this->e175_justificativaatojuridico = ($this->e175_justificativaatojuridico === 0 || $this->e175_justificativaatojuridico === 0.0 || $this->e175_justificativaatojuridico == ""?@$GLOBALS["HTTP_POST_VARS"]["e175_justificativaatojuridico"]:$this->e175_justificativaatojuridico);
      }else{
-       $this->e175_sequencial = ($this->e175_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e175_sequencial"]:$this->e175_sequencial);
+       $this->e175_sequencial = ($this->e175_sequencial === 0 || $this->e175_sequencial === 0.0 || $this->e175_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["e175_sequencial"]:$this->e175_sequencial);
      }
    }
 
@@ -98,7 +98,7 @@ class cl_empjustificativaatojuridico
          $this->e175_sequencial = $e175_sequencial; 
        }
      }
-     if(($this->e175_sequencial == null) || ($this->e175_sequencial == "") ){ 
+     if(($this->e175_sequencial == null) || ($this->e175_sequencial === 0 || $this->e175_sequencial === 0.0 || $this->e175_sequencial == "") ){ 
        $this->erro_sql = " Campo e175_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

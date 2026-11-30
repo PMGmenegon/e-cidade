@@ -83,18 +83,18 @@ class cl_liclicitafornitem {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->l23_codigo = ($this->l23_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_codigo"]:$this->l23_codigo);
-       $this->l23_codliclicitaforne = ($this->l23_codliclicitaforne == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_codliclicitaforne"]:$this->l23_codliclicitaforne);
-       $this->l23_codliclicitem = ($this->l23_codliclicitem == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_codliclicitem"]:$this->l23_codliclicitem);
+       $this->l23_codigo = ($this->l23_codigo === 0 || $this->l23_codigo === 0.0 || $this->l23_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_codigo"]:$this->l23_codigo);
+       $this->l23_codliclicitaforne = ($this->l23_codliclicitaforne === 0 || $this->l23_codliclicitaforne === 0.0 || $this->l23_codliclicitaforne == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_codliclicitaforne"]:$this->l23_codliclicitaforne);
+       $this->l23_codliclicitem = ($this->l23_codliclicitem === 0 || $this->l23_codliclicitem === 0.0 || $this->l23_codliclicitem == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_codliclicitem"]:$this->l23_codliclicitem);
        $this->l23_obs = ($this->l23_obs == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_obs"]:$this->l23_obs);
        $this->l23_condpag = ($this->l23_condpag == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_condpag"]:$this->l23_condpag);
        $this->l23_prazo = ($this->l23_prazo == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_prazo"]:$this->l23_prazo);
        $this->l23_garantia = ($this->l23_garantia == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_garantia"]:$this->l23_garantia);
-       $this->l23_quantcot = ($this->l23_quantcot == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_quantcot"]:$this->l23_quantcot);
-       $this->l23_valcot = ($this->l23_valcot == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_valcot"]:$this->l23_valcot);
-       $this->l23_pontuacao = ($this->l23_pontuacao == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_pontuacao"]:$this->l23_pontuacao);
+       $this->l23_quantcot = ($this->l23_quantcot === 0 || $this->l23_quantcot === 0.0 || $this->l23_quantcot == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_quantcot"]:$this->l23_quantcot);
+       $this->l23_valcot = ($this->l23_valcot === 0 || $this->l23_valcot === 0.0 || $this->l23_valcot == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_valcot"]:$this->l23_valcot);
+       $this->l23_pontuacao = ($this->l23_pontuacao === 0 || $this->l23_pontuacao === 0.0 || $this->l23_pontuacao == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_pontuacao"]:$this->l23_pontuacao);
      }else{
-       $this->l23_codigo = ($this->l23_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_codigo"]:$this->l23_codigo);
+       $this->l23_codigo = ($this->l23_codigo === 0 || $this->l23_codigo === 0.0 || $this->l23_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["l23_codigo"]:$this->l23_codigo);
      }
    }
    // funcao para inclusao
@@ -196,7 +196,7 @@ class cl_liclicitafornitem {
          $this->l23_codigo = $l23_codigo;
        }
      }
-     if(($this->l23_codigo == null) || ($this->l23_codigo == "") ){
+     if(($this->l23_codigo == null) || ($this->l23_codigo === 0 || $this->l23_codigo === 0.0 || $this->l23_codigo == "") ){
        $this->erro_sql = " Campo l23_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

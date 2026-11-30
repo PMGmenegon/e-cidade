@@ -67,10 +67,10 @@ class cl_grupoutilizacao {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->db138_sequencial = ($this->db138_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db138_sequencial"]:$this->db138_sequencial);
+       $this->db138_sequencial = ($this->db138_sequencial === 0 || $this->db138_sequencial === 0.0 || $this->db138_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db138_sequencial"]:$this->db138_sequencial);
        $this->db138_descricao = ($this->db138_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["db138_descricao"]:$this->db138_descricao);
      }else{
-       $this->db138_sequencial = ($this->db138_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db138_sequencial"]:$this->db138_sequencial);
+       $this->db138_sequencial = ($this->db138_sequencial === 0 || $this->db138_sequencial === 0.0 || $this->db138_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["db138_sequencial"]:$this->db138_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_grupoutilizacao {
          $this->db138_sequencial = $db138_sequencial;
        }
      }
-     if(($this->db138_sequencial == null) || ($this->db138_sequencial == "") ){
+     if(($this->db138_sequencial == null) || ($this->db138_sequencial === 0 || $this->db138_sequencial === 0.0 || $this->db138_sequencial == "") ){
        $this->erro_sql = " Campo db138_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

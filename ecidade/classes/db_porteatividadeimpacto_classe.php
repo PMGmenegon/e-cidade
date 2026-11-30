@@ -67,10 +67,10 @@ class cl_porteatividadeimpacto {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->am02_sequencial = ($this->am02_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["am02_sequencial"]:$this->am02_sequencial);
+       $this->am02_sequencial = ($this->am02_sequencial === 0 || $this->am02_sequencial === 0.0 || $this->am02_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["am02_sequencial"]:$this->am02_sequencial);
        $this->am02_descricao = ($this->am02_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["am02_descricao"]:$this->am02_descricao);
      }else{
-       $this->am02_sequencial = ($this->am02_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["am02_sequencial"]:$this->am02_sequencial);
+       $this->am02_sequencial = ($this->am02_sequencial === 0 || $this->am02_sequencial === 0.0 || $this->am02_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["am02_sequencial"]:$this->am02_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_porteatividadeimpacto {
          $this->am02_sequencial = $am02_sequencial;
        }
      }
-     if(($this->am02_sequencial == null) || ($this->am02_sequencial == "") ){
+     if(($this->am02_sequencial == null) || ($this->am02_sequencial === 0 || $this->am02_sequencial === 0.0 || $this->am02_sequencial == "") ){
        $this->erro_sql = " Campo am02_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

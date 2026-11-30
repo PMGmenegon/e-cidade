@@ -69,11 +69,11 @@ class cl_etnia {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->s200_codigo = ($this->s200_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["s200_codigo"]:$this->s200_codigo);
+       $this->s200_codigo = ($this->s200_codigo === 0 || $this->s200_codigo === 0.0 || $this->s200_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["s200_codigo"]:$this->s200_codigo);
        $this->s200_identificador = ($this->s200_identificador == ""?@$GLOBALS["HTTP_POST_VARS"]["s200_identificador"]:$this->s200_identificador);
        $this->s200_descricao = ($this->s200_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["s200_descricao"]:$this->s200_descricao);
      }else{
-       $this->s200_codigo = ($this->s200_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["s200_codigo"]:$this->s200_codigo);
+       $this->s200_codigo = ($this->s200_codigo === 0 || $this->s200_codigo === 0.0 || $this->s200_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["s200_codigo"]:$this->s200_codigo);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_etnia {
          $this->s200_codigo = $s200_codigo;
        }
      }
-     if(($this->s200_codigo == null) || ($this->s200_codigo == "") ){
+     if(($this->s200_codigo == null) || ($this->s200_codigo === 0 || $this->s200_codigo === 0.0 || $this->s200_codigo == "") ){
        $this->erro_sql = " Campo s200_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

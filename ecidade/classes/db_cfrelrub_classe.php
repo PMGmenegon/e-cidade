@@ -115,7 +115,7 @@ class cl_cfrelrub {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r43_codigo = ($this->r43_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_codigo"]:$this->r43_codigo);
+       $this->r43_codigo = ($this->r43_codigo === 0 || $this->r43_codigo === 0.0 || $this->r43_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_codigo"]:$this->r43_codigo);
        $this->r43_tit1 = ($this->r43_tit1 == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_tit1"]:$this->r43_tit1);
        $this->r43_tit2 = ($this->r43_tit2 == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_tit2"]:$this->r43_tit2);
        $this->r43_rub1 = ($this->r43_rub1 == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_rub1"]:$this->r43_rub1);
@@ -129,7 +129,7 @@ class cl_cfrelrub {
        $this->r43_qv4 = ($this->r43_qv4 == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_qv4"]:$this->r43_qv4);
        $this->r43_qv5 = ($this->r43_qv5 == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_qv5"]:$this->r43_qv5);
        $this->r43_soma = ($this->r43_soma == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_soma"]:$this->r43_soma);
-       $this->r43_selec = ($this->r43_selec == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_selec"]:$this->r43_selec);
+       $this->r43_selec = ($this->r43_selec === 0 || $this->r43_selec === 0.0 || $this->r43_selec == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_selec"]:$this->r43_selec);
        $this->r43_formul = ($this->r43_formul == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_formul"]:$this->r43_formul);
        $this->r43_rub6 = ($this->r43_rub6 == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_rub6"]:$this->r43_rub6);
        $this->r43_rub7 = ($this->r43_rub7 == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_rub7"]:$this->r43_rub7);
@@ -142,7 +142,7 @@ class cl_cfrelrub {
        $this->r43_qv9 = ($this->r43_qv9 == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_qv9"]:$this->r43_qv9);
        $this->r43_qv10 = ($this->r43_qv10 == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_qv10"]:$this->r43_qv10);
      }else{
-       $this->r43_codigo = ($this->r43_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_codigo"]:$this->r43_codigo);
+       $this->r43_codigo = ($this->r43_codigo === 0 || $this->r43_codigo === 0.0 || $this->r43_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["r43_codigo"]:$this->r43_codigo);
      }
    }
    // funcao para inclusao
@@ -374,7 +374,7 @@ class cl_cfrelrub {
        return false;
      }
        $this->r43_codigo = $r43_codigo; 
-     if(($this->r43_codigo == null) || ($this->r43_codigo == "") ){ 
+     if(($this->r43_codigo == null) || ($this->r43_codigo === 0 || $this->r43_codigo === 0.0 || $this->r43_codigo == "") ){ 
        $this->erro_sql = " Campo r43_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

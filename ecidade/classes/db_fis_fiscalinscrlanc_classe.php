@@ -67,10 +67,10 @@ class cl_fis_fiscalinscrlanc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->nl12_codnoti = ($this->nl12_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl12_codnoti"]:$this->nl12_codnoti);
-       $this->nl12_inscr = ($this->nl12_inscr == ""?@$GLOBALS["HTTP_POST_VARS"]["nl12_inscr"]:$this->nl12_inscr);
+       $this->nl12_codnoti = ($this->nl12_codnoti === 0 || $this->nl12_codnoti === 0.0 || $this->nl12_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl12_codnoti"]:$this->nl12_codnoti);
+       $this->nl12_inscr = ($this->nl12_inscr === 0 || $this->nl12_inscr === 0.0 || $this->nl12_inscr == ""?@$GLOBALS["HTTP_POST_VARS"]["nl12_inscr"]:$this->nl12_inscr);
      }else{
-       $this->nl12_codnoti = ($this->nl12_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl12_codnoti"]:$this->nl12_codnoti);
+       $this->nl12_codnoti = ($this->nl12_codnoti === 0 || $this->nl12_codnoti === 0.0 || $this->nl12_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl12_codnoti"]:$this->nl12_codnoti);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_fis_fiscalinscrlanc {
        return false;
      }
        $this->nl12_codnoti = $nl12_codnoti;
-     if(($this->nl12_codnoti == null) || ($this->nl12_codnoti == "") ){
+     if(($this->nl12_codnoti == null) || ($this->nl12_codnoti === 0 || $this->nl12_codnoti === 0.0 || $this->nl12_codnoti == "") ){
        $this->erro_sql = " Campo nl12_codnoti nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

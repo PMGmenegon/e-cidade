@@ -53,15 +53,15 @@ class cl_certforlaud
   public function atualizacampos($exclusao = false)
   {
     if ($exclusao == false) {
-      $this->j178_sequencial = ($this->j178_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_sequencial"] : $this->j178_sequencial);
-      $this->j178_matricula = ($this->j178_matricula == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_matricula"] : $this->j178_matricula);
+      $this->j178_sequencial = ($this->j178_sequencial === 0 || $this->j178_sequencial === 0.0 || $this->j178_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_sequencial"] : $this->j178_sequencial);
+      $this->j178_matricula = ($this->j178_matricula === 0 || $this->j178_matricula === 0.0 || $this->j178_matricula == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_matricula"] : $this->j178_matricula);
       $this->j178_emissao = ($this->j178_emissao == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_emissao"] : $this->j178_emissao);
-      $this->j178_usuario = ($this->j178_usuario == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_usuario"] : $this->j178_usuario);
+      $this->j178_usuario = ($this->j178_usuario === 0 || $this->j178_usuario === 0.0 || $this->j178_usuario == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_usuario"] : $this->j178_usuario);
       $this->j178_titular = ($this->j178_titular == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_titular"] : $this->j178_titular);
       $this->j178_processo = ($this->j178_processo == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_processo"] : $this->j178_processo);
       $this->j178_observacao = ($this->j178_observacao == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_observacao"] : $this->j178_observacao);
     } else {
-      $this->j178_sequencial = ($this->j178_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_sequencial"] : $this->j178_sequencial);
+      $this->j178_sequencial = ($this->j178_sequencial === 0 || $this->j178_sequencial === 0.0 || $this->j178_sequencial == "" ? @$GLOBALS["HTTP_POST_VARS"]["j178_sequencial"] : $this->j178_sequencial);
     }
   }
 
@@ -90,7 +90,7 @@ class cl_certforlaud
       $this->j178_usuario = "0";
     }
     $this->j178_sequencial = $j178_sequencial;
-    if (($this->j178_sequencial == null) || ($this->j178_sequencial == "")) {
+    if (($this->j178_sequencial == null) || ($this->j178_sequencial === 0 || $this->j178_sequencial === 0.0 || $this->j178_sequencial == "")) {
       $this->erro_sql = " Campo j178_sequencial não declarado.";
       $this->erro_banco = "Chave Primaria zerada.";
       $this->erro_msg   = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";

@@ -66,7 +66,7 @@ class cl_fis_fisdocdep{
    // funcao para Inclusão
   public function incluir (){
 
-    if($this->fd02_coddep == ''){
+    if($this->fd02_coddep === 0 || $this->fd02_coddep === 0.0 || $this->fd02_coddep == ''){
       $this->erro_sql    = " Campo Departamento não Informado.";
       $this->erro_campo  = "fd02_coddep";
       $this->erro_banco  = "";

@@ -70,7 +70,7 @@ class cl_fis_grupotipoandamento_tipoandam{
    public function incluir (){
     $this->atualizacampos();
 
-     if($this->fi30_grupo == "" ){
+     if($this->fi30_grupo === 0 || $this->fi30_grupo === 0.0 || $this->fi30_grupo == "" ){
        $this->erro_sql    = "Grupo não informado.";
        $this->erro_campo  = "fi30_grupo";
        $this->erro_banco  = "";
@@ -80,7 +80,7 @@ class cl_fis_grupotipoandamento_tipoandam{
        return false;
      }
 
-     if($this->fi30_tipoandam == "" ){
+     if($this->fi30_tipoandam === 0 || $this->fi30_tipoandam === 0.0 || $this->fi30_tipoandam == "" ){
        $this->erro_sql    = "Tipo de andamento não informado.";
        $this->erro_campo  = "fi30_grupo";
        $this->erro_banco  = "";
@@ -138,7 +138,7 @@ class cl_fis_grupotipoandamento_tipoandam{
        return false;
      }
 
-     if($this->fi30_grupo == "" ){
+     if($this->fi30_grupo === 0 || $this->fi30_grupo === 0.0 || $this->fi30_grupo == "" ){
        $this->erro_sql    = "Grupo não informado.";
        $this->erro_campo  = "fi30_grupo";
        $this->erro_banco  = "";
@@ -148,7 +148,7 @@ class cl_fis_grupotipoandamento_tipoandam{
        return false;
      }
 
-     if($this->fi30_tipoandam == "" ){
+     if($this->fi30_tipoandam === 0 || $this->fi30_tipoandam === 0.0 || $this->fi30_tipoandam == "" ){
        $this->erro_sql    = "Tipo de andamento não informado.";
        $this->erro_campo  = "fi30_grupo";
        $this->erro_banco  = "";

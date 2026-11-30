@@ -109,9 +109,9 @@ class cl_manprev {
          }
        }
        $this->t10_numemp = ($this->t10_numemp == ""?@$GLOBALS["HTTP_POST_VARS"]["t10_numemp"]:$this->t10_numemp);
-       $this->t10_numcgm = ($this->t10_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["t10_numcgm"]:$this->t10_numcgm);
+       $this->t10_numcgm = ($this->t10_numcgm === 0 || $this->t10_numcgm === 0.0 || $this->t10_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["t10_numcgm"]:$this->t10_numcgm);
        $this->t10_ntfisc = ($this->t10_ntfisc == ""?@$GLOBALS["HTTP_POST_VARS"]["t10_ntfisc"]:$this->t10_ntfisc);
-       $this->t10_valor = ($this->t10_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["t10_valor"]:$this->t10_valor);
+       $this->t10_valor = ($this->t10_valor === 0 || $this->t10_valor === 0.0 || $this->t10_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["t10_valor"]:$this->t10_valor);
        if($this->t10_garant == ""){
          $this->t10_garant_dia = ($this->t10_garant_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["t10_garant_dia"]:$this->t10_garant_dia);
          $this->t10_garant_mes = ($this->t10_garant_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["t10_garant_mes"]:$this->t10_garant_mes);

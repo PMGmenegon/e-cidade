@@ -80,12 +80,12 @@ class cl_db_ordemagenda {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->sequencia = ($this->sequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["sequencia"]:$this->sequencia);
+       $this->sequencia = ($this->sequencia === 0 || $this->sequencia === 0.0 || $this->sequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["sequencia"]:$this->sequencia);
        $this->codordem = ($this->codordem == ""?@$GLOBALS["HTTP_POST_VARS"]["codordem"]:$this->codordem);
-       $this->ordem = ($this->ordem == ""?@$GLOBALS["HTTP_POST_VARS"]["ordem"]:$this->ordem);
+       $this->ordem = ($this->ordem === 0 || $this->ordem === 0.0 || $this->ordem == ""?@$GLOBALS["HTTP_POST_VARS"]["ordem"]:$this->ordem);
        $this->horaini = ($this->horaini == ""?@$GLOBALS["HTTP_POST_VARS"]["horaini"]:$this->horaini);
        $this->horafim = ($this->horafim == ""?@$GLOBALS["HTTP_POST_VARS"]["horafim"]:$this->horafim);
-       $this->id_usuario = ($this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
+       $this->id_usuario = ($this->id_usuario === 0 || $this->id_usuario === 0.0 || $this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
        if($this->data == ""){
          $this->data_dia = ($this->data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["data_dia"]:$this->data_dia);
          $this->data_mes = ($this->data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["data_mes"]:$this->data_mes);
@@ -95,7 +95,7 @@ class cl_db_ordemagenda {
          }
        }
      }else{
-       $this->sequencia = ($this->sequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["sequencia"]:$this->sequencia);
+       $this->sequencia = ($this->sequencia === 0 || $this->sequencia === 0.0 || $this->sequencia == ""?@$GLOBALS["HTTP_POST_VARS"]["sequencia"]:$this->sequencia);
      }
    }
    // funcao para inclusao
@@ -179,7 +179,7 @@ class cl_db_ordemagenda {
          $this->sequencia = $sequencia; 
        }
      }
-     if(($this->sequencia == null) || ($this->sequencia == "") ){ 
+     if(($this->sequencia == null) || ($this->sequencia === 0 || $this->sequencia === 0.0 || $this->sequencia == "") ){ 
        $this->erro_sql = " Campo sequencia nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

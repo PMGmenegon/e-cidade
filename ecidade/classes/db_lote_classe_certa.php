@@ -57,7 +57,7 @@ class cl_lote {
                  j34_areal = float8 = Area Medida 
                  ";
    //funcao construtor da classe 
-   function cl_lote() { 
+   function __construct() { 
      //classes dos rotulos dos campos
      $this->rotulo = new rotulo("lote"); 
      $this->pagina_retorno =  basename($GLOBALS["HTTP_SERVER_VARS"]["PHP_SELF"]);
@@ -74,15 +74,15 @@ class cl_lote {
    // funcao para atualizar campos
    function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->j34_idbql = ($this->j34_idbql == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_idbql"]:$this->j34_idbql);
+       $this->j34_idbql = ($this->j34_idbql === 0 || $this->j34_idbql === 0.0 || $this->j34_idbql == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_idbql"]:$this->j34_idbql);
        $this->j34_setor = ($this->j34_setor == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_setor"]:$this->j34_setor);
        $this->j34_quadra = ($this->j34_quadra == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_quadra"]:$this->j34_quadra);
        $this->j34_lote = ($this->j34_lote == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_lote"]:$this->j34_lote);
-       $this->j34_area = ($this->j34_area == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_area"]:$this->j34_area);
-       $this->j34_bairro = ($this->j34_bairro == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_bairro"]:$this->j34_bairro);
-       $this->j34_areal = ($this->j34_areal == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_areal"]:$this->j34_areal);
+       $this->j34_area = ($this->j34_area === 0 || $this->j34_area === 0.0 || $this->j34_area == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_area"]:$this->j34_area);
+       $this->j34_bairro = ($this->j34_bairro === 0 || $this->j34_bairro === 0.0 || $this->j34_bairro == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_bairro"]:$this->j34_bairro);
+       $this->j34_areal = ($this->j34_areal === 0 || $this->j34_areal === 0.0 || $this->j34_areal == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_areal"]:$this->j34_areal);
      }else{
-       $this->j34_idbql = ($this->j34_idbql == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_idbql"]:$this->j34_idbql);
+       $this->j34_idbql = ($this->j34_idbql === 0 || $this->j34_idbql === 0.0 || $this->j34_idbql == ""?@$GLOBALS["HTTP_POST_VARS"]["j34_idbql"]:$this->j34_idbql);
      }
    }
    // funcao para inclusao
@@ -166,7 +166,7 @@ class cl_lote {
          $this->j34_idbql = $j34_idbql; 
        }
      }
-     if(($this->j34_idbql == null) || ($this->j34_idbql == "") ){ 
+     if(($this->j34_idbql == null) || ($this->j34_idbql === 0 || $this->j34_idbql === 0.0 || $this->j34_idbql == "") ){ 
        $this->erro_sql = " Campo j34_idbql nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -67,10 +67,10 @@ class cl_db_viradacaditem {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->c33_sequencial = ($this->c33_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c33_sequencial"]:$this->c33_sequencial);
+       $this->c33_sequencial = ($this->c33_sequencial === 0 || $this->c33_sequencial === 0.0 || $this->c33_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c33_sequencial"]:$this->c33_sequencial);
        $this->c33_descricao = ($this->c33_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["c33_descricao"]:$this->c33_descricao);
      }else{
-       $this->c33_sequencial = ($this->c33_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c33_sequencial"]:$this->c33_sequencial);
+       $this->c33_sequencial = ($this->c33_sequencial === 0 || $this->c33_sequencial === 0.0 || $this->c33_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["c33_sequencial"]:$this->c33_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_db_viradacaditem {
          $this->c33_sequencial = $c33_sequencial;
        }
      }
-     if(($this->c33_sequencial == null) || ($this->c33_sequencial == "") ){
+     if(($this->c33_sequencial == null) || ($this->c33_sequencial === 0 || $this->c33_sequencial === 0.0 || $this->c33_sequencial == "") ){
        $this->erro_sql = " Campo c33_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -67,10 +67,10 @@ class cl_matestoquerec {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->m84_matestoqueinitrans = ($this->m84_matestoqueinitrans == ""?@$GLOBALS["HTTP_POST_VARS"]["m84_matestoqueinitrans"]:$this->m84_matestoqueinitrans);
-       $this->m84_matestoqueinirec = ($this->m84_matestoqueinirec == ""?@$GLOBALS["HTTP_POST_VARS"]["m84_matestoqueinirec"]:$this->m84_matestoqueinirec);
+       $this->m84_matestoqueinitrans = ($this->m84_matestoqueinitrans === 0 || $this->m84_matestoqueinitrans === 0.0 || $this->m84_matestoqueinitrans == ""?@$GLOBALS["HTTP_POST_VARS"]["m84_matestoqueinitrans"]:$this->m84_matestoqueinitrans);
+       $this->m84_matestoqueinirec = ($this->m84_matestoqueinirec === 0 || $this->m84_matestoqueinirec === 0.0 || $this->m84_matestoqueinirec == ""?@$GLOBALS["HTTP_POST_VARS"]["m84_matestoqueinirec"]:$this->m84_matestoqueinirec);
      }else{
-       $this->m84_matestoqueinitrans = ($this->m84_matestoqueinitrans == ""?@$GLOBALS["HTTP_POST_VARS"]["m84_matestoqueinitrans"]:$this->m84_matestoqueinitrans);
+       $this->m84_matestoqueinitrans = ($this->m84_matestoqueinitrans === 0 || $this->m84_matestoqueinitrans === 0.0 || $this->m84_matestoqueinitrans == ""?@$GLOBALS["HTTP_POST_VARS"]["m84_matestoqueinitrans"]:$this->m84_matestoqueinitrans);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_matestoquerec {
        return false;
      }
        $this->m84_matestoqueinitrans = $m84_matestoqueinitrans;
-     if(($this->m84_matestoqueinitrans == null) || ($this->m84_matestoqueinitrans == "") ){
+     if(($this->m84_matestoqueinitrans == null) || ($this->m84_matestoqueinitrans === 0 || $this->m84_matestoqueinitrans === 0.0 || $this->m84_matestoqueinitrans == "") ){
        $this->erro_sql = " Campo m84_matestoqueinitrans nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

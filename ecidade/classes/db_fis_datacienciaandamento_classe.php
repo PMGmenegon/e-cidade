@@ -82,7 +82,7 @@ class cl_fis_datacienciaandamento
               $this->data_ciencia = 'NULL';
             }
         }else{
-            $this->sequencial = ($this->sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sequencial"]:$this->sequencial);
+            $this->sequencial = ($this->sequencial === 0 || $this->sequencial === 0.0 || $this->sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["sequencial"]:$this->sequencial);
         }
     } // fim método atualizacampos
 

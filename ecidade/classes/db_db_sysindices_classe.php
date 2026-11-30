@@ -71,12 +71,12 @@ class cl_db_sysindices {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->codind = ($this->codind == ""?@$GLOBALS["HTTP_POST_VARS"]["codind"]:$this->codind);
+       $this->codind = ($this->codind === 0 || $this->codind === 0.0 || $this->codind == ""?@$GLOBALS["HTTP_POST_VARS"]["codind"]:$this->codind);
        $this->nomeind = ($this->nomeind == ""?@$GLOBALS["HTTP_POST_VARS"]["nomeind"]:$this->nomeind);
-       $this->codarq = ($this->codarq == ""?@$GLOBALS["HTTP_POST_VARS"]["codarq"]:$this->codarq);
+       $this->codarq = ($this->codarq === 0 || $this->codarq === 0.0 || $this->codarq == ""?@$GLOBALS["HTTP_POST_VARS"]["codarq"]:$this->codarq);
        $this->campounico = ($this->campounico == ""?@$GLOBALS["HTTP_POST_VARS"]["campounico"]:$this->campounico);
      }else{
-       $this->codind = ($this->codind == ""?@$GLOBALS["HTTP_POST_VARS"]["codind"]:$this->codind);
+       $this->codind = ($this->codind === 0 || $this->codind === 0.0 || $this->codind == ""?@$GLOBALS["HTTP_POST_VARS"]["codind"]:$this->codind);
      }
    }
    // funcao para inclusao
@@ -124,7 +124,7 @@ class cl_db_sysindices {
          $this->codind = $codind; 
        }
      }
-     if(($this->codind == null) || ($this->codind == "") ){ 
+     if(($this->codind == null) || ($this->codind === 0 || $this->codind === 0.0 || $this->codind == "") ){ 
        $this->erro_sql = " Campo codind nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

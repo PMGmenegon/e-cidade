@@ -67,10 +67,10 @@ class cl_agrupamentocaracteristicavalor {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->j140_sequencial = ($this->j140_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["j140_sequencial"]:$this->j140_sequencial);
-       $this->j140_valor = ($this->j140_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["j140_valor"]:$this->j140_valor);
+       $this->j140_sequencial = ($this->j140_sequencial === 0 || $this->j140_sequencial === 0.0 || $this->j140_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["j140_sequencial"]:$this->j140_sequencial);
+       $this->j140_valor = ($this->j140_valor === 0 || $this->j140_valor === 0.0 || $this->j140_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["j140_valor"]:$this->j140_valor);
      }else{
-       $this->j140_sequencial = ($this->j140_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["j140_sequencial"]:$this->j140_sequencial);
+       $this->j140_sequencial = ($this->j140_sequencial === 0 || $this->j140_sequencial === 0.0 || $this->j140_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["j140_sequencial"]:$this->j140_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_agrupamentocaracteristicavalor {
          $this->j140_sequencial = $j140_sequencial;
        }
      }
-     if(($this->j140_sequencial == null) || ($this->j140_sequencial == "") ){
+     if(($this->j140_sequencial == null) || ($this->j140_sequencial === 0 || $this->j140_sequencial === 0.0 || $this->j140_sequencial == "") ){
        $this->erro_sql = " Campo j140_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

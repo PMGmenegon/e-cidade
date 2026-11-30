@@ -69,11 +69,11 @@ class cl_tarefa_arquivos {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at80_seqarquivo = ($this->at80_seqarquivo == ""?@$GLOBALS["HTTP_POST_VARS"]["at80_seqarquivo"]:$this->at80_seqarquivo);
-       $this->at80_tarefa = ($this->at80_tarefa == ""?@$GLOBALS["HTTP_POST_VARS"]["at80_tarefa"]:$this->at80_tarefa);
+       $this->at80_seqarquivo = ($this->at80_seqarquivo === 0 || $this->at80_seqarquivo === 0.0 || $this->at80_seqarquivo == ""?@$GLOBALS["HTTP_POST_VARS"]["at80_seqarquivo"]:$this->at80_seqarquivo);
+       $this->at80_tarefa = ($this->at80_tarefa === 0 || $this->at80_tarefa === 0.0 || $this->at80_tarefa == ""?@$GLOBALS["HTTP_POST_VARS"]["at80_tarefa"]:$this->at80_tarefa);
        $this->at80_arquivos = ($this->at80_arquivos == ""?@$GLOBALS["HTTP_POST_VARS"]["at80_arquivos"]:$this->at80_arquivos);
      }else{
-       $this->at80_seqarquivo = ($this->at80_seqarquivo == ""?@$GLOBALS["HTTP_POST_VARS"]["at80_seqarquivo"]:$this->at80_seqarquivo);
+       $this->at80_seqarquivo = ($this->at80_seqarquivo === 0 || $this->at80_seqarquivo === 0.0 || $this->at80_seqarquivo == ""?@$GLOBALS["HTTP_POST_VARS"]["at80_seqarquivo"]:$this->at80_seqarquivo);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_tarefa_arquivos {
          $this->at80_seqarquivo = $at80_seqarquivo; 
        }
      }
-     if(($this->at80_seqarquivo == null) || ($this->at80_seqarquivo == "") ){ 
+     if(($this->at80_seqarquivo == null) || ($this->at80_seqarquivo === 0 || $this->at80_seqarquivo === 0.0 || $this->at80_seqarquivo == "") ){ 
        $this->erro_sql = " Campo at80_seqarquivo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

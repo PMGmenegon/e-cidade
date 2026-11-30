@@ -48,8 +48,8 @@ class cl_fis_autolancam
     public function atualizacampos($exclusao = false)
     {
         if (!$exclusao) {
-            $this->y88_codtermo = ($this->y88_codtermo == ""?@$GLOBALS["HTTP_POST_VARS"]["y88_codtermo"]:$this->y88_codtermo);
-            $this->y88_codlev = ($this->y88_codlev == ""?@$GLOBALS["HTTP_POST_VARS"]["y88_codlev"]:$this->y88_codlev);
+            $this->y88_codtermo = ($this->y88_codtermo === 0 || $this->y88_codtermo === 0.0 || $this->y88_codtermo == ""?@$GLOBALS["HTTP_POST_VARS"]["y88_codtermo"]:$this->y88_codtermo);
+            $this->y88_codlev = ($this->y88_codlev === 0 || $this->y88_codlev === 0.0 || $this->y88_codlev == ""?@$GLOBALS["HTTP_POST_VARS"]["y88_codlev"]:$this->y88_codlev);
             if ($this->y88_data == "") {
                 $this->y88_data_dia = ($this->y88_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["y88_data_dia"]:$this->y88_data_dia);
                 $this->y88_data_mes = ($this->y88_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["y88_data_mes"]:$this->y88_data_mes);
@@ -59,7 +59,7 @@ class cl_fis_autolancam
                 }
             }
         } else {
-            $this->y88_codtermo = ($this->y88_codtermo == ""?@$GLOBALS["HTTP_POST_VARS"]["y88_codtermo"]:$this->y88_codtermo);
+            $this->y88_codtermo = ($this->y88_codtermo === 0 || $this->y88_codtermo === 0.0 || $this->y88_codtermo == ""?@$GLOBALS["HTTP_POST_VARS"]["y88_codtermo"]:$this->y88_codtermo);
         }
     }
 

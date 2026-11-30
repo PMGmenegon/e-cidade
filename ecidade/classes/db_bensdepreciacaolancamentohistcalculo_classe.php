@@ -69,11 +69,11 @@ class cl_bensdepreciacaolancamentohistcalculo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->t79_sequencial = ($this->t79_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["t79_sequencial"]:$this->t79_sequencial);
-       $this->t79_benshistoricocalculo = ($this->t79_benshistoricocalculo == ""?@$GLOBALS["HTTP_POST_VARS"]["t79_benshistoricocalculo"]:$this->t79_benshistoricocalculo);
-       $this->t79_bensdepreciacaolancamento = ($this->t79_bensdepreciacaolancamento == ""?@$GLOBALS["HTTP_POST_VARS"]["t79_bensdepreciacaolancamento"]:$this->t79_bensdepreciacaolancamento);
+       $this->t79_sequencial = ($this->t79_sequencial === 0 || $this->t79_sequencial === 0.0 || $this->t79_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["t79_sequencial"]:$this->t79_sequencial);
+       $this->t79_benshistoricocalculo = ($this->t79_benshistoricocalculo === 0 || $this->t79_benshistoricocalculo === 0.0 || $this->t79_benshistoricocalculo == ""?@$GLOBALS["HTTP_POST_VARS"]["t79_benshistoricocalculo"]:$this->t79_benshistoricocalculo);
+       $this->t79_bensdepreciacaolancamento = ($this->t79_bensdepreciacaolancamento === 0 || $this->t79_bensdepreciacaolancamento === 0.0 || $this->t79_bensdepreciacaolancamento == ""?@$GLOBALS["HTTP_POST_VARS"]["t79_bensdepreciacaolancamento"]:$this->t79_bensdepreciacaolancamento);
      }else{
-       $this->t79_sequencial = ($this->t79_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["t79_sequencial"]:$this->t79_sequencial);
+       $this->t79_sequencial = ($this->t79_sequencial === 0 || $this->t79_sequencial === 0.0 || $this->t79_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["t79_sequencial"]:$this->t79_sequencial);
      }
    }
    // funcao para inclusao
@@ -121,7 +121,7 @@ class cl_bensdepreciacaolancamentohistcalculo {
          $this->t79_sequencial = $t79_sequencial;
        }
      }
-     if(($this->t79_sequencial == null) || ($this->t79_sequencial == "") ){
+     if(($this->t79_sequencial == null) || ($this->t79_sequencial === 0 || $this->t79_sequencial === 0.0 || $this->t79_sequencial == "") ){
        $this->erro_sql = " Campo t79_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

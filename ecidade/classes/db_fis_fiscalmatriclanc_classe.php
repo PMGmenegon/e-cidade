@@ -67,10 +67,10 @@ class cl_fis_fiscalmatriclanc {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->nl11_codnoti = ($this->nl11_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl11_codnoti"]:$this->nl11_codnoti);
-       $this->nl11_matric = ($this->nl11_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["nl11_matric"]:$this->nl11_matric);
+       $this->nl11_codnoti = ($this->nl11_codnoti === 0 || $this->nl11_codnoti === 0.0 || $this->nl11_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl11_codnoti"]:$this->nl11_codnoti);
+       $this->nl11_matric = ($this->nl11_matric === 0 || $this->nl11_matric === 0.0 || $this->nl11_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["nl11_matric"]:$this->nl11_matric);
      }else{
-       $this->nl11_codnoti = ($this->nl11_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl11_codnoti"]:$this->nl11_codnoti);
+       $this->nl11_codnoti = ($this->nl11_codnoti === 0 || $this->nl11_codnoti === 0.0 || $this->nl11_codnoti == ""?@$GLOBALS["HTTP_POST_VARS"]["nl11_codnoti"]:$this->nl11_codnoti);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_fis_fiscalmatriclanc {
        return false;
      }
        $this->nl11_codnoti = $nl11_codnoti;
-     if(($this->nl11_codnoti == null) || ($this->nl11_codnoti == "") ){
+     if(($this->nl11_codnoti == null) || ($this->nl11_codnoti === 0 || $this->nl11_codnoti === 0.0 || $this->nl11_codnoti == "") ){
        $this->erro_sql = " Campo nl11_codnoti nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

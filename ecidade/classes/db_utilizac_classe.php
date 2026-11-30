@@ -96,7 +96,7 @@ class cl_utilizac {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->u04_codvei = ($this->u04_codvei == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_codvei"]:$this->u04_codvei);
+       $this->u04_codvei = ($this->u04_codvei === 0 || $this->u04_codvei === 0.0 || $this->u04_codvei == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_codvei"]:$this->u04_codvei);
        if($this->u04_datas == ""){
          $this->u04_datas_dia = ($this->u04_datas_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_datas_dia"]:$this->u04_datas_dia);
          $this->u04_datas_mes = ($this->u04_datas_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_datas_mes"]:$this->u04_datas_mes);
@@ -106,7 +106,7 @@ class cl_utilizac {
          }
        }
        $this->u04_horas = ($this->u04_horas == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_horas"]:$this->u04_horas);
-       $this->u04_kms = ($this->u04_kms == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_kms"]:$this->u04_kms);
+       $this->u04_kms = ($this->u04_kms === 0 || $this->u04_kms === 0.0 || $this->u04_kms == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_kms"]:$this->u04_kms);
        $this->u04_destin = ($this->u04_destin == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_destin"]:$this->u04_destin);
        $this->u04_ccust = ($this->u04_ccust == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_ccust"]:$this->u04_ccust);
        if($this->u04_datad == ""){
@@ -118,7 +118,7 @@ class cl_utilizac {
          }
        }
        $this->u04_horad = ($this->u04_horad == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_horad"]:$this->u04_horad);
-       $this->u04_kmd = ($this->u04_kmd == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_kmd"]:$this->u04_kmd);
+       $this->u04_kmd = ($this->u04_kmd === 0 || $this->u04_kmd === 0.0 || $this->u04_kmd == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_kmd"]:$this->u04_kmd);
        $this->u04_login = ($this->u04_login == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_login"]:$this->u04_login);
        if($this->u04_dtalt == ""){
          $this->u04_dtalt_dia = ($this->u04_dtalt_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_dtalt_dia"]:$this->u04_dtalt_dia);
@@ -128,7 +128,7 @@ class cl_utilizac {
             $this->u04_dtalt = $this->u04_dtalt_ano."-".$this->u04_dtalt_mes."-".$this->u04_dtalt_dia;
          }
        }
-       $this->u04_numcgm = ($this->u04_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_numcgm"]:$this->u04_numcgm);
+       $this->u04_numcgm = ($this->u04_numcgm === 0 || $this->u04_numcgm === 0.0 || $this->u04_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["u04_numcgm"]:$this->u04_numcgm);
      }else{
      }
    }

@@ -81,17 +81,17 @@ class cl_veiculos_env {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->tr08_id = ($this->tr08_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_id"]:$this->tr08_id);
-       $this->tr08_idveiculo = ($this->tr08_idveiculo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_idveiculo"]:$this->tr08_idveiculo);
-       $this->tr08_municipio = ($this->tr08_municipio == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_municipio"]:$this->tr08_municipio);
+       $this->tr08_id = ($this->tr08_id === 0 || $this->tr08_id === 0.0 || $this->tr08_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_id"]:$this->tr08_id);
+       $this->tr08_idveiculo = ($this->tr08_idveiculo === 0 || $this->tr08_idveiculo === 0.0 || $this->tr08_idveiculo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_idveiculo"]:$this->tr08_idveiculo);
+       $this->tr08_municipio = ($this->tr08_municipio === 0 || $this->tr08_municipio === 0.0 || $this->tr08_municipio == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_municipio"]:$this->tr08_municipio);
        $this->tr08_placa = ($this->tr08_placa == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_placa"]:$this->tr08_placa);
-       $this->tr08_idacidente = ($this->tr08_idacidente == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_idacidente"]:$this->tr08_idacidente);
+       $this->tr08_idacidente = ($this->tr08_idacidente === 0 || $this->tr08_idacidente === 0.0 || $this->tr08_idacidente == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_idacidente"]:$this->tr08_idacidente);
        $this->tr08_condnome = ($this->tr08_condnome == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_condnome"]:$this->tr08_condnome);
-       $this->tr08_idhabilitacao = ($this->tr08_idhabilitacao == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_idhabilitacao"]:$this->tr08_idhabilitacao);
+       $this->tr08_idhabilitacao = ($this->tr08_idhabilitacao === 0 || $this->tr08_idhabilitacao === 0.0 || $this->tr08_idhabilitacao == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_idhabilitacao"]:$this->tr08_idhabilitacao);
        $this->tr08_sexo = ($this->tr08_sexo == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_sexo"]:$this->tr08_sexo);
-       $this->tr08_idade = ($this->tr08_idade == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_idade"]:$this->tr08_idade);
+       $this->tr08_idade = ($this->tr08_idade === 0 || $this->tr08_idade === 0.0 || $this->tr08_idade == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_idade"]:$this->tr08_idade);
      }else{
-       $this->tr08_id = ($this->tr08_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_id"]:$this->tr08_id);
+       $this->tr08_id = ($this->tr08_id === 0 || $this->tr08_id === 0.0 || $this->tr08_id == ""?@$GLOBALS["HTTP_POST_VARS"]["tr08_id"]:$this->tr08_id);
      }
    }
    // funcao para inclusao
@@ -163,7 +163,7 @@ class cl_veiculos_env {
          $this->tr08_id = $tr08_id;
        }
      }
-     if(($this->tr08_id == null) || ($this->tr08_id == "") ){
+     if(($this->tr08_id == null) || ($this->tr08_id === 0 || $this->tr08_id === 0.0 || $this->tr08_id == "") ){
        $this->erro_sql = " Campo tr08_id nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

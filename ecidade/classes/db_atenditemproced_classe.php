@@ -69,11 +69,11 @@ class cl_atenditemproced {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->at24_sequencial = ($this->at24_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at24_sequencial"]:$this->at24_sequencial);
-       $this->at24_atenditem = ($this->at24_atenditem == ""?@$GLOBALS["HTTP_POST_VARS"]["at24_atenditem"]:$this->at24_atenditem);
-       $this->at24_proced = ($this->at24_proced == ""?@$GLOBALS["HTTP_POST_VARS"]["at24_proced"]:$this->at24_proced);
+       $this->at24_sequencial = ($this->at24_sequencial === 0 || $this->at24_sequencial === 0.0 || $this->at24_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at24_sequencial"]:$this->at24_sequencial);
+       $this->at24_atenditem = ($this->at24_atenditem === 0 || $this->at24_atenditem === 0.0 || $this->at24_atenditem == ""?@$GLOBALS["HTTP_POST_VARS"]["at24_atenditem"]:$this->at24_atenditem);
+       $this->at24_proced = ($this->at24_proced === 0 || $this->at24_proced === 0.0 || $this->at24_proced == ""?@$GLOBALS["HTTP_POST_VARS"]["at24_proced"]:$this->at24_proced);
      }else{
-       $this->at24_sequencial = ($this->at24_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at24_sequencial"]:$this->at24_sequencial);
+       $this->at24_sequencial = ($this->at24_sequencial === 0 || $this->at24_sequencial === 0.0 || $this->at24_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["at24_sequencial"]:$this->at24_sequencial);
      }
    }
    // funcao para inclusao
@@ -98,7 +98,7 @@ class cl_atenditemproced {
        return false;
      }
        $this->at24_sequencial = $at24_sequencial;
-     if(($this->at24_sequencial == null) || ($this->at24_sequencial == "") ){
+     if(($this->at24_sequencial == null) || ($this->at24_sequencial === 0 || $this->at24_sequencial === 0.0 || $this->at24_sequencial == "") ){
        $this->erro_sql = " Campo at24_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

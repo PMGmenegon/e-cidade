@@ -73,7 +73,7 @@ class cl_db_ordemfim {
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
        $this->codordem = ($this->codordem == ""?@$GLOBALS["HTTP_POST_VARS"]["codordem"]:$this->codordem);
-       $this->id_usuario = ($this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
+       $this->id_usuario = ($this->id_usuario === 0 || $this->id_usuario === 0.0 || $this->id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["id_usuario"]:$this->id_usuario);
        if($this->dtfim == ""){
          $this->dtfim_dia = ($this->dtfim_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["dtfim_dia"]:$this->dtfim_dia);
          $this->dtfim_mes = ($this->dtfim_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["dtfim_mes"]:$this->dtfim_mes);

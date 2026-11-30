@@ -78,9 +78,9 @@ class cl_procprocessodesp {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->p80_coddesp = ($this->p80_coddesp == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_coddesp"]:$this->p80_coddesp);
-       $this->p80_codigo = ($this->p80_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_codigo"]:$this->p80_codigo);
-       $this->p80_id_usuario = ($this->p80_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_id_usuario"]:$this->p80_id_usuario);
+       $this->p80_coddesp = ($this->p80_coddesp === 0 || $this->p80_coddesp === 0.0 || $this->p80_coddesp == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_coddesp"]:$this->p80_coddesp);
+       $this->p80_codigo = ($this->p80_codigo === 0 || $this->p80_codigo === 0.0 || $this->p80_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_codigo"]:$this->p80_codigo);
+       $this->p80_id_usuario = ($this->p80_id_usuario === 0 || $this->p80_id_usuario === 0.0 || $this->p80_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_id_usuario"]:$this->p80_id_usuario);
        if($this->p80_data == ""){
          $this->p80_data_dia = ($this->p80_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_data_dia"]:$this->p80_data_dia);
          $this->p80_data_mes = ($this->p80_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_data_mes"]:$this->p80_data_mes);
@@ -92,7 +92,7 @@ class cl_procprocessodesp {
        $this->p80_hora = ($this->p80_hora == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_hora"]:$this->p80_hora);
        $this->p80_despacho = ($this->p80_despacho == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_despacho"]:$this->p80_despacho);
      }else{
-       $this->p80_coddesp = ($this->p80_coddesp == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_coddesp"]:$this->p80_coddesp);
+       $this->p80_coddesp = ($this->p80_coddesp === 0 || $this->p80_coddesp === 0.0 || $this->p80_coddesp == ""?@$GLOBALS["HTTP_POST_VARS"]["p80_coddesp"]:$this->p80_coddesp);
      }
    }
    // funcao para inclusao
@@ -167,7 +167,7 @@ class cl_procprocessodesp {
          $this->p80_coddesp = $p80_coddesp;
        }
      }
-     if(($this->p80_coddesp == null) || ($this->p80_coddesp == "") ){
+     if(($this->p80_coddesp == null) || ($this->p80_coddesp === 0 || $this->p80_coddesp === 0.0 || $this->p80_coddesp == "") ){
        $this->erro_sql = " Campo p80_coddesp nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

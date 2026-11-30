@@ -100,7 +100,7 @@ class cl_pcnlp {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->h09_regist = ($this->h09_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["h09_regist"]:$this->h09_regist);
+       $this->h09_regist = ($this->h09_regist === 0 || $this->h09_regist === 0.0 || $this->h09_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["h09_regist"]:$this->h09_regist);
        $this->h09_porta = ($this->h09_porta == ""?@$GLOBALS["HTTP_POST_VARS"]["h09_porta"]:$this->h09_porta);
        if($this->h09_emissa == ""){
          $this->h09_emissa_dia = ($this->h09_emissa_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["h09_emissa_dia"]:$this->h09_emissa_dia);

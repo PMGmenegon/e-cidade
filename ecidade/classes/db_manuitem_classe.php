@@ -71,10 +71,10 @@ class cl_manuitem {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->u07_manut = ($this->u07_manut == ""?@$GLOBALS["HTTP_POST_VARS"]["u07_manut"]:$this->u07_manut);
+       $this->u07_manut = ($this->u07_manut === 0 || $this->u07_manut === 0.0 || $this->u07_manut == ""?@$GLOBALS["HTTP_POST_VARS"]["u07_manut"]:$this->u07_manut);
        $this->u07_descr = ($this->u07_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["u07_descr"]:$this->u07_descr);
-       $this->u07_quant = ($this->u07_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["u07_quant"]:$this->u07_quant);
-       $this->u07_requi = ($this->u07_requi == ""?@$GLOBALS["HTTP_POST_VARS"]["u07_requi"]:$this->u07_requi);
+       $this->u07_quant = ($this->u07_quant === 0 || $this->u07_quant === 0.0 || $this->u07_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["u07_quant"]:$this->u07_quant);
+       $this->u07_requi = ($this->u07_requi === 0 || $this->u07_requi === 0.0 || $this->u07_requi == ""?@$GLOBALS["HTTP_POST_VARS"]["u07_requi"]:$this->u07_requi);
      }else{
      }
    }

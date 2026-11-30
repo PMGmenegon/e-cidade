@@ -78,11 +78,11 @@ class cl_cheques {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r12_anousu = ($this->r12_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_anousu"]:$this->r12_anousu);
-       $this->r12_mesusu = ($this->r12_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_mesusu"]:$this->r12_mesusu);
-       $this->r12_matric = ($this->r12_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_matric"]:$this->r12_matric);
+       $this->r12_anousu = ($this->r12_anousu === 0 || $this->r12_anousu === 0.0 || $this->r12_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_anousu"]:$this->r12_anousu);
+       $this->r12_mesusu = ($this->r12_mesusu === 0 || $this->r12_mesusu === 0.0 || $this->r12_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_mesusu"]:$this->r12_mesusu);
+       $this->r12_matric = ($this->r12_matric === 0 || $this->r12_matric === 0.0 || $this->r12_matric == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_matric"]:$this->r12_matric);
        $this->r12_nome = ($this->r12_nome == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_nome"]:$this->r12_nome);
-       $this->r12_valor = ($this->r12_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_valor"]:$this->r12_valor);
+       $this->r12_valor = ($this->r12_valor === 0 || $this->r12_valor === 0.0 || $this->r12_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_valor"]:$this->r12_valor);
        if($this->r12_data == ""){
          $this->r12_data_dia = ($this->r12_data_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_data_dia"]:$this->r12_data_dia);
          $this->r12_data_mes = ($this->r12_data_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["r12_data_mes"]:$this->r12_data_mes);

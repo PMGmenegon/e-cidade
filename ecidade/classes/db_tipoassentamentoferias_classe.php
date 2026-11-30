@@ -43,11 +43,11 @@ class cl_tipoassentamentoferias {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh168_sequencial = ($this->rh168_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh168_sequencial"]:$this->rh168_sequencial);
-       $this->rh168_tipoassentamentoferias = ($this->rh168_tipoassentamentoferias == ""?@$GLOBALS["HTTP_POST_VARS"]["rh168_tipoassentamentoferias"]:$this->rh168_tipoassentamentoferias);
-       $this->rh168_tipoassentamentoabono = ($this->rh168_tipoassentamentoabono == ""?@$GLOBALS["HTTP_POST_VARS"]["rh168_tipoassentamentoabono"]:$this->rh168_tipoassentamentoabono);
+       $this->rh168_sequencial = ($this->rh168_sequencial === 0 || $this->rh168_sequencial === 0.0 || $this->rh168_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh168_sequencial"]:$this->rh168_sequencial);
+       $this->rh168_tipoassentamentoferias = ($this->rh168_tipoassentamentoferias === 0 || $this->rh168_tipoassentamentoferias === 0.0 || $this->rh168_tipoassentamentoferias == ""?@$GLOBALS["HTTP_POST_VARS"]["rh168_tipoassentamentoferias"]:$this->rh168_tipoassentamentoferias);
+       $this->rh168_tipoassentamentoabono = ($this->rh168_tipoassentamentoabono === 0 || $this->rh168_tipoassentamentoabono === 0.0 || $this->rh168_tipoassentamentoabono == ""?@$GLOBALS["HTTP_POST_VARS"]["rh168_tipoassentamentoabono"]:$this->rh168_tipoassentamentoabono);
      }else{
-       $this->rh168_sequencial = ($this->rh168_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh168_sequencial"]:$this->rh168_sequencial);
+       $this->rh168_sequencial = ($this->rh168_sequencial === 0 || $this->rh168_sequencial === 0.0 || $this->rh168_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh168_sequencial"]:$this->rh168_sequencial);
      }
    }
    // funcao para Inclusão
@@ -83,7 +83,7 @@ class cl_tipoassentamentoferias {
          $this->rh168_sequencial = $rh168_sequencial; 
        }
      }
-     if(($this->rh168_sequencial == null) || ($this->rh168_sequencial == "") ){ 
+     if(($this->rh168_sequencial == null) || ($this->rh168_sequencial === 0 || $this->rh168_sequencial === 0.0 || $this->rh168_sequencial == "") ){ 
        $this->erro_sql = " Campo rh168_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

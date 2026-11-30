@@ -91,16 +91,16 @@ class cl_julgam {
      if($exclusao==false){
        $this->l05_tipo = ($this->l05_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_tipo"]:$this->l05_tipo);
        $this->l05_numero = ($this->l05_numero == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_numero"]:$this->l05_numero);
-       $this->l05_numcgm = ($this->l05_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_numcgm"]:$this->l05_numcgm);
+       $this->l05_numcgm = ($this->l05_numcgm === 0 || $this->l05_numcgm === 0.0 || $this->l05_numcgm == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_numcgm"]:$this->l05_numcgm);
        $this->l05_item = ($this->l05_item == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_item"]:$this->l05_item);
-       $this->l05_valor = ($this->l05_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_valor"]:$this->l05_valor);
+       $this->l05_valor = ($this->l05_valor === 0 || $this->l05_valor === 0.0 || $this->l05_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_valor"]:$this->l05_valor);
        $this->l05_condpg = ($this->l05_condpg == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_condpg"]:$this->l05_condpg);
-       $this->l05_prazo = ($this->l05_prazo == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_prazo"]:$this->l05_prazo);
-       $this->l05_garant = ($this->l05_garant == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_garant"]:$this->l05_garant);
-       $this->l05_quant = ($this->l05_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_quant"]:$this->l05_quant);
-       $this->l05_vlradj = ($this->l05_vlradj == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_vlradj"]:$this->l05_vlradj);
-       $this->l05_qtdadj = ($this->l05_qtdadj == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_qtdadj"]:$this->l05_qtdadj);
-       $this->l05_dotac = ($this->l05_dotac == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_dotac"]:$this->l05_dotac);
+       $this->l05_prazo = ($this->l05_prazo === 0 || $this->l05_prazo === 0.0 || $this->l05_prazo == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_prazo"]:$this->l05_prazo);
+       $this->l05_garant = ($this->l05_garant === 0 || $this->l05_garant === 0.0 || $this->l05_garant == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_garant"]:$this->l05_garant);
+       $this->l05_quant = ($this->l05_quant === 0 || $this->l05_quant === 0.0 || $this->l05_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_quant"]:$this->l05_quant);
+       $this->l05_vlradj = ($this->l05_vlradj === 0 || $this->l05_vlradj === 0.0 || $this->l05_vlradj == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_vlradj"]:$this->l05_vlradj);
+       $this->l05_qtdadj = ($this->l05_qtdadj === 0 || $this->l05_qtdadj === 0.0 || $this->l05_qtdadj == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_qtdadj"]:$this->l05_qtdadj);
+       $this->l05_dotac = ($this->l05_dotac === 0 || $this->l05_dotac === 0.0 || $this->l05_dotac == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_dotac"]:$this->l05_dotac);
        $this->l05_marca = ($this->l05_marca == ""?@$GLOBALS["HTTP_POST_VARS"]["l05_marca"]:$this->l05_marca);
      }else{
      }

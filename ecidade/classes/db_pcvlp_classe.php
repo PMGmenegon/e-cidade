@@ -104,7 +104,7 @@ class cl_pcvlp {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->h10_regist = ($this->h10_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["h10_regist"]:$this->h10_regist);
+       $this->h10_regist = ($this->h10_regist === 0 || $this->h10_regist === 0.0 || $this->h10_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["h10_regist"]:$this->h10_regist);
        if($this->h10_emissa == ""){
          $this->h10_emissa_dia = ($this->h10_emissa_dia == ""?@$GLOBALS["HTTP_POST_VARS"]["h10_emissa_dia"]:$this->h10_emissa_dia);
          $this->h10_emissa_mes = ($this->h10_emissa_mes == ""?@$GLOBALS["HTTP_POST_VARS"]["h10_emissa_mes"]:$this->h10_emissa_mes);

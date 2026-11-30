@@ -67,10 +67,10 @@ class cl_bousudepto {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->bo06_id_usuario = ($this->bo06_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["bo06_id_usuario"]:$this->bo06_id_usuario);
-       $this->bo06_coddepto = ($this->bo06_coddepto == ""?@$GLOBALS["HTTP_POST_VARS"]["bo06_coddepto"]:$this->bo06_coddepto);
+       $this->bo06_id_usuario = ($this->bo06_id_usuario === 0 || $this->bo06_id_usuario === 0.0 || $this->bo06_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["bo06_id_usuario"]:$this->bo06_id_usuario);
+       $this->bo06_coddepto = ($this->bo06_coddepto === 0 || $this->bo06_coddepto === 0.0 || $this->bo06_coddepto == ""?@$GLOBALS["HTTP_POST_VARS"]["bo06_coddepto"]:$this->bo06_coddepto);
      }else{
-       $this->bo06_id_usuario = ($this->bo06_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["bo06_id_usuario"]:$this->bo06_id_usuario);
+       $this->bo06_id_usuario = ($this->bo06_id_usuario === 0 || $this->bo06_id_usuario === 0.0 || $this->bo06_id_usuario == ""?@$GLOBALS["HTTP_POST_VARS"]["bo06_id_usuario"]:$this->bo06_id_usuario);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_bousudepto {
        return false;
      }
        $this->bo06_id_usuario = $bo06_id_usuario;
-     if(($this->bo06_id_usuario == null) || ($this->bo06_id_usuario == "") ){
+     if(($this->bo06_id_usuario == null) || ($this->bo06_id_usuario === 0 || $this->bo06_id_usuario === 0.0 || $this->bo06_id_usuario == "") ){
        $this->erro_sql = " Campo bo06_id_usuario nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

@@ -77,15 +77,15 @@ class cl_rhempenhofolharubrica {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->rh73_sequencial = ($this->rh73_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_sequencial"]:$this->rh73_sequencial);
+       $this->rh73_sequencial = ($this->rh73_sequencial === 0 || $this->rh73_sequencial === 0.0 || $this->rh73_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_sequencial"]:$this->rh73_sequencial);
        $this->rh73_rubric = ($this->rh73_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_rubric"]:$this->rh73_rubric);
-       $this->rh73_seqpes = ($this->rh73_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_seqpes"]:$this->rh73_seqpes);
-       $this->rh73_instit = ($this->rh73_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_instit"]:$this->rh73_instit);
-       $this->rh73_valor = ($this->rh73_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_valor"]:$this->rh73_valor);
-       $this->rh73_pd = ($this->rh73_pd == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_pd"]:$this->rh73_pd);
-       $this->rh73_tiporubrica = ($this->rh73_tiporubrica == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_tiporubrica"]:$this->rh73_tiporubrica);
+       $this->rh73_seqpes = ($this->rh73_seqpes === 0 || $this->rh73_seqpes === 0.0 || $this->rh73_seqpes == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_seqpes"]:$this->rh73_seqpes);
+       $this->rh73_instit = ($this->rh73_instit === 0 || $this->rh73_instit === 0.0 || $this->rh73_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_instit"]:$this->rh73_instit);
+       $this->rh73_valor = ($this->rh73_valor === 0 || $this->rh73_valor === 0.0 || $this->rh73_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_valor"]:$this->rh73_valor);
+       $this->rh73_pd = ($this->rh73_pd === 0 || $this->rh73_pd === 0.0 || $this->rh73_pd == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_pd"]:$this->rh73_pd);
+       $this->rh73_tiporubrica = ($this->rh73_tiporubrica === 0 || $this->rh73_tiporubrica === 0.0 || $this->rh73_tiporubrica == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_tiporubrica"]:$this->rh73_tiporubrica);
      }else{
-       $this->rh73_sequencial = ($this->rh73_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_sequencial"]:$this->rh73_sequencial);
+       $this->rh73_sequencial = ($this->rh73_sequencial === 0 || $this->rh73_sequencial === 0.0 || $this->rh73_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["rh73_sequencial"]:$this->rh73_sequencial);
      }
    }
    // funcao para inclusao
@@ -169,7 +169,7 @@ class cl_rhempenhofolharubrica {
          $this->rh73_sequencial = $rh73_sequencial;
        }
      }
-     if(($this->rh73_sequencial == null) || ($this->rh73_sequencial == "") ){
+     if(($this->rh73_sequencial == null) || ($this->rh73_sequencial === 0 || $this->rh73_sequencial === 0.0 || $this->rh73_sequencial == "") ){
        $this->erro_sql = " Campo rh73_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

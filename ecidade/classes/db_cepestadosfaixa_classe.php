@@ -72,12 +72,12 @@ class cl_cepestadosfaixa {
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
        $this->cp04_sigla = ($this->cp04_sigla == ""?@$GLOBALS["HTTP_POST_VARS"]["cp04_sigla"]:$this->cp04_sigla);
-       $this->cp04_faixa = ($this->cp04_faixa == ""?@$GLOBALS["HTTP_POST_VARS"]["cp04_faixa"]:$this->cp04_faixa);
+       $this->cp04_faixa = ($this->cp04_faixa === 0 || $this->cp04_faixa === 0.0 || $this->cp04_faixa == ""?@$GLOBALS["HTTP_POST_VARS"]["cp04_faixa"]:$this->cp04_faixa);
        $this->cp04_cepinicial = ($this->cp04_cepinicial == ""?@$GLOBALS["HTTP_POST_VARS"]["cp04_cepinicial"]:$this->cp04_cepinicial);
        $this->cp04_cepfinal = ($this->cp04_cepfinal == ""?@$GLOBALS["HTTP_POST_VARS"]["cp04_cepfinal"]:$this->cp04_cepfinal);
      }else{
        $this->cp04_sigla = ($this->cp04_sigla == ""?@$GLOBALS["HTTP_POST_VARS"]["cp04_sigla"]:$this->cp04_sigla);
-       $this->cp04_faixa = ($this->cp04_faixa == ""?@$GLOBALS["HTTP_POST_VARS"]["cp04_faixa"]:$this->cp04_faixa);
+       $this->cp04_faixa = ($this->cp04_faixa === 0 || $this->cp04_faixa === 0.0 || $this->cp04_faixa == ""?@$GLOBALS["HTTP_POST_VARS"]["cp04_faixa"]:$this->cp04_faixa);
      }
    }
    // funcao para inclusao
@@ -111,7 +111,7 @@ class cl_cepestadosfaixa {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->cp04_faixa == null) || ($this->cp04_faixa == "") ){ 
+     if(($this->cp04_faixa == null) || ($this->cp04_faixa === 0 || $this->cp04_faixa === 0.0 || $this->cp04_faixa == "") ){ 
        $this->erro_sql = " Campo cp04_faixa nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

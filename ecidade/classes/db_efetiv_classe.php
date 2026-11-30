@@ -73,17 +73,17 @@ class cl_efetiv {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r57_instit = ($this->r57_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_instit"]:$this->r57_instit);
-       $this->r57_anousu = ($this->r57_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_anousu"]:$this->r57_anousu);
-       $this->r57_mesusu = ($this->r57_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_mesusu"]:$this->r57_mesusu);
+       $this->r57_instit = ($this->r57_instit === 0 || $this->r57_instit === 0.0 || $this->r57_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_instit"]:$this->r57_instit);
+       $this->r57_anousu = ($this->r57_anousu === 0 || $this->r57_anousu === 0.0 || $this->r57_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_anousu"]:$this->r57_anousu);
+       $this->r57_mesusu = ($this->r57_mesusu === 0 || $this->r57_mesusu === 0.0 || $this->r57_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_mesusu"]:$this->r57_mesusu);
        $this->r57_codrel = ($this->r57_codrel == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_codrel"]:$this->r57_codrel);
-       $this->r57_regist = ($this->r57_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_regist"]:$this->r57_regist);
+       $this->r57_regist = ($this->r57_regist === 0 || $this->r57_regist === 0.0 || $this->r57_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_regist"]:$this->r57_regist);
      }else{
-       $this->r57_instit = ($this->r57_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_instit"]:$this->r57_instit);
-       $this->r57_anousu = ($this->r57_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_anousu"]:$this->r57_anousu);
-       $this->r57_mesusu = ($this->r57_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_mesusu"]:$this->r57_mesusu);
+       $this->r57_instit = ($this->r57_instit === 0 || $this->r57_instit === 0.0 || $this->r57_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_instit"]:$this->r57_instit);
+       $this->r57_anousu = ($this->r57_anousu === 0 || $this->r57_anousu === 0.0 || $this->r57_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_anousu"]:$this->r57_anousu);
+       $this->r57_mesusu = ($this->r57_mesusu === 0 || $this->r57_mesusu === 0.0 || $this->r57_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_mesusu"]:$this->r57_mesusu);
        $this->r57_codrel = ($this->r57_codrel == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_codrel"]:$this->r57_codrel);
-       $this->r57_regist = ($this->r57_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_regist"]:$this->r57_regist);
+       $this->r57_regist = ($this->r57_regist === 0 || $this->r57_regist === 0.0 || $this->r57_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r57_regist"]:$this->r57_regist);
      }
    }
    // funcao para inclusao
@@ -94,7 +94,7 @@ class cl_efetiv {
        $this->r57_codrel = $r57_codrel;
        $this->r57_regist = $r57_regist;
        $this->r57_instit = $r57_instit;
-     if(($this->r57_anousu == null) || ($this->r57_anousu == "") ){
+     if(($this->r57_anousu == null) || ($this->r57_anousu === 0 || $this->r57_anousu === 0.0 || $this->r57_anousu == "") ){
        $this->erro_sql = " Campo r57_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -102,7 +102,7 @@ class cl_efetiv {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r57_mesusu == null) || ($this->r57_mesusu == "") ){
+     if(($this->r57_mesusu == null) || ($this->r57_mesusu === 0 || $this->r57_mesusu === 0.0 || $this->r57_mesusu == "") ){
        $this->erro_sql = " Campo r57_mesusu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -118,7 +118,7 @@ class cl_efetiv {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r57_regist == null) || ($this->r57_regist == "") ){
+     if(($this->r57_regist == null) || ($this->r57_regist === 0 || $this->r57_regist === 0.0 || $this->r57_regist == "") ){
        $this->erro_sql = " Campo r57_regist nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -126,7 +126,7 @@ class cl_efetiv {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r57_instit == null) || ($this->r57_instit == "") ){
+     if(($this->r57_instit == null) || ($this->r57_instit === 0 || $this->r57_instit === 0.0 || $this->r57_instit == "") ){
        $this->erro_sql = " Campo r57_instit nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

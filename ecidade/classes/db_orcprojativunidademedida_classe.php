@@ -47,12 +47,12 @@ class cl_orcprojativunidademedida
     public function atualizacampos($exclusao = false)
     {
      if($exclusao==false){
-       $this->o221_sequencial = ($this->o221_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o221_sequencial"]:$this->o221_sequencial);
-       $this->o221_orcprojativ = ($this->o221_orcprojativ == ""?@$GLOBALS["HTTP_POST_VARS"]["o221_orcprojativ"]:$this->o221_orcprojativ);
-       $this->o221_anousu = ($this->o221_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["o221_anousu"]:$this->o221_anousu);
-       $this->o221_unidade = ($this->o221_unidade == ""?@$GLOBALS["HTTP_POST_VARS"]["o221_unidade"]:$this->o221_unidade);
+       $this->o221_sequencial = ($this->o221_sequencial === 0 || $this->o221_sequencial === 0.0 || $this->o221_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o221_sequencial"]:$this->o221_sequencial);
+       $this->o221_orcprojativ = ($this->o221_orcprojativ === 0 || $this->o221_orcprojativ === 0.0 || $this->o221_orcprojativ == ""?@$GLOBALS["HTTP_POST_VARS"]["o221_orcprojativ"]:$this->o221_orcprojativ);
+       $this->o221_anousu = ($this->o221_anousu === 0 || $this->o221_anousu === 0.0 || $this->o221_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["o221_anousu"]:$this->o221_anousu);
+       $this->o221_unidade = ($this->o221_unidade === 0 || $this->o221_unidade === 0.0 || $this->o221_unidade == ""?@$GLOBALS["HTTP_POST_VARS"]["o221_unidade"]:$this->o221_unidade);
      }else{
-       $this->o221_sequencial = ($this->o221_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o221_sequencial"]:$this->o221_sequencial);
+       $this->o221_sequencial = ($this->o221_sequencial === 0 || $this->o221_sequencial === 0.0 || $this->o221_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o221_sequencial"]:$this->o221_sequencial);
      }
    }
 
@@ -110,7 +110,7 @@ class cl_orcprojativunidademedida
          $this->o221_sequencial = $o221_sequencial; 
        }
      }
-     if(($this->o221_sequencial == null) || ($this->o221_sequencial == "") ){ 
+     if(($this->o221_sequencial == null) || ($this->o221_sequencial === 0 || $this->o221_sequencial === 0.0 || $this->o221_sequencial == "") ){ 
        $this->erro_sql = " Campo o221_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

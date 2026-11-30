@@ -57,20 +57,20 @@ class cl_pontoprovf13 {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->r92_anousu = ($this->r92_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_anousu"]:$this->r92_anousu);
-       $this->r92_mesusu = ($this->r92_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_mesusu"]:$this->r92_mesusu);
-       $this->r92_regist = ($this->r92_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_regist"]:$this->r92_regist);
+       $this->r92_anousu = ($this->r92_anousu === 0 || $this->r92_anousu === 0.0 || $this->r92_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_anousu"]:$this->r92_anousu);
+       $this->r92_mesusu = ($this->r92_mesusu === 0 || $this->r92_mesusu === 0.0 || $this->r92_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_mesusu"]:$this->r92_mesusu);
+       $this->r92_regist = ($this->r92_regist === 0 || $this->r92_regist === 0.0 || $this->r92_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_regist"]:$this->r92_regist);
        $this->r92_rubric = ($this->r92_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_rubric"]:$this->r92_rubric);
-       $this->r92_valor = ($this->r92_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_valor"]:$this->r92_valor);
-       $this->r92_quant = ($this->r92_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_quant"]:$this->r92_quant);
+       $this->r92_valor = ($this->r92_valor === 0 || $this->r92_valor === 0.0 || $this->r92_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_valor"]:$this->r92_valor);
+       $this->r92_quant = ($this->r92_quant === 0 || $this->r92_quant === 0.0 || $this->r92_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_quant"]:$this->r92_quant);
        $this->r92_lotac = ($this->r92_lotac == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_lotac"]:$this->r92_lotac);
-       $this->r92_media = ($this->r92_media == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_media"]:$this->r92_media);
-       $this->r92_calc = ($this->r92_calc == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_calc"]:$this->r92_calc);
-       $this->r92_instit = ($this->r92_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_instit"]:$this->r92_instit);
+       $this->r92_media = ($this->r92_media === 0 || $this->r92_media === 0.0 || $this->r92_media == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_media"]:$this->r92_media);
+       $this->r92_calc = ($this->r92_calc === 0 || $this->r92_calc === 0.0 || $this->r92_calc == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_calc"]:$this->r92_calc);
+       $this->r92_instit = ($this->r92_instit === 0 || $this->r92_instit === 0.0 || $this->r92_instit == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_instit"]:$this->r92_instit);
      }else{
-       $this->r92_anousu = ($this->r92_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_anousu"]:$this->r92_anousu);
-       $this->r92_mesusu = ($this->r92_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_mesusu"]:$this->r92_mesusu);
-       $this->r92_regist = ($this->r92_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_regist"]:$this->r92_regist);
+       $this->r92_anousu = ($this->r92_anousu === 0 || $this->r92_anousu === 0.0 || $this->r92_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_anousu"]:$this->r92_anousu);
+       $this->r92_mesusu = ($this->r92_mesusu === 0 || $this->r92_mesusu === 0.0 || $this->r92_mesusu == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_mesusu"]:$this->r92_mesusu);
+       $this->r92_regist = ($this->r92_regist === 0 || $this->r92_regist === 0.0 || $this->r92_regist == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_regist"]:$this->r92_regist);
        $this->r92_rubric = ($this->r92_rubric == ""?@$GLOBALS["HTTP_POST_VARS"]["r92_rubric"]:$this->r92_rubric);
      }
    }
@@ -135,7 +135,7 @@ class cl_pontoprovf13 {
        $this->r92_mesusu = $r92_mesusu; 
        $this->r92_regist = $r92_regist; 
        $this->r92_rubric = $r92_rubric; 
-     if(($this->r92_anousu == null) || ($this->r92_anousu == "") ){ 
+     if(($this->r92_anousu == null) || ($this->r92_anousu === 0 || $this->r92_anousu === 0.0 || $this->r92_anousu == "") ){ 
        $this->erro_sql = " Campo r92_anousu não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -143,7 +143,7 @@ class cl_pontoprovf13 {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r92_mesusu == null) || ($this->r92_mesusu == "") ){ 
+     if(($this->r92_mesusu == null) || ($this->r92_mesusu === 0 || $this->r92_mesusu === 0.0 || $this->r92_mesusu == "") ){ 
        $this->erro_sql = " Campo r92_mesusu não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -151,7 +151,7 @@ class cl_pontoprovf13 {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->r92_regist == null) || ($this->r92_regist == "") ){ 
+     if(($this->r92_regist == null) || ($this->r92_regist === 0 || $this->r92_regist === 0.0 || $this->r92_regist == "") ){ 
        $this->erro_sql = " Campo r92_regist não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

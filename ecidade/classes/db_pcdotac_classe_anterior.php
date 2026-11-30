@@ -60,7 +60,7 @@ class cl_pcdotac {
                  pc13_codele = int4 = Código Elemento 
                  ";
    //funcao construtor da classe 
-   function cl_pcdotac() { 
+   function __construct() { 
      //classes dos rotulos dos campos
      $this->rotulo = new rotulo("pcdotac"); 
      $this->pagina_retorno =  basename($GLOBALS["HTTP_SERVER_VARS"]["PHP_SELF"]);
@@ -77,17 +77,17 @@ class cl_pcdotac {
    // funcao para atualizar campos
    function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->pc13_anousu = ($this->pc13_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_anousu"]:$this->pc13_anousu);
-       $this->pc13_coddot = ($this->pc13_coddot == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_coddot"]:$this->pc13_coddot);
-       $this->pc13_codigo = ($this->pc13_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_codigo"]:$this->pc13_codigo);
-       $this->pc13_depto = ($this->pc13_depto == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_depto"]:$this->pc13_depto);
-       $this->pc13_quant = ($this->pc13_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_quant"]:$this->pc13_quant);
-       $this->pc13_valor = ($this->pc13_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_valor"]:$this->pc13_valor);
-       $this->pc13_codele = ($this->pc13_codele == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_codele"]:$this->pc13_codele);
+       $this->pc13_anousu = ($this->pc13_anousu === 0 || $this->pc13_anousu === 0.0 || $this->pc13_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_anousu"]:$this->pc13_anousu);
+       $this->pc13_coddot = ($this->pc13_coddot === 0 || $this->pc13_coddot === 0.0 || $this->pc13_coddot == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_coddot"]:$this->pc13_coddot);
+       $this->pc13_codigo = ($this->pc13_codigo === 0 || $this->pc13_codigo === 0.0 || $this->pc13_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_codigo"]:$this->pc13_codigo);
+       $this->pc13_depto = ($this->pc13_depto === 0 || $this->pc13_depto === 0.0 || $this->pc13_depto == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_depto"]:$this->pc13_depto);
+       $this->pc13_quant = ($this->pc13_quant === 0 || $this->pc13_quant === 0.0 || $this->pc13_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_quant"]:$this->pc13_quant);
+       $this->pc13_valor = ($this->pc13_valor === 0 || $this->pc13_valor === 0.0 || $this->pc13_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_valor"]:$this->pc13_valor);
+       $this->pc13_codele = ($this->pc13_codele === 0 || $this->pc13_codele === 0.0 || $this->pc13_codele == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_codele"]:$this->pc13_codele);
      }else{
-       $this->pc13_anousu = ($this->pc13_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_anousu"]:$this->pc13_anousu);
-       $this->pc13_coddot = ($this->pc13_coddot == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_coddot"]:$this->pc13_coddot);
-       $this->pc13_codigo = ($this->pc13_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_codigo"]:$this->pc13_codigo);
+       $this->pc13_anousu = ($this->pc13_anousu === 0 || $this->pc13_anousu === 0.0 || $this->pc13_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_anousu"]:$this->pc13_anousu);
+       $this->pc13_coddot = ($this->pc13_coddot === 0 || $this->pc13_coddot === 0.0 || $this->pc13_coddot == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_coddot"]:$this->pc13_coddot);
+       $this->pc13_codigo = ($this->pc13_codigo === 0 || $this->pc13_codigo === 0.0 || $this->pc13_codigo == ""?@$GLOBALS["HTTP_POST_VARS"]["pc13_codigo"]:$this->pc13_codigo);
      }
    }
    // funcao para inclusao
@@ -132,7 +132,7 @@ class cl_pcdotac {
        $this->pc13_codigo = $pc13_codigo; 
        $this->pc13_anousu = $pc13_anousu; 
        $this->pc13_coddot = $pc13_coddot; 
-     if(($this->pc13_codigo == null) || ($this->pc13_codigo == "") ){ 
+     if(($this->pc13_codigo == null) || ($this->pc13_codigo === 0 || $this->pc13_codigo === 0.0 || $this->pc13_codigo == "") ){ 
        $this->erro_sql = " Campo pc13_codigo nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -140,7 +140,7 @@ class cl_pcdotac {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->pc13_anousu == null) || ($this->pc13_anousu == "") ){ 
+     if(($this->pc13_anousu == null) || ($this->pc13_anousu === 0 || $this->pc13_anousu === 0.0 || $this->pc13_anousu == "") ){ 
        $this->erro_sql = " Campo pc13_anousu nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -148,7 +148,7 @@ class cl_pcdotac {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->pc13_coddot == null) || ($this->pc13_coddot == "") ){ 
+     if(($this->pc13_coddot == null) || ($this->pc13_coddot === 0 || $this->pc13_coddot === 0.0 || $this->pc13_coddot == "") ){ 
        $this->erro_sql = " Campo pc13_coddot nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

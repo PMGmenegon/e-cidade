@@ -77,8 +77,8 @@ class cl_consiste {
      if($exclusao==false){
        $this->r46_rubdig = ($this->r46_rubdig == ""?@$GLOBALS["HTTP_POST_VARS"]["r46_rubdig"]:$this->r46_rubdig);
        $this->r46_rubcon = ($this->r46_rubcon == ""?@$GLOBALS["HTTP_POST_VARS"]["r46_rubcon"]:$this->r46_rubcon);
-       $this->r46_quant = ($this->r46_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r46_quant"]:$this->r46_quant);
-       $this->r46_valor = ($this->r46_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r46_valor"]:$this->r46_valor);
+       $this->r46_quant = ($this->r46_quant === 0 || $this->r46_quant === 0.0 || $this->r46_quant == ""?@$GLOBALS["HTTP_POST_VARS"]["r46_quant"]:$this->r46_quant);
+       $this->r46_valor = ($this->r46_valor === 0 || $this->r46_valor === 0.0 || $this->r46_valor == ""?@$GLOBALS["HTTP_POST_VARS"]["r46_valor"]:$this->r46_valor);
        $this->r46_tipo = ($this->r46_tipo == ""?@$GLOBALS["HTTP_POST_VARS"]["r46_tipo"]:$this->r46_tipo);
        $this->r46_descr = ($this->r46_descr == ""?@$GLOBALS["HTTP_POST_VARS"]["r46_descr"]:$this->r46_descr);
      }else{

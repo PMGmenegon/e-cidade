@@ -73,16 +73,16 @@ class cl_db_sysforkey {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->codarq = ($this->codarq == ""?@$GLOBALS["HTTP_POST_VARS"]["codarq"]:$this->codarq);
-       $this->codcam = ($this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
-       $this->sequen = ($this->sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["sequen"]:$this->sequen);
-       $this->referen = ($this->referen == ""?@$GLOBALS["HTTP_POST_VARS"]["referen"]:$this->referen);
-       $this->tipoobjrel = ($this->tipoobjrel == ""?@$GLOBALS["HTTP_POST_VARS"]["tipoobjrel"]:$this->tipoobjrel);
+       $this->codarq = ($this->codarq === 0 || $this->codarq === 0.0 || $this->codarq == ""?@$GLOBALS["HTTP_POST_VARS"]["codarq"]:$this->codarq);
+       $this->codcam = ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
+       $this->sequen = ($this->sequen === 0 || $this->sequen === 0.0 || $this->sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["sequen"]:$this->sequen);
+       $this->referen = ($this->referen === 0 || $this->referen === 0.0 || $this->referen == ""?@$GLOBALS["HTTP_POST_VARS"]["referen"]:$this->referen);
+       $this->tipoobjrel = ($this->tipoobjrel === 0 || $this->tipoobjrel === 0.0 || $this->tipoobjrel == ""?@$GLOBALS["HTTP_POST_VARS"]["tipoobjrel"]:$this->tipoobjrel);
      }else{
-       $this->codarq = ($this->codarq == ""?@$GLOBALS["HTTP_POST_VARS"]["codarq"]:$this->codarq);
-       $this->codcam = ($this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
-       $this->sequen = ($this->sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["sequen"]:$this->sequen);
-       $this->referen = ($this->referen == ""?@$GLOBALS["HTTP_POST_VARS"]["referen"]:$this->referen);
+       $this->codarq = ($this->codarq === 0 || $this->codarq === 0.0 || $this->codarq == ""?@$GLOBALS["HTTP_POST_VARS"]["codarq"]:$this->codarq);
+       $this->codcam = ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == ""?@$GLOBALS["HTTP_POST_VARS"]["codcam"]:$this->codcam);
+       $this->sequen = ($this->sequen === 0 || $this->sequen === 0.0 || $this->sequen == ""?@$GLOBALS["HTTP_POST_VARS"]["sequen"]:$this->sequen);
+       $this->referen = ($this->referen === 0 || $this->referen === 0.0 || $this->referen == ""?@$GLOBALS["HTTP_POST_VARS"]["referen"]:$this->referen);
      }
    }
    // funcao para inclusao
@@ -101,7 +101,7 @@ class cl_db_sysforkey {
        $this->codarq = $codarq; 
        $this->sequen = $sequen; 
        $this->referen = $referen; 
-     if(($this->codcam == null) || ($this->codcam == "") ){ 
+     if(($this->codcam == null) || ($this->codcam === 0 || $this->codcam === 0.0 || $this->codcam == "") ){ 
        $this->erro_sql = " Campo codcam nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -109,7 +109,7 @@ class cl_db_sysforkey {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->codarq == null) || ($this->codarq == "") ){ 
+     if(($this->codarq == null) || ($this->codarq === 0 || $this->codarq === 0.0 || $this->codarq == "") ){ 
        $this->erro_sql = " Campo codarq nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -117,7 +117,7 @@ class cl_db_sysforkey {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->sequen == null) || ($this->sequen == "") ){ 
+     if(($this->sequen == null) || ($this->sequen === 0 || $this->sequen === 0.0 || $this->sequen == "") ){ 
        $this->erro_sql = " Campo sequen nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";
@@ -125,7 +125,7 @@ class cl_db_sysforkey {
        $this->erro_status = "0";
        return false;
      }
-     if(($this->referen == null) || ($this->referen == "") ){ 
+     if(($this->referen == null) || ($this->referen === 0 || $this->referen === 0.0 || $this->referen == "") ){ 
        $this->erro_sql = " Campo referen nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

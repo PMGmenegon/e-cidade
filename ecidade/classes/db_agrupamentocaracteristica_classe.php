@@ -71,12 +71,12 @@ class cl_agrupamentocaracteristica {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->j139_sequencial = ($this->j139_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["j139_sequencial"]:$this->j139_sequencial);
-       $this->j139_anousu = ($this->j139_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["j139_anousu"]:$this->j139_anousu);
-       $this->j139_agrupamentocaracteristicavalor = ($this->j139_agrupamentocaracteristicavalor == ""?@$GLOBALS["HTTP_POST_VARS"]["j139_agrupamentocaracteristicavalor"]:$this->j139_agrupamentocaracteristicavalor);
-       $this->j139_caracter = ($this->j139_caracter == ""?@$GLOBALS["HTTP_POST_VARS"]["j139_caracter"]:$this->j139_caracter);
+       $this->j139_sequencial = ($this->j139_sequencial === 0 || $this->j139_sequencial === 0.0 || $this->j139_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["j139_sequencial"]:$this->j139_sequencial);
+       $this->j139_anousu = ($this->j139_anousu === 0 || $this->j139_anousu === 0.0 || $this->j139_anousu == ""?@$GLOBALS["HTTP_POST_VARS"]["j139_anousu"]:$this->j139_anousu);
+       $this->j139_agrupamentocaracteristicavalor = ($this->j139_agrupamentocaracteristicavalor === 0 || $this->j139_agrupamentocaracteristicavalor === 0.0 || $this->j139_agrupamentocaracteristicavalor == ""?@$GLOBALS["HTTP_POST_VARS"]["j139_agrupamentocaracteristicavalor"]:$this->j139_agrupamentocaracteristicavalor);
+       $this->j139_caracter = ($this->j139_caracter === 0 || $this->j139_caracter === 0.0 || $this->j139_caracter == ""?@$GLOBALS["HTTP_POST_VARS"]["j139_caracter"]:$this->j139_caracter);
      }else{
-       $this->j139_sequencial = ($this->j139_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["j139_sequencial"]:$this->j139_sequencial);
+       $this->j139_sequencial = ($this->j139_sequencial === 0 || $this->j139_sequencial === 0.0 || $this->j139_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["j139_sequencial"]:$this->j139_sequencial);
      }
    }
    // funcao para inclusao
@@ -127,7 +127,7 @@ class cl_agrupamentocaracteristica {
          $this->j139_sequencial = $j139_sequencial;
        }
      }
-     if(($this->j139_sequencial == null) || ($this->j139_sequencial == "") ){
+     if(($this->j139_sequencial == null) || ($this->j139_sequencial === 0 || $this->j139_sequencial === 0.0 || $this->j139_sequencial == "") ){
        $this->erro_sql = " Campo j139_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

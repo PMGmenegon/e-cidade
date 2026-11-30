@@ -119,7 +119,7 @@ class cl_licitac {
             $this->l01_dtadju = $this->l01_dtadju_ano."-".$this->l01_dtadju_mes."-".$this->l01_dtadju_dia;
          }
        }
-       $this->l01_dotac = ($this->l01_dotac == ""?@$GLOBALS["HTTP_POST_VARS"]["l01_dotac"]:$this->l01_dotac);
+       $this->l01_dotac = ($this->l01_dotac === 0 || $this->l01_dotac === 0.0 || $this->l01_dotac == ""?@$GLOBALS["HTTP_POST_VARS"]["l01_dotac"]:$this->l01_dotac);
      }else{
      }
    }

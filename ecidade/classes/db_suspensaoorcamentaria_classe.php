@@ -57,17 +57,17 @@ class cl_suspensaoorcamentaria
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao==false) {
-            $this->o153_sequencial = ($this->o153_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_sequencial"]:$this->o153_sequencial);
-            $this->o153_orgao = ($this->o153_orgao == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_orgao"]:$this->o153_orgao);
-            $this->o153_unidade = ($this->o153_unidade == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_unidade"]:$this->o153_unidade);
-            $this->o153_recurso = ($this->o153_recurso == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_recurso"]:$this->o153_recurso);
-            $this->o153_localizadorgastos = ($this->o153_localizadorgastos == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_localizadorgastos"]:$this->o153_localizadorgastos);
-            $this->o153_exercicio = ($this->o153_exercicio == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_exercicio"]:$this->o153_exercicio);
+            $this->o153_sequencial = ($this->o153_sequencial === 0 || $this->o153_sequencial === 0.0 || $this->o153_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_sequencial"]:$this->o153_sequencial);
+            $this->o153_orgao = ($this->o153_orgao === 0 || $this->o153_orgao === 0.0 || $this->o153_orgao == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_orgao"]:$this->o153_orgao);
+            $this->o153_unidade = ($this->o153_unidade === 0 || $this->o153_unidade === 0.0 || $this->o153_unidade == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_unidade"]:$this->o153_unidade);
+            $this->o153_recurso = ($this->o153_recurso === 0 || $this->o153_recurso === 0.0 || $this->o153_recurso == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_recurso"]:$this->o153_recurso);
+            $this->o153_localizadorgastos = ($this->o153_localizadorgastos === 0 || $this->o153_localizadorgastos === 0.0 || $this->o153_localizadorgastos == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_localizadorgastos"]:$this->o153_localizadorgastos);
+            $this->o153_exercicio = ($this->o153_exercicio === 0 || $this->o153_exercicio === 0.0 || $this->o153_exercicio == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_exercicio"]:$this->o153_exercicio);
             $this->o153_suspenderempenho = ($this->o153_suspenderempenho == "f"?@$GLOBALS["HTTP_POST_VARS"]["o153_suspenderempenho"]:$this->o153_suspenderempenho);
             $this->o153_suspenderliquidacao = ($this->o153_suspenderliquidacao == "f"?@$GLOBALS["HTTP_POST_VARS"]["o153_suspenderliquidacao"]:$this->o153_suspenderliquidacao);
             $this->o153_suspenderpagamento = ($this->o153_suspenderpagamento == "f"?@$GLOBALS["HTTP_POST_VARS"]["o153_suspenderpagamento"]:$this->o153_suspenderpagamento);
         } else {
-            $this->o153_sequencial = ($this->o153_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_sequencial"]:$this->o153_sequencial);
+            $this->o153_sequencial = ($this->o153_sequencial === 0 || $this->o153_sequencial === 0.0 || $this->o153_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["o153_sequencial"]:$this->o153_sequencial);
         }
     }
 
@@ -170,7 +170,7 @@ class cl_suspensaoorcamentaria
                 $this->o153_sequencial = $o153_sequencial;
             }
         }
-        if (($this->o153_sequencial == null) || ($this->o153_sequencial == "")) {
+        if (($this->o153_sequencial == null) || ($this->o153_sequencial === 0 || $this->o153_sequencial === 0.0 || $this->o153_sequencial == "")) {
             $this->erro_sql = " Campo o153_sequencial não declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

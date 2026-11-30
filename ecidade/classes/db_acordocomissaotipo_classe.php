@@ -67,10 +67,10 @@ class cl_acordocomissaotipo {
    // funcao para atualizar campos
    public function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->ac43_sequencial = ($this->ac43_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac43_sequencial"]:$this->ac43_sequencial);
+       $this->ac43_sequencial = ($this->ac43_sequencial === 0 || $this->ac43_sequencial === 0.0 || $this->ac43_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac43_sequencial"]:$this->ac43_sequencial);
        $this->ac43_descricao = ($this->ac43_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["ac43_descricao"]:$this->ac43_descricao);
      }else{
-       $this->ac43_sequencial = ($this->ac43_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac43_sequencial"]:$this->ac43_sequencial);
+       $this->ac43_sequencial = ($this->ac43_sequencial === 0 || $this->ac43_sequencial === 0.0 || $this->ac43_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["ac43_sequencial"]:$this->ac43_sequencial);
      }
    }
    // funcao para inclusao
@@ -109,7 +109,7 @@ class cl_acordocomissaotipo {
          $this->ac43_sequencial = $ac43_sequencial;
        }
      }
-     if(($this->ac43_sequencial == null) || ($this->ac43_sequencial == "") ){
+     if(($this->ac43_sequencial == null) || ($this->ac43_sequencial === 0 || $this->ac43_sequencial === 0.0 || $this->ac43_sequencial == "") ){
        $this->erro_sql = " Campo ac43_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

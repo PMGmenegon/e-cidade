@@ -24,7 +24,7 @@ class cl_situacaohorus {
                  fa60_descricao = varchar(30) = Descrição 
                  ";
    //funcao construtor da classe 
-   function cl_situacaohorus() { 
+   function __construct() { 
      //classes dos rotulos dos campos
      $this->rotulo = new rotulo("situacaohorus"); 
      $this->pagina_retorno =  basename($GLOBALS["HTTP_SERVER_VARS"]["PHP_SELF"]);
@@ -41,10 +41,10 @@ class cl_situacaohorus {
    // funcao para atualizar campos
    function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->fa60_sequencial = ($this->fa60_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["fa60_sequencial"]:$this->fa60_sequencial);
+       $this->fa60_sequencial = ($this->fa60_sequencial === 0 || $this->fa60_sequencial === 0.0 || $this->fa60_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["fa60_sequencial"]:$this->fa60_sequencial);
        $this->fa60_descricao = ($this->fa60_descricao == ""?@$GLOBALS["HTTP_POST_VARS"]["fa60_descricao"]:$this->fa60_descricao);
      }else{
-       $this->fa60_sequencial = ($this->fa60_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["fa60_sequencial"]:$this->fa60_sequencial);
+       $this->fa60_sequencial = ($this->fa60_sequencial === 0 || $this->fa60_sequencial === 0.0 || $this->fa60_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["fa60_sequencial"]:$this->fa60_sequencial);
      }
    }
    // funcao para Inclusão
@@ -83,7 +83,7 @@ class cl_situacaohorus {
          $this->fa60_sequencial = $fa60_sequencial; 
        }
      }
-     if(($this->fa60_sequencial == null) || ($this->fa60_sequencial == "") ){ 
+     if(($this->fa60_sequencial == null) || ($this->fa60_sequencial === 0 || $this->fa60_sequencial === 0.0 || $this->fa60_sequencial == "") ){ 
        $this->erro_sql = " Campo fa60_sequencial não declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

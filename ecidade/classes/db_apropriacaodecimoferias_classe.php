@@ -53,15 +53,15 @@ class cl_apropriacaodecimoferias
     public function atualizacampos($exclusao = false)
     {
         if ($exclusao == false) {
-            $this->id = ($this->id == "" ? @$GLOBALS["HTTP_POST_VARS"]["id"] : $this->id);
-            $this->c145_instituicao = ($this->c145_instituicao == "" ? @$GLOBALS["HTTP_POST_VARS"]["c145_instituicao"] : $this->c145_instituicao);
-            $this->c145_exercicio = ($this->c145_exercicio == "" ? @$GLOBALS["HTTP_POST_VARS"]["c145_exercicio"] : $this->c145_exercicio);
-            $this->c145_mes = ($this->c145_mes == "" ? @$GLOBALS["HTTP_POST_VARS"]["c145_mes"] : $this->c145_mes);
+            $this->id = ($this->id === 0 || $this->id === 0.0 || $this->id == "" ? @$GLOBALS["HTTP_POST_VARS"]["id"] : $this->id);
+            $this->c145_instituicao = ($this->c145_instituicao === 0 || $this->c145_instituicao === 0.0 || $this->c145_instituicao == "" ? @$GLOBALS["HTTP_POST_VARS"]["c145_instituicao"] : $this->c145_instituicao);
+            $this->c145_exercicio = ($this->c145_exercicio === 0 || $this->c145_exercicio === 0.0 || $this->c145_exercicio == "" ? @$GLOBALS["HTTP_POST_VARS"]["c145_exercicio"] : $this->c145_exercicio);
+            $this->c145_mes = ($this->c145_mes === 0 || $this->c145_mes === 0.0 || $this->c145_mes == "" ? @$GLOBALS["HTTP_POST_VARS"]["c145_mes"] : $this->c145_mes);
             $this->c145_processado = ($this->c145_processado == "f" && isset($GLOBALS["HTTP_POST_VARS"]["c145_processado"]) ? $GLOBALS["HTTP_POST_VARS"]["c145_processado"] : $this->c145_processado);
             $this->created_at = ($this->created_at == "" ? @$GLOBALS["HTTP_POST_VARS"]["created_at"] : $this->created_at);
             $this->updated_at = ($this->updated_at == "" ? @$GLOBALS["HTTP_POST_VARS"]["updated_at"] : $this->updated_at);
         } else {
-            $this->id = ($this->id == "" ? @$GLOBALS["HTTP_POST_VARS"]["id"] : $this->id);
+            $this->id = ($this->id === 0 || $this->id === 0.0 || $this->id == "" ? @$GLOBALS["HTTP_POST_VARS"]["id"] : $this->id);
         }
     }
 
@@ -140,7 +140,7 @@ class cl_apropriacaodecimoferias
                 $this->id = $id;
             }
         }
-        if (($this->id == null) || ($this->id == "")) {
+        if (($this->id == null) || ($this->id === 0 || $this->id === 0.0 || $this->id == "")) {
             $this->erro_sql = " Campo id não declarado.";
             $this->erro_banco = "Chave Primaria zerada.";
             $this->erro_msg = "Usuário: \\n\\n " . $this->erro_sql . " \\n\\n";
