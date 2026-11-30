@@ -327,7 +327,7 @@ class AgataOOParser extends AgataMerge
             $output .= $this->printSection('footer',  $line);
             
             $break = true;
-            while (count($this->rest) > 0)
+            while (($this->rest === null ? 0 : count($this->rest)) > 0) // 7.4: count(null) dava 0 com aviso
             {
                 $this->firstPage  = false;
                 if ($this->repeatHeader)

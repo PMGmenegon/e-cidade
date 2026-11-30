@@ -82,7 +82,12 @@ class documentoTemplate  {
         db_inicio_transacao();
       }
 
-      $lArquivoExportado = pg_lo_export($oArquivoSxw->db82_arquivo, $sCaminhoTemplate, $conn);
+      try {
+        $lArquivoExportado = pg_lo_export($conn, $oArquivoSxw->db82_arquivo, $sCaminhoTemplate);
+      } catch (\ArgumentCountError | \ValueError | \TypeError $e) {
+        // 8.x: so aceita a ordem nova e OID invalido lanca erro; o 7.4 aceitava as duas ordens, avisava e devolvia false
+        $lArquivoExportado = false;
+      }
 
       if (!$lTemTransacaoAtiva) {
         db_fim_transacao();

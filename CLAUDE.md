@@ -234,6 +234,7 @@ Registro (o que antes ficava todo aqui), em `docs/registro/`:
 | `area-financeiro.md` | Financeiro (**concluída**, branch `5financeiro-migrado`): módulos, prefixos, divisão em lotes e as decisões do usuário (`cai` inteiro, `con` só pelas telas) |
 | `area-saude.md` | Saúde (**concluída**, branch `6saude-migrado`): módulos, prefixos, divisão em 7 lotes e as decisões do usuário |
 | `area-configuracao.md` | Configuração (**concluída**, branch `7configuracao-migrado`): prefixos, divisão em 3 lotes e as decisões do usuário |
+| `dbagata.md` | biblioteca Agata (issue #31): o que o núcleo já tinha portado, as 8 correções com a forma do 7.4, prova com dados cobrindo o motor (`.agt`, modelo OpenOffice, conversão para PDF; `scratchpad/agata_pdf.py`), 75/75 telas idênticas e roteadas, o que ficou de fora |
 | `dimensionamento.md` | dimensionamento das áreas restantes (13/10, 18/10, 22/10, 29/10, 30/10, 01/11 e 03/11) |
 | `trabalho-relacionado.md` | monografia do TCC de referência, análise dos commits e a comparação medida sobre o mesmo universo |
 | `catalogo-e-metodo.md` | `while read`, `modification()`, LSP e `=& new`, `php -l` na base inteira, experimento do Rector, cobertura dos caminhos de escrita (níveis 1–3), decisões de porte, bugs latentes |

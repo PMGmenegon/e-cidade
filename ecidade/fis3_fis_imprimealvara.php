@@ -61,7 +61,7 @@ $clrotulo->label("y80_numbloco");
 
 $rsResult = db_query("select * from fiscalizacao.fis_parfiscal where y32_instit = " . db_getsession("DB_instit"));
 
-if (pg_numrows($rsResult)>0) {
+if (($rsResult ? pg_numrows($rsResult) : null)>0) {
   db_fieldsmemory($rsResult,0);
 } else {
   db_redireciona('db_erros.php?fechar=true&db_erro=Configure os parâmetros do módulo fiscal !!!');

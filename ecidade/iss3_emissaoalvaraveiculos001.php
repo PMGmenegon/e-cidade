@@ -61,7 +61,7 @@ try {
     $sSqlTipoAlvara .= " where q172_sequencial = {$oGet->codigoVeiculo} ";
     $rsTipoAlvara    = $clisstipoalvara->sql_record($sSqlTipoAlvara);
 
-    if(pg_num_rows($rsTipoAlvara) < 1){
+    if(($rsTipoAlvara ? pg_num_rows($rsTipoAlvara) : null) < 1){
         throw new Exception("Configuração de alvará não encontrada");
     }
 
