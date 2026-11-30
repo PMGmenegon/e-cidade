@@ -1,5 +1,6 @@
 <?php
 require_once("libs/db_stdlib.php");
+if (!isset($_SESSION)) { $_SESSION = array(); } // 7.4: session_is_registered() sobre $_SESSION nulo dava false (sessao invalida)
 require_once("libs/db_sessoes.php");
 require_once("dbforms/db_funcoes.php");
 
