@@ -694,7 +694,7 @@ if (isset($e60_numemp) and $e60_numemp != "") {
     if (!$rsStatus) {
         echo "Erro ao buscar Status do Empenho";
     }
-    if (pg_num_rows($rsStatus) > 0) {
+    if (($rsStatus ? pg_num_rows($rsStatus) : null) > 0) {
         $primeiraLinha = db_utils::fieldsMemory($rsStatus, 0);
         $documentoAndamento = DocumentoAndamento::find($primeiraLinha->codigo_documento);
         $documentoAndamentoService = DocumentoAndamentoFactory::getService($documentoAndamento);

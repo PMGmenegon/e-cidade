@@ -26,7 +26,7 @@ class cl_matordemprocesso {
                  m08_numeroprocesso = varchar(15) = numero processo 
                  ";
    //funcao construtor da classe 
-   function cl_matordemprocesso() { 
+   function __construct() { 
      //classes dos rotulos dos campos
      $this->rotulo = new rotulo("matordemprocesso"); 
      $this->pagina_retorno =  basename($GLOBALS["HTTP_SERVER_VARS"]["PHP_SELF"]);
@@ -43,11 +43,11 @@ class cl_matordemprocesso {
    // funcao para atualizar campos
    function atualizacampos($exclusao=false) {
      if($exclusao==false){
-       $this->m08_sequencial = ($this->m08_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m08_sequencial"]:$this->m08_sequencial);
-       $this->m08_matordem = ($this->m08_matordem == ""?@$GLOBALS["HTTP_POST_VARS"]["m08_matordem"]:$this->m08_matordem);
+       $this->m08_sequencial = ($this->m08_sequencial === 0 || $this->m08_sequencial === 0.0 || $this->m08_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m08_sequencial"]:$this->m08_sequencial);
+       $this->m08_matordem = ($this->m08_matordem === 0 || $this->m08_matordem === 0.0 || $this->m08_matordem == ""?@$GLOBALS["HTTP_POST_VARS"]["m08_matordem"]:$this->m08_matordem);
        $this->m08_numeroprocesso = ($this->m08_numeroprocesso == ""?@$GLOBALS["HTTP_POST_VARS"]["m08_numeroprocesso"]:$this->m08_numeroprocesso);
      }else{
-       $this->m08_sequencial = ($this->m08_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m08_sequencial"]:$this->m08_sequencial);
+       $this->m08_sequencial = ($this->m08_sequencial === 0 || $this->m08_sequencial === 0.0 || $this->m08_sequencial == ""?@$GLOBALS["HTTP_POST_VARS"]["m08_sequencial"]:$this->m08_sequencial);
      }
    }
    // funcao para inclusao
@@ -86,7 +86,7 @@ class cl_matordemprocesso {
          $this->m08_sequencial = $m08_sequencial; 
        }
      }
-     if(($this->m08_sequencial == null) || ($this->m08_sequencial == "") ){ 
+     if(($this->m08_sequencial == null) || ($this->m08_sequencial === 0 || $this->m08_sequencial === 0.0 || $this->m08_sequencial == "") ){ 
        $this->erro_sql = " Campo m08_sequencial nao declarado.";
        $this->erro_banco = "Chave Primaria zerada.";
        $this->erro_msg   = "Usuário: \\n\\n ".$this->erro_sql." \\n\\n";

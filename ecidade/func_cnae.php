@@ -143,8 +143,8 @@ $clcnae->rotulo->label("q71_estrutural");
 					}
 					$sql .= "q71_estrutural like '%$chave_q71_estrutural%'";
         }else{      	
-            
-            
+
+
           $sql = "select 
 						case when q72_cnae is null then 'Sintetico' else 'Analitico' END as tipo ,
 						q71_sequencial,

@@ -139,8 +139,8 @@ function db_grid($sql,$data,$id_usuario,$vet_periodo_ini=null,$vet_periodo_fim=n
 
 
 	$result       = db_query($sql);
-	$NumRows      = pg_numrows($result);
-	$NumFields    = pg_numfields($result);
+	$NumRows      = ($result ? pg_numrows($result) : null);
+	$NumFields    = ($result ? pg_numfields($result) : null);
 
 	$vet_data     = explode("-",$data);
 
@@ -693,7 +693,8 @@ function retorna_data($ano, $mes, $dia, $executar) {
 			 $dia = retorna_diafinal($mes,$ano);
 	}
 
-	if(checkdate($mes,$dia,$ano)) {
+	try { $lDataValida = checkdate($mes,$dia,$ano); } catch (TypeError $e) { $lDataValida = false; } // 7.4: texto devolvia false
+	if($lDataValida) {
 	    $dia_semana = getdate(mktime(0,0,0,$mes,$dia,$ano));
 		while($dia_semana["wday"]==0||$dia_semana["wday"]==6) {
 			if($executar == "inc") {

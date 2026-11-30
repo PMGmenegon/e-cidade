@@ -126,7 +126,7 @@ if(isset($t52_bem) && $t52_bem!=""){
      $result_bens = $clbens->sql_record($clbens->sql_query_file($t52_bem,'t52_descr,t52_depart,t52_dtaqu'));
      if($clbens->numrows>0){
        db_fieldsmemory($result_bens,0);
-       
+
        $result_descrdepart = $cldb_depart->sql_record($cldb_depart->sql_query_file($t52_depart,'descrdepto'));
        db_fieldsmemory($result_descrdepart,0);
        $t52_dtaqu=db_formatar($t52_dtaqu,"d");

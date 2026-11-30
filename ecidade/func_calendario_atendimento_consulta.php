@@ -142,7 +142,7 @@ class calendario{
                      inner join db_depart on db_depart.coddepto = db_departpai.coddepto
                 where db_departpai.coddeptopai = $coddepto";
         $result = db_query($sql);
-        if ( pg_numrows($result) > 0 ){
+        if ( ($result ? pg_numrows($result) : null) > 0 ){
 
            for ($i=0;$i<pg_numrows($result);$i++){
               $coddepto = pg_result($result,$i,0);
@@ -162,7 +162,7 @@ class calendario{
                  busca_filho($coddepto);
               }
            }
-        }else if ( count($mostra_integrantes) == 0 ){
+        }else if ( ($mostra_integrantes === null ? 0 : count($mostra_integrantes)) == 0 ){
            $sql = "select db_depart.coddepto, db_depart.descrdepto
                    from db_depart
                    where db_depart.coddepto = $coddepto";
@@ -180,7 +180,7 @@ class calendario{
                            and db_usuarios.usuarioativo = '1'
                          order by db_depusu.coddepto, responsavel desc, nome";
                  $resultm = db_query($sql);
-                 for ($m=0;$m<pg_numrows($resultm);$m++){
+                 for ($m=0;$m<($resultm ? pg_numrows($resultm) : null);$m++){
                     $responsavel = pg_result($resultm,$m,2);
                     $mostra_integrantes[$coddepto."-".pg_result($resultm,$m,0)] =  "$descrdepto:".pg_result($resultm,$m,1)." - ".( $responsavel == 't'?" Resp ":" Inte   " );
                  }
@@ -190,14 +190,14 @@ class calendario{
 
      }
      busca_filho(db_getsession("DB_coddepto"));
-     reset($mostra_integrantes);
+     is_array($mostra_integrantes) && reset($mostra_integrantes); // 7.4: reset(null) so avisava
      $stra .= "<script> function js_troca_agenda(codigo){
                            location.href='ate3_consultacalendario_agenda.php?tecnico_solicitado='+codigo;
                         }
                </script>";
      $stra .= "<select class='font-size=\0' name=agenda_usuario onChange='js_troca_agenda(this.value);'>";
      $stra .= "<option value=\"0\">Escolha o Técnico</option><br>";
-     for( $ixx = 0 ; $ixx < count($mostra_integrantes); $ixx ++ ){
+     for( $ixx = 0 ; $ixx < ($mostra_integrantes === null ? 0 : count($mostra_integrantes)); $ixx ++ ){
        $codigodep =explode("-",key($mostra_integrantes));
        $stra .= "<option value=\"".$codigodep[1]."\">".$mostra_integrantes[key($mostra_integrantes)]."</option><br>";
        next($mostra_integrantes);
@@ -355,7 +355,7 @@ class calendario{
      $result = db_query($sql);
 
      $str = $stra;
-     if (pg_numrows($result)>0){
+     if (($result ? pg_numrows($result) : null)>0){
 
        $str .= "<table border='1'>";
        $str .= "<tr><td  nowrap><font size='1'><strong>Tarefa / Cliente</strong></font></td> <td> <font size='1'><strong> T</strong> </font></td> <td><font size='1'><strong>Técnico</strong></font></td></tr>";
@@ -383,10 +383,10 @@ class calendario{
            $str .= "<tr><td nowrap><font size='1'><a href='#' onclick='js_pesquisa_tarefa($at40_sequencial)' >$at40_sequencial</a> $cliente </font></td> <td> <font size='1'> $turno </font></td> <td><font size='1'><strong>$nome </strong></font></td></tr>";
          }
        }
-       reset($matriz_dia);
-       for($m=0;$m<count($matriz_dia);$m++){
+       is_array($matriz_dia) && reset($matriz_dia); // 7.4: reset(null) so avisava
+       for($m=0;$m<($matriz_dia === null ? 0 : count($matriz_dia));$m++){
          $this->agenda .= "document.form1.dia_".key($matriz_dia).".value = document.form1.dia_".key($matriz_dia).".value+'*';";
-         next($matriz_dia);
+         is_array($matriz_dia) && next($matriz_dia);
        }
        $str .= "</table>";
      }
@@ -522,7 +522,7 @@ class calendario{
 
      $result = db_query($sql);
 
-     if (pg_numrows($result)>0){
+     if (($result ? pg_numrows($result) : null)>0){
 
        // lista somente os lembretes
        $arealista = "lista";
@@ -669,7 +669,7 @@ class calendario{
      $resulthist = db_query($executa_sql);
 
      $txttexto = "";
-     if( pg_numrows($resulthist) > 0 ){
+     if( ($resulthist ? pg_numrows($resulthist) : null) > 0 ){
         for($hh=0;$hh<pg_numrows($resulthist);$hh++){
            $str .= "<tr><td title='".pg_result($resulthist,$hh,'dl_obs')."'><font size='1'>".pg_result($resulthist,$hh,'at02_codatend')." ".pg_result($resulthist,$hh,'dl_Contato_por')." ".pg_result($resulthist,$hh,'area')." ".db_formatar(pg_result($resulthist,$hh,'dl_data'),'d')." ".pg_result($resulthist,$hh,'dl_cliente')." </font></td></tr>";
         }
