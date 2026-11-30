@@ -372,7 +372,7 @@ if(isset($processar)){
        $sqlupdateescola  .= " ,ed18_c_cep = '$cep_escola' ";
       }
       $numero_escola = (int) substr($linha,245,10);
-      if($numero_escola!="" && $numero_escola!=trim(pg_result($result44,0,'ed18_i_numero'))){
+      if($numero_escola > 0 && $numero_escola!=trim(pg_result($result44,0,'ed18_i_numero'))){
        $sqlupdateescola  .= " ,ed18_i_numero = $numero_escola ";
       }
       $compl_escola = trim(substr($linha,255,20));
