@@ -106,7 +106,7 @@ $clrotulo->label("s115_c_cartaosus");
                     while ($rowx = pg_fetch_array($sub_result)) {
                         $codigo_fam = $rowx["sd35_i_codigo"];
                         $nome_fam = $rowx["sd33_v_descricao"];
-                        $conta_sub = $conta_sub + 1;
+                        $conta_sub = (int)$conta_sub + 1;
                         if ($conta_sub == $num_sub) {
                             echo "new Array(\"$nome_fam\", $codigo_fam)\n";
                             $conta_sub = "";
