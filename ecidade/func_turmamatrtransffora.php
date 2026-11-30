@@ -173,7 +173,7 @@ if ( isset( $oGet->lReclassificacao ) ) {
                                                              " ed60_i_aluno = $aluno ".
                                                              " and exists(select s.ed11_i_codigo $sSubAux)"
                                                             );
-     
+
      $rsMat         = $oDaoMatricula->sql_record($sSqlTmp);
 
      if ($oDaoHistorico->numrows > 0) {
@@ -185,7 +185,7 @@ if ( isset( $oGet->lReclassificacao ) ) {
 
        /* dados do  MATRICULA */
        $oDadosUltimaEtapaTmp = db_utils::fieldsmemory($rsMat, 0);
-       
+
        /**
         * Alterado para verificar a etapa com a maior sequência, 
         * somente quando o ensino do histórico for igual ao da matricula
