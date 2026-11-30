@@ -101,7 +101,7 @@ $clrotulo->label("e81_valor");
   		}
   		*/
     }else{
- 	    $valor = trim(db_formatar(($total / $quantidade), 'p', '', 2));
+ 	    $valor = trim(db_formatar(((float)$quantidade == 0 ? ((float)$total > 0 ? INF : ((float)$total < 0 ? -INF : NAN)) : $total / $quantidade), 'p', '', 2));
       $valtt = 0;
     }
     if($mostraquant == true){

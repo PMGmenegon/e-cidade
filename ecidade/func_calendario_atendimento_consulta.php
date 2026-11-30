@@ -142,7 +142,7 @@ class calendario{
                      inner join db_depart on db_depart.coddepto = db_departpai.coddepto
                 where db_departpai.coddeptopai = $coddepto";
         $result = db_query($sql);
-        if ( pg_numrows($result) > 0 ){
+        if ( ($result ? pg_numrows($result) : null) > 0 ){
 
            for ($i=0;$i<pg_numrows($result);$i++){
               $coddepto = pg_result($result,$i,0);
@@ -162,7 +162,7 @@ class calendario{
                  busca_filho($coddepto);
               }
            }
-        }else if ( count($mostra_integrantes) == 0 ){
+        }else if ( ($mostra_integrantes === null ? 0 : count($mostra_integrantes)) == 0 ){
            $sql = "select db_depart.coddepto, db_depart.descrdepto
                    from db_depart
                    where db_depart.coddepto = $coddepto";

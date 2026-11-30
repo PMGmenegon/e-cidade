@@ -693,7 +693,8 @@ function retorna_data($ano, $mes, $dia, $executar) {
 			 $dia = retorna_diafinal($mes,$ano);
 	}
 
-	if(checkdate($mes,$dia,$ano)) {
+	try { $lDataValida = checkdate($mes,$dia,$ano); } catch (TypeError $e) { $lDataValida = false; } // 7.4: texto devolvia false
+	if($lDataValida) {
 	    $dia_semana = getdate(mktime(0,0,0,$mes,$dia,$ano));
 		while($dia_semana["wday"]==0||$dia_semana["wday"]==6) {
 			if($executar == "inc") {

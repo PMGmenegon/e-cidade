@@ -205,7 +205,8 @@ function mostra_calendario($cltarefa,$cols,$id_usuario,$mes,$ano,$cor_livre,$cor
 function gera_calendario($mes,$ano, &$vet_dia_semana) {
    global $k13_data;
 
-   $data      = getdate(mktime(0,0,0,$mes+1,0,$ano));
+   try { $iMktime = mktime(0,0,0,$mes+1,0,$ano); } catch (TypeError $e) { $iMktime = false; } // 7.4: texto devolvia false
+   $data      = getdate($iMktime);
    $ult_dia   = $data["mday"];
    $dia       = 1;
    $vet_datas = array();
