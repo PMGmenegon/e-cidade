@@ -1191,7 +1191,7 @@ class PiePlotC extends PiePlot {
 	$this->csimareas .= " />\n";
     }
 
-    public function StrokeLabel($label,$img,$xc,$yc,$a,$r) {
+    public function StrokeLabel($label,&$img,$xc,$yc,$a,$r) {
 
 	if( $this->ilabelposadj === 'auto' )
 	    $this->ilabelposadj = (1-$this->imidsize)/2+$this->imidsize;
