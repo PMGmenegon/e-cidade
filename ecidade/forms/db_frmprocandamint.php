@@ -248,7 +248,7 @@ function js_submit(){
                 $despachoob = true;
               }
 
-              if (isset($p90_minchardesp) && $p90_minchardesp != "") {
+              if (isset($p90_minchardesp) && ($p90_minchardesp != "" && $p90_minchardesp !== 0 && $p90_minchardesp !== 0.0)) {
                 echo "<br><b>*Mínimo de {$p90_minchardesp} caracteres para o despacho.</b>";
               }
             }

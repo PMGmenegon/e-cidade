@@ -143,7 +143,7 @@ $clrotulo->label("z01_nomefanta");
                 <td>
                   <?php
                   if(    ( isset( $z01_cgccpf ) && strlen( $z01_cgccpf ) == 11 )
-                      || ( isset( $z01_cgccpf ) && strlen( $z01_cgccpf ) == "" )
+                      || ( isset( $z01_cgccpf ) && strlen( $z01_cgccpf ) == 0 )
                      ) {
                     $pessoa = "FÍSICA";
                   } else if( ( isset( $z01_cgccpf ) && strlen( $z01_cgccpf ) == 14 ) ) {

@@ -392,7 +392,7 @@
             <?php
             $pc11_vlrun = 0;
             db_input('pc13_valor', 10, $Ipc13_valor, true, 'text', 1, "$jscriptvalor");
-            if (isset($pc13_codigo) && $pc13_codigo!="") {
+            if (isset($pc13_codigo) && ($pc13_codigo!="" && $pc13_codigo !== 0 && $pc13_codigo !== 0.0)) {
                 $pc13_valor = 0;
                 $result_vlrun = $clsolicitem->sql_record($clsolicitem->sql_query_file($pc13_codigo, "pc11_vlrun"));
                 if ($clsolicitem->numrows>0) {
@@ -416,7 +416,7 @@
 	  opcao = '';
 	  if(desabilitarcampos==true){
 	  ";
-            if (isset($pc13_valor_limite) && $pc13_valor_limite!="") {
+            if (isset($pc13_valor_limite) && ($pc13_valor_limite!="" && $pc13_valor_limite !== 0 && $pc13_valor_limite !== 0.0)) {
                 echo"
 	    valorlimite = '$pc13_valor_limite';";
             } else {

@@ -1176,7 +1176,7 @@ if ($numrows_itens == 0) {
 			$result_somatorio_valores = $clempautitem->sql_record($sSqlSaldoItem);
 			if ($clempautitem->numrows > 0) {
 				db_fieldsmemory($result_somatorio_valores, 0);
-				if ($quantidade_atendida != "") {
+				if (($quantidade_atendida != "" && $quantidade_atendida !== 0 && $quantidade_atendida !== 0.0)) {
 
 					if ($quantidade_atendida == $pc13_quant) {
 
@@ -1294,7 +1294,7 @@ if ($numrows_itens == 0) {
 			if ($clempautitem->numrows > 0) {
 
 				db_fieldsmemory($result_somatorio_valores, 0);
-				if ($quantidade_atendida != "") {
+				if (($quantidade_atendida != "" && $quantidade_atendida !== 0 && $quantidade_atendida !== 0.0)) {
 
 					if ($quantidade_atendida == $pc13_quant) {
 						continue;

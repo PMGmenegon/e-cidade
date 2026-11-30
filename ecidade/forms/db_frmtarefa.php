@@ -973,7 +973,7 @@ function js_pesquisa(){
 		$texto = "Pesquisa";
 	}
 	if (@$trocamodulo != 't'){
-	    echo "js_OpenJanelaIframe('CurrentWindow.corpo.iframe_tarefa','db_iframe_tarefa','func_tarefa.php?aut=".(isset($aut)&&$aut==1?"1":($aut=='t'?"t":"0"))."&canc=".(isset($canc) and $canc == 1?"1":"0")."&prorrogar=".(isset($prorrogar) and $prorrogar == 1?"1":"0")."&funcao_js=parent.js_preenchepesquisa|at40_sequencial','".$texto."',true,'0');";
+	    echo "js_OpenJanelaIframe('CurrentWindow.corpo.iframe_tarefa','db_iframe_tarefa','func_tarefa.php?aut=".(isset($aut)&&$aut==1?"1":(($aut === 0 || $aut === 0.0 || $aut=='t')?"t":"0"))."&canc=".(isset($canc) and $canc == 1?"1":"0")."&prorrogar=".(isset($prorrogar) and $prorrogar == 1?"1":"0")."&funcao_js=parent.js_preenchepesquisa|at40_sequencial','".$texto."',true,'0');";
     }
 ?>
 }
@@ -989,7 +989,7 @@ function js_preenchepesquisa(chave){
    	} else {
           $executar .= "+'";
 	}
-	$executar .= "&aut=".(isset($aut) and $aut == 1?"1":($aut=='t'?"t":"0"))."&canc=".(isset($canc) and $canc == 1?"1":"0")."&prorrogar=".(isset($prorrogar) and $prorrogar == 1?"1":"0");
+	$executar .= "&aut=".(isset($aut) and $aut == 1?"1":(($aut === 0 || $aut === 0.0 || $aut=='t')?"t":"0"))."&canc=".(isset($canc) and $canc == 1?"1":"0")."&prorrogar=".(isset($prorrogar) and $prorrogar == 1?"1":"0");
     echo $executar."';\n";
   }
   ?>
