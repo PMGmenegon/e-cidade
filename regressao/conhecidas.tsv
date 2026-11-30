@@ -4,3 +4,4 @@
 # Bateria Laravel (regressao/laravel/bateria.py): ids de caso como escritos: rota:<METHOD>:<uri>, auth-..., escrita-...
 # (ex.: rota:GET:/v4/api/xyz); laravel:boot/laravel:baseline etc. sao erros de ambiente e nao entram aqui.
 # So entra divergencia PREEXISTENTE com prova (rodada na baseline antes da migracao); decisao do usuario.
+tela:func_codigo.php	highlight_string() muda o HTML no PHP 8.3 (<pre><code> e \n em vez de <code><span> e <br />); mesmo codigo exibido; decisao do usuario 30/11/2026, issue #17 (docs/divergencias-conhecidas.md)
