@@ -162,3 +162,32 @@ resolver suas dependências, iniciar no ambiente escolhido, passar pelos testes 
 aprovado em homologação com plano de retorno. O plano detalhado e as demais pendências estão em
 [plano-de-migracao.md](./plano-de-migracao.md) e
 [decisoes-pendentes.md](./decisoes-pendentes.md).
+
+## Reexecução das provas em 01/12/2026
+
+As provas foram repetidas com PHP 8.5.12 e Laravel 13.43.0. O código e os testes da migração
+foram obtidos do commit `11b22a033` (`laravel/pix-pimaco-laravel13`); os vendors foram copiados
+para diretórios temporários antes de aplicar os patches, sem alterar os vendors locais nem o
+Composer compartilhado.
+
+| Biblioteca | Versões medidas | Métricas e resultado |
+|---|---|---|
+| PIX do Banco do Brasil | SDK 2.0.0.1; Guzzle 7.16.5 | Passou: token OAuth, método POST, URL, Basic Auth e `client_credentials`; payload real de produção, com nome Latin-1 `João Teste` convertido corretamente; pedido QR, cabeçalhos, campos do corpo e resposta `InlineResponse201`. Sem avisos ou depreciações no código da migração. |
+| PIX — matriz de respostas | Mesmo SDK e Guzzle | Passou: **8 pedidos** a um servidor HTTP local controlado (sucesso, HTTP 400, HTTP 500 e JSON inválido, cada caso cobrindo OAuth e emissão). No tratamento de erros do Laravel, as classes e resultados esperados foram observados; JSON inválido gera `ErrorException` no token e `NULL` na emissão. Nenhuma chamada saiu para a internet. |
+| Pimaco | `proner/phppimaco` 1.4.5; mPDF 8.2.6 | Passou: **4 PDFs**, com 12 etiquetas em cada modelo Pimaco e 6 QR Codes em cada variante (com e sem rótulo). Cada PDF tem uma página A4 de 595,28 × 841,89 pontos; textos e quantidades conferidos; as imagens dos QR Codes têm dimensões esperadas. Sem avisos ou depreciações. |
+
+### Limites desta reexecução
+
+Docker e PHP 7.4 não estão disponíveis neste ambiente. Por isso, não foi possível executar os
+runners Docker literalmente nem repetir a comparação pareada 7.4 × 8.5. Os testes PHP 8.5 foram
+executados localmente a partir dos harnesses do commit indicado, com cópias temporárias dos
+vendors; a matriz PIX usou somente um servidor local. Não foram usados banco de dados, credenciais
+reais ou serviços do Banco do Brasil. Também não se testaram impressão física, integração do
+Laravel completo, persistência de cobranças nem os adaptadores Banrisul e Itaú.
+
+**A branch aberta durante a reexecução é `base-php85`, não a branch do commit testado.** Nela,
+`BancoDoBrasil.php` ainda usa `utf8_encode()` nas duas conversões do payload; com `E_ALL`, o PHP
+8.5 emite duas depreciações (uma por chamada). O teste do commit `11b22a033` passou sem avisos
+porque substitui essas chamadas por `mb_convert_encoding()`. Essa correção ainda precisa ser
+integrada à branch em que a aplicação será migrada antes de considerar o PIX validado nela. Os
+testes Pimaco passaram com os builders da branch aberta, que já contêm os campos declarados.
