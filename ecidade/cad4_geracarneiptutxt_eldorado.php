@@ -1260,7 +1260,7 @@ for ($vez = 0; $vez <= 1; $vez++) {
 
 
 
-	    if ( $k03_numprepar != '' && $k00_numpar != '' && $k00_dtvenc != '' && $k00_valor != '' ){
+	    if ( $k03_numprepar != '' && $k00_numpar != '' && $k00_dtvenc != '' && $k00_valor != '' && $k00_valor !== 0 && $k00_valor !== 0.0 ){
 	      if ($gerar == "dados") {
 		    try{
 	          $oConvenio = new convenio($oRegraEmissao->getConvenio(),$k03_numprepar,0,$k00_valor,$vlrbar,$k00_dtvenc,$terceiro);

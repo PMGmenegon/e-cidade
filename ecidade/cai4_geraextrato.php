@@ -300,7 +300,7 @@ if (isset($arqname) && $arqname != "") {
 
                     $incluiuLinha = false;
                 } else {
-                    if ($clextratocnab240->isDetalhe($i) && $clextratocnab240->isValido($i) && $contaatual != '') {
+                    if ($clextratocnab240->isDetalhe($i) && $clextratocnab240->isValido($i) && $contaatual !== 0 && $contaatual != '') {
                         $iBancoHistmov = (int)$clextratocnab240->getBancoHistmov($i);
                         $lEncontrouHistorico = false;
 

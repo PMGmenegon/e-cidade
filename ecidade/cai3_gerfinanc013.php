@@ -336,7 +336,7 @@ for ($i = 0; $i < $numrows; $i++) {
   if (($xnumpre != ($result ? pg_result($result,$i,"k00_numpre") : null)) && ( in_array($xnumtot,$tipos) == true )) {
     $pdf->setx(5);
     $pdf->SetFont('arial','B',6);
-    $pdf->Cell(2+$TamNumpar+$TamNumtot+13+13+13+$TamK01_descr+$TamReceit+$TamK02_descr,5,"TOTAL DO NUMPRE (1) ".$xnumpre .($temparcel==true?" - PARCELAMENTO: " . $v07_parcel . " (" . (strlen($exercicios) != ""?$exercicios:"").")":(strlen($exercicios) != ""?" - EXERCICIO: " . $exercicios:"")) . $cProcessoForo,"T",0,"L",1);
+    $pdf->Cell(2+$TamNumpar+$TamNumtot+13+13+13+$TamK01_descr+$TamReceit+$TamK02_descr,5,"TOTAL DO NUMPRE (1) ".$xnumpre .($temparcel==true?" - PARCELAMENTO: " . $v07_parcel . " (" . (strlen($exercicios) > 0?$exercicios:"").")":(strlen($exercicios) > 0?" - EXERCICIO: " . $exercicios:"")) . $cProcessoForo,"T",0,"L",1);
     $pdf->Cell($TamVlrhis + 6,5,db_formatar($tothisp,'f'),1,0,"R",1);
     $pdf->Cell($TamVlrcor + 6,5,db_formatar($totcorp,'f'),1,0,"R",1);
     $pdf->Cell($TamVlrjuros + 6,5,db_formatar($totjurosp,'f'),1,0,"R",1);
@@ -571,7 +571,7 @@ for ($exerc=0; $exerc < ($resultdivida ? pg_numrows($resultdivida) : null); $exe
 if (in_array($xnumtot,$tipos) == true ) {
   $pdf->setx(5);
   $pdf->SetFont('arial','B',6);
-  $pdf->Cell(2+$TamNumpar+$TamNumtot+13+13+13+$TamK01_descr+$TamReceit+$TamK02_descr,5,"TOTAL DO NUMPRE (2) ".$xnumpre . ($temparcel==true?" - PARCELAMENTO: " . $v07_parcel . " (" . (strlen($exercicios) != ""?$exercicios:"").")":(strlen($exercicios) != ""?" - EXERCICIO: " . $exercicios:"")) . $cProcessoForo,"T",0,"L",1);
+  $pdf->Cell(2+$TamNumpar+$TamNumtot+13+13+13+$TamK01_descr+$TamReceit+$TamK02_descr,5,"TOTAL DO NUMPRE (2) ".$xnumpre . ($temparcel==true?" - PARCELAMENTO: " . $v07_parcel . " (" . (strlen($exercicios) > 0?$exercicios:"").")":(strlen($exercicios) > 0?" - EXERCICIO: " . $exercicios:"")) . $cProcessoForo,"T",0,"L",1);
   $pdf->Cell($TamVlrhis + 6,5,db_formatar($tothisp,'f'),1,0,"R",1);
   $pdf->Cell($TamVlrcor + 6,5,db_formatar($totcorp,'f'),1,0,"R",1);
   $pdf->Cell($TamVlrjuros + 6,5,db_formatar($totjurosp,'f'),1,0,"R",1);

@@ -1871,7 +1871,7 @@ class RefactorImpressaoBoleto {
     $pdf1->tipobairro       = 'Bairro:';
     $pdf1->pretipobairro    = 'Bairro:';
 
-    if ( $tipoidentificacao == "Matricula :") {
+    if ( $tipoidentificacao === 0 || $tipoidentificacao == "Matricula :") {
 
       $pdf1->refant           = $j40_refant;
       $pdf1->pql_localizacao  = $pql_localizacao;

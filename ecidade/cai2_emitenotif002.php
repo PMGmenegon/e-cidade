@@ -3341,7 +3341,7 @@ if ($tiporel == 1 || $tiporel == 11) {
                                 $pdf->carteira = $oConvenio->getCarteira();
                                 $pdf->descr11_1 = trim(pg_result($Identificacao, 0,
                                     "z01_numcgm")) . "-" . trim(pg_result($Identificacao, 0, "z01_nome"));
-                                $pdf->descr11_2 = strtoupper($z01_ender) . ($z01_numero == "" ? "" : ', ' . $z01_numero . '  ' . $z01_compl);
+                                $pdf->descr11_2 = strtoupper($z01_ender) . ($z01_numero === 0 || $z01_numero == "" ? "" : ', ' . $z01_numero . '  ' . $z01_compl);
                                 $pdf->descr11_3 = trim(pg_result($Identificacao, 0, "z01_munic"));
                                 $pdf->tipo_exerc = $notifica;
                                 $pdf->data_processamento = date('d/m/Y', db_getsession('DB_datausu'));

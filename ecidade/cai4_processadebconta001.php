@@ -743,7 +743,7 @@ if (isset($geradebcta)) {
         // echo '</pre>';
         //exit;
         
-        if ($debcta != "") {
+        if ($debcta !== 0 && $debcta != "") {
 
           $sqldebcontapedido = $cldebcontapedido->sql_query("","d63_codigo",""," d63_codigo = $debctaped AND trim(d63_idempresa) = '" . $debcta . "'");
       
